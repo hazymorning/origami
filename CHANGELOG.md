@@ -29,6 +29,7 @@
 - On tablets and computers, the pop-ups use the screen's whole height. They no longer set `margin_top_desktop`, which Bubble Card takes from every screen at least 768 px wide, and twice from a pop-up in the middle, so the favorites and TV pop-ups shrank to little more than their title.
 - The music, vacuum and server pop-ups open in the middle of a wider screen, like the favorites, lights and TV pop-ups, and the lights and server pop-ups are as wide as the others.
 - With `popup_mode: adaptive-dialog`, a pop-up in the middle of a wider screen casts the shadow of what lies above, as a centered one does.
+- Media's group badge stands in a small gap cut into the cover, so the card shows around it, instead of a ring in the card's color.
 
 ### Updating
 

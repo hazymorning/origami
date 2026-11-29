@@ -470,6 +470,38 @@ window.__check = async () => {
     report('cover only', fails, `${only.length} card shows only its cover, with the card's padding around it`);
   }
 
+  // Badge gap: Media's group badge has no ring of its own. It stands in a gap that it cuts into the icon's tint and into the cover on the icon's ::before, around the badge's middle and 2 px wider than the badge, so the card shows around it.
+  {
+    const fails = [];
+    const badges = origami.map((card) => ({ card, badge: card.root.querySelector('.org-group-badge') })).filter((b) => b.badge && visible(b.badge));
+    for (const { card, badge } of badges) {
+      const host = badge.parentElement;
+      const bs = getComputedStyle(badge);
+      if (bs.boxShadow !== 'none' || parseFloat(bs.borderTopWidth) > 0 || bs.outlineStyle !== 'none') fails.push(`card ${card.i}: the badge draws a ring of its own`);
+      const b = badge.getBoundingClientRect(), h = host.getBoundingClientRect();
+      const want = { x: b.left + b.width / 2 - h.left, y: b.top + b.height / 2 - h.top, r: b.width / 2 + 2 };
+      if (getComputedStyle(host).backgroundColor !== 'rgba(0, 0, 0, 0)') fails.push(`card ${card.i}: the icon keeps a background color under the gap`);
+      for (const [layer, value] of [['tint', getComputedStyle(host).backgroundImage], ['cover', getComputedStyle(host, '::before').maskImage]]) {
+        // The gap is the clear middle of a radial gradient, such as radial-gradient(circle at calc(100% - 5px) 5px, rgba(0, 0, 0, 0) 10px, ...)
+        const m = value.match(/^radial-gradient\(circle at (.+?), rgba\(0, 0, 0, 0\) ([\d.]+)px/);
+        if (!m) {
+          fails.push(`card ${card.i}: the icon's ${layer} has no gap`);
+          continue;
+        }
+        const [x, y] = m[1].match(/calc\([^)]*\)|\S+/g);
+        const probe = document.createElement('div');
+        probe.style.cssText = `position:absolute;width:0;height:0;left:${x};top:${y}`;
+        host.appendChild(probe);
+        const p = probe.getBoundingClientRect();
+        probe.remove();
+        const at = { x: p.left - h.left, y: p.top - h.top, r: parseFloat(m[2]) };
+        if (!near(at.x, want.x) || !near(at.y, want.y) || !near(at.r, want.r, 0.3)) fails.push(`card ${card.i}: the gap in the icon's ${layer} is ${r1(at.r)} px around ${r1(at.x)}, ${r1(at.y)}, expected ${r1(want.r)} px around the badge's middle at ${r1(want.x)}, ${r1(want.y)}`);
+      }
+    }
+    if (!badges.length) fails.push('the sheet has no speaker with a group badge');
+    report('badge gap', fails, `${badges.length} group badge stands in a gap 2 px wide that it cuts into the icon's tint and cover, without a ring of its own`);
+  }
+
   // Dropdown ring: an open dropdown shows its menu without Bubble Card's ring in the accent color, also a key with an icon and no name. Bubble Card shows the ring through the element's own style while the menu is open, so the check does the same.
   {
     const fails = [];

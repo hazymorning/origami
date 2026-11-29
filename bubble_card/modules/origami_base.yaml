@@ -1,6 +1,6 @@
 origami_base:
   name: "Origami • Base"
-  version: "13.16.1"
+  version: "13.16.2"
   is_global: true
   supported:
     - button
@@ -909,7 +909,7 @@ origami_base:
           }
           return el ?? null;
         },
-        // badge() marks a group's leader with a crown and its members with a link on the card's icon, for Media. Without a role, the mark goes.
+        // badge() marks a group's leader with a crown and its members with a link on the card's icon, for Media. Without a role, the mark goes. The org-badged class shows the badge and cuts its gap into the icon.
         badge: (role) => {
           const host = card.querySelector(".bubble-main-icon-container");
           if (!host || (!role && !host.querySelector(":scope > .org-group-badge"))) return;
@@ -918,8 +918,7 @@ origami_base:
             d.appendChild(document.createElement("ha-icon"));
             return d;
           });
-          const shown = role ? "flex" : "none";
-          if (b.style.display !== shown) b.style.display = shown;
+          host.classList.toggle("org-badged", !!role);
           if (role) card._org.icon(b.firstChild, role === "member" ? "mdi:link-variant" : "mdi:crown");
         },
         // env and ctx are what every module passes to value() and run(): the template environment, and the card's entity with its state and attributes
@@ -1306,22 +1305,41 @@ origami_base:
     }
     ${card._org.backdrop("ha-card .bubble-background::before", card._orgArt, card._org.opts.art ? card._org.opts.mix : 0, card._org.opts.blur, "0px", card.querySelector(".bubble-background"))}`}
     ${card._org.opts.frame ? `
-    ${[].concat(this.config.modules ?? []).includes("origami_media") ? `.org-group-badge {
+    ${[].concat(this.config.modules ?? []).includes("origami_media") ? `/* A group badge stands on the icon's corner in a gap that it cuts into the icon's tint and cover, as the navigation bar's badges do, so whatever lies behind the icon shows around it */
+    ha-card .bubble-main-icon-container {
+      --org-badge-size: 16px;
+      --org-badge-out: 3px;
+      --org-badge-reach: calc(var(--org-badge-size) / 2 + 2px);
+      --org-badge-at: calc(100% - var(--org-badge-size) / 2 + var(--org-badge-out)) calc(var(--org-badge-size) / 2 - var(--org-badge-out));
+    }
+    ha-card .bubble-main-icon-container:dir(rtl) {
+      --org-badge-at: calc(var(--org-badge-size) / 2 - var(--org-badge-out)) calc(var(--org-badge-size) / 2 - var(--org-badge-out));
+    }
+    ${card._org.opts.compact ? "" : `ha-card .bubble-main-icon-container.org-badged {
+      background: radial-gradient(circle at var(--org-badge-at), transparent var(--org-badge-reach), var(--org-chip-bg) calc(var(--org-badge-reach) + 0.5px)) !important;
+    }`}
+    ha-card .bubble-main-icon-container.org-badged::before {
+      -webkit-mask: radial-gradient(circle at var(--org-badge-at), transparent var(--org-badge-reach), #000 calc(var(--org-badge-reach) + 0.5px));
+      mask: radial-gradient(circle at var(--org-badge-at), transparent var(--org-badge-reach), #000 calc(var(--org-badge-reach) + 0.5px));
+    }
+    .org-group-badge {
       position: absolute;
-      top: -3px;
-      inset-inline-end: -3px;
-      width: 16px;
-      height: 16px;
+      top: calc(-1 * var(--org-badge-out));
+      inset-inline-end: calc(-1 * var(--org-badge-out));
+      width: var(--org-badge-size);
+      height: var(--org-badge-size);
       border-radius: 50%;
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
       color: var(--org-color);
       background-color: var(--tint);
-      box-shadow: 0 0 0 2px var(--ha-card-background);
       pointer-events: none;
       z-index: 3;
       --mdc-icon-size: 10px;
+    }
+    .org-badged > .org-group-badge {
+      display: flex;
     }
     .org-group-badge ha-icon {
       display: flex;

@@ -65,6 +65,7 @@ A new custom card is often the easiest path for an agent, but it is rarely the r
 - A module's defaults are its quiet version. Motion and decoration, such as a graph that draws itself in or a dot on a value, stay off until a card's option turns them on.
 - An option that no part of the dashboard uses is not dead code. Every home and every taste is different, which is why the modules are this flexible, so such an option stays unless the maintainer drops it. Dead code is code that nothing can reach, such as a variable that nothing reads.
 - Grouping speakers always uses the link icon, `mdi:link-variant`, as the badge of a group member does. Speaker icons stand for choosing a speaker, so a control that groups never uses one.
+- A badge on an icon or a key stands in a gap that it cuts into what lies under it, as the navigation bar's badges and Media's group badge do. A ring in a color of its own never matches a cover or a tinted card behind it. The bench checks the group badge.
 - Pop-ups leave `margin_top_desktop` empty. Bubble Card uses it on every screen from 768 px wide, tablets and phones on their side too, and takes it twice from a pop-up in the middle of the screen. `check_rules.py` checks it.
 - Custom cards like Origami Weather and Origami Notifications exist only for specific gaps that nothing else can fill. Before building a new one, explain to the user why the existing cards cannot do the job. Never use card-mod.
 - Before changing a part, read its README section and, for Bubble cards, `bubble_card/README.md`. Do not guess options or entity IDs.

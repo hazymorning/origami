@@ -25,6 +25,9 @@ states:
   media_player.kitchen_speaker_ma:
     state: playing
     attributes: {friendly_name: Kitchen speaker MA, media_title: The new song, media_artist: Music Assistant}
+  media_player.office:
+    state: paused
+    attributes: {friendly_name: Office, media_title: Paper Boats, media_artist: Lumen Fields, group_members: [media_player.office, media_player.living_room]}
   scene.living_room_evening: {state: '2026-10-28T18:00:00+00:00', attributes: {friendly_name: Evening}}
   scene.living_room_dinner: {state: '2026-10-27T19:00:00+00:00', attributes: {friendly_name: Dinner}}
   scene.living_room_movie: {state: '2026-10-25T20:00:00+00:00', attributes: {friendly_name: Movie}}
@@ -226,6 +229,13 @@ sections:
                 - {icon: mdi:skip-previous}
                 - {icon: mdi:play, css_class: play}
                 - {icon: mdi:skip-next}
+      # A speaker that leads a group, whose badge on the icon's corner cuts a gap into the icon
+      - type: custom:bubble-card
+        card_type: media-player
+        entity: media_player.office
+        modules: [origami_base, origami_media]
+        origami_media: {badge: true}
+        hide: {power_button: true, previous_button: true, next_button: true, volume_button: true, play_pause_button: true}
       # A standalone volume slider with its name before the value and a key after the track
       - type: custom:bubble-card
         card_type: button
