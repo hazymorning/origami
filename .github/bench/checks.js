@@ -34,8 +34,17 @@ window.__check = async () => {
       return visible(el) && b.top + b.height / 2 > band.top && b.top + b.height / 2 < band.bottom;
     });
   };
-  // A pop-up has no card of its own to measure while it is closed, and the mini pop-up check below opens and measures it
+  // A pop-up has no card of its own to measure while it is closed, and the pop-up checks below open and measure it
   const origami = cards.filter((c) => c.origami && c.root && c.cfg.card_type !== 'pop-up');
+  // until() waits for a condition, and go() opens the pop-up with a hash, or closes it with an empty one
+  const until = async (f, ms = 5000) => {
+    for (const t = performance.now(); !f(); await new Promise((r) => setTimeout(r, 50))) if (performance.now() - t > ms) return false;
+    return true;
+  };
+  const go = (hash) => {
+    history.pushState(null, '', location.pathname + location.search + hash);
+    window.dispatchEvent(new Event('location-changed'));
+  };
 
   // Neutral sliders: no slider is ever colored, also not for a light, because the state color belongs to the icon. Every fill has the theme's fill-loud and every mark the text color.
   {
@@ -540,13 +549,41 @@ window.__check = async () => {
     report('hidden cards', fails, 'a hidden card takes no space and no gap in its stack, and stays on the page');
   }
 
+  // Pop-up shadows: a pop-up casts the shadow of what lies above, shadow-sheet while it stands at the bottom of the screen and shadow-elevated in its middle, where adaptive-dialog stands on a page as wide as the sheet's. This check opens each pop-up and closes it again.
+  {
+    const fails = [];
+    const shadow = (value) => {
+      const probe = document.createElement('div');
+      probe.style.boxShadow = value;
+      document.body.appendChild(probe);
+      const s = getComputedStyle(probe).boxShadow;
+      probe.remove();
+      return s;
+    };
+    for (const [hash, place, token] of [['#sheet', 'bottom', '--shadow-sheet'], ['#dialog', 'middle', '--shadow-elevated']]) {
+      const host = cards.find((c) => c.cfg.card_type === 'pop-up' && c.cfg.hash === hash);
+      if (!host) {
+        fails.push(`the sheet has no pop-up ${hash}`);
+        continue;
+      }
+      go(hash);
+      const shell = () => host.el.shadowRoot?.querySelector('.bubble-pop-up.is-popup-opened:not(.is-opening)');
+      if (!(await until(shell))) fails.push(`${hash} did not open`);
+      else {
+        const box = shell().getBoundingClientRect();
+        const there = place === 'middle' ? near(box.top + box.height / 2, innerHeight / 2, 2) : near(box.bottom, innerHeight, 2);
+        if (!there) fails.push(`${hash} stands from ${r1(box.top)} to ${r1(box.bottom)} px, expected the ${place} of the screen`);
+        if (getComputedStyle(shell()).boxShadow !== shadow(`var(${token})`)) fails.push(`${hash} stands at the ${place} without ${token}`);
+      }
+      go('');
+      await until(() => !host.el.shadowRoot?.querySelector('.bubble-pop-up.is-popup-opened'), 2000);
+    }
+    report('pop-up shadows', fails, 'a pop-up at the bottom of the screen casts shadow-sheet, and adaptive-dialog in the middle of a wider screen shadow-elevated');
+  }
+
   // Mini pop-ups: a key in a pop-up opens one above the key where it fits, or else below it, as wide as the pop-up's cards, with a card's corners, 16 px of padding and a Header at its top without space above its title. A tap beside it closes only the mini pop-up. This check runs last, because it opens the sheet's pop-up and closes it again.
   {
     const fails = [];
-    const until = async (f, ms = 5000) => {
-      for (const t = performance.now(); !f(); await new Promise((r) => setTimeout(r, 50))) if (performance.now() - t > ms) return false;
-      return true;
-    };
     const deep = (root, sel) => {
       const hit = root.querySelector(sel);
       if (hit) return hit;
@@ -557,10 +594,6 @@ window.__check = async () => {
       return null;
     };
     const host = cards.find((c) => c.cfg.card_type === 'pop-up' && c.cfg.origami_popup?.mini_popups);
-    const go = (hash) => {
-      history.pushState(null, '', location.pathname + location.search + hash);
-      window.dispatchEvent(new Event('location-changed'));
-    };
     if (!host) fails.push('the sheet has no pop-up with a mini pop-up');
     else {
       go(host.cfg.hash);

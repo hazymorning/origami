@@ -443,6 +443,23 @@ sections:
               main:
                 - {icon: mdi:chevron-down, show_background: true, tap_action: {action: fire-dom-event, mini_popup: volume}}
                 - {icon: mdi:dots-horizontal, show_background: true, tap_action: {action: fire-dom-event, mini_popup: inputs}}
+      # A pop-up with adaptive-dialog, which stands in the middle of a screen as wide as the sheet's page
+      - type: custom:bubble-card
+        card_type: pop-up
+        hash: '#dialog'
+        name: Office
+        button_type: name
+        show_header: true
+        show_icon: false
+        popup_mode: adaptive-dialog
+        modules: [origami_base, origami_popup]
+        cards:
+          - type: custom:bubble-card
+            card_type: button
+            button_type: switch
+            entity: light.living_room
+            name: Desk lamp
+            modules: [origami_base]
       # A key with an icon and a name beside two keys with only an icon, as on the server card
       - type: custom:bubble-card
         card_type: button

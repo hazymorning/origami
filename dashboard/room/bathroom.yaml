@@ -7,7 +7,6 @@ show_icon: false
 scrolling_effect: false
 margin: 7px
 margin_top_mobile: 22px
-margin_top_desktop: 30%
 modules:
   - origami_base
   - origami_popup

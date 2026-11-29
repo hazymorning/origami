@@ -9,8 +9,7 @@ show_icon: false
 scrolling_effect: false
 margin: 7px
 margin_top_mobile: 0px
-margin_top_desktop: 20%
-popup_mode: fit-content
+popup_mode: adaptive-dialog
 with_bottom_offset: true
 modules:
   - origami_base

@@ -65,6 +65,7 @@ A new custom card is often the easiest path for an agent, but it is rarely the r
 - A module's defaults are its quiet version. Motion and decoration, such as a graph that draws itself in or a dot on a value, stay off until a card's option turns them on.
 - An option that no part of the dashboard uses is not dead code. Every home and every taste is different, which is why the modules are this flexible, so such an option stays unless the maintainer drops it. Dead code is code that nothing can reach, such as a variable that nothing reads.
 - Grouping speakers always uses the link icon, `mdi:link-variant`, as the badge of a group member does. Speaker icons stand for choosing a speaker, so a control that groups never uses one.
+- Pop-ups leave `margin_top_desktop` empty. Bubble Card uses it on every screen from 768 px wide, tablets and phones on their side too, and takes it twice from a pop-up in the middle of the screen. `check_rules.py` checks it.
 - Custom cards like Origami Weather and Origami Notifications exist only for specific gaps that nothing else can fill. Before building a new one, explain to the user why the existing cards cannot do the job. Never use card-mod.
 - Before changing a part, read its README section and, for Bubble cards, `bubble_card/README.md`. Do not guess options or entity IDs.
 
@@ -72,7 +73,7 @@ A new custom card is often the easiest path for an agent, but it is rarely the r
 
 Two checks keep the rules that a script can measure. Run them before each commit. CI runs them too and fails when a rule breaks.
 
-- `python3 .github/scripts/check_rules.py` checks for attribution, each module's basics, entity IDs in modules, card-mod, the writing rules, the links in the READMEs and the release badge against the changelog, and lists the placeholder images. It takes a second.
+- `python3 .github/scripts/check_rules.py` checks for attribution, each module's basics, entity IDs in modules, card-mod, the pop-ups' `margin_top_desktop`, the writing rules, the links in the READMEs and the release badge against the changelog, and lists the placeholder images. It takes a second.
 - `node .github/bench/bench.mjs` renders example cards with the modules and the theme in Chromium and measures the design rules, such as corners, row ends, the end column and line widths. It takes a few seconds. Run `npm ci` and `npx playwright install chromium` in `.github/bench` once before.
 - `node .github/bench/bench.mjs shot <scenario.yaml> <folder>` takes screenshots of any cards, such as the user's own, which stay outside the repository.
 - `node .github/bench/compare.mjs [--ref <commit>] <scenario.yaml ...>` renders scenarios with the modules of a commit and with the working tree, and compares every element's style and the pixels. A change that should look the same, such as a cleanup, is done only when every render is the same. `python3 .github/bench/options.py <folder>` writes scenarios with every module option alone and in the pairs that interact, and the user's own cards belong in the comparison too.

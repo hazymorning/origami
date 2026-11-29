@@ -1,6 +1,6 @@
 origami_popup:
   name: "Origami • Popup"
-  version: "4.17.3"
+  version: "4.17.4"
   supported:
     - pop-up
   description: "Popup styles a pop-up's header, backdrop and close button, and can show a cover behind the content. The title can be a template or a dropdown, with the sub-buttons as values beside or below it. A key in the pop-up can open a mini pop-up with its own cards."
@@ -238,6 +238,12 @@ origami_popup:
     }
     .bubble-pop-up.popup-mode-centered:is(.is-popup-opened, .is-opening, .is-closing):not(#org-none) {
       box-shadow: var(--shadow-elevated) !important;
+    }
+    /* From this size on, Bubble Card makes adaptive-dialog a dialog in the middle of the screen */
+    @media (min-width: 871px) and (min-height: 501px) {
+      .bubble-pop-up.popup-mode-adaptive-dialog:is(.is-popup-opened, .is-opening, .is-closing):not(#org-none) {
+        box-shadow: var(--shadow-elevated) !important;
+      }
     }` : ""}
     .bubble-pop-up.no-header:not(.popup-mode-centered):not(.editor) > .bubble-header-container::before {
         display: none;

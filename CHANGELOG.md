@@ -26,12 +26,16 @@
 - The pop-ups' hidden backdrop no longer keeps its blur until the first pop-up closes, which should give phones a little less to do.
 - The weather part now uses Origami Weather 1.7's own layouts: the diorama, the sky instead of the comparison, and a new house. The pictures are built in, and the 3.0 versions keep working.
 - A tap on the diorama shows the next days, borrowed from Origami Weather's Sky layout, and a tap on its temperature opens the weather's dialog.
+- On tablets and computers, the pop-ups use the screen's whole height. They no longer set `margin_top_desktop`, which Bubble Card takes from every screen at least 768 px wide, and twice from a pop-up in the middle, so the favorites and TV pop-ups shrank to little more than their title.
+- The music, vacuum and server pop-ups open in the middle of a wider screen, like the favorites, lights and TV pop-ups, and the lights and server pop-ups are as wide as the others.
+- With `popup_mode: adaptive-dialog`, a pop-up in the middle of a wider screen casts the shadow of what lies above, as a centered one does.
 
 ### Updating
 
 1. Update Origami under [Updates](https://my.home-assistant.io/redirect/updates/).
 2. Only the first time: add the Update module, as under [Get started](https://github.com/hazymorning/origami#get-started), and then the [update card](https://github.com/hazymorning/origami/tree/main/dashboard/update).
 3. Select **Update** on the card, then **Reload**.
+4. Only the first time: delete `margin_top_desktop` from the YAML of every pop-up, so the pop-ups use the whole height on tablets and computers.
 
 From then on, an update takes only steps 1 and 3.
 
