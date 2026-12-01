@@ -122,12 +122,12 @@ On a tablet or computer, a **Sections** view puts its sections side by side, as 
 
 From top to bottom:
 
-- **[Greeting and notifications](https://github.com/hazymorning/origami/tree/main/dashboard/greeting).** A hello for the time of day, the next event, and whatever needs attention right now.
-- **[Weather](https://github.com/hazymorning/origami/tree/main/dashboard/weather).** A cute little paper landscape that shows the next days on a tap, or nearly any other weather card.
+- **[Greeting and notifications](https://github.com/hazymorning/origami/tree/main/dashboard/greeting).** A greeting for the time of day, the next event and anything that needs attention.
+- **[Weather](https://github.com/hazymorning/origami/tree/main/dashboard/weather).** A landscape that changes with the weather and shows the next days on a tap. Most other weather cards work here too.
 - **[Favorites](https://github.com/hazymorning/origami/tree/main/dashboard/favorites).** Everyday shortcuts, and timers or devices while they run.
 - **[Rooms](https://github.com/hazymorning/origami/tree/main/dashboard/rooms).** How each room is doing, and the way into its pop-up.
 - **[Climate table](https://github.com/hazymorning/origami/tree/main/dashboard/climate-table).** All rooms side by side, to see at once where it's too warm, too cold or a window is open.
-- **[Navigation bar](https://github.com/hazymorning/origami/tree/main/dashboard/navigation-bar).** The most used pop-ups within thumb's reach, with the music that's playing just above.
+- **[Navigation bar](https://github.com/hazymorning/origami/tree/main/dashboard/navigation-bar).** The most used pop-ups at the bottom of the screen, with the music that's playing above them.
 
 ### Menu
 
@@ -253,15 +253,14 @@ Many details look like they could be simpler, but most of them came from a lot o
 </details>
 
 <details>
-<summary><b>Status and roadmap</b></summary>
+<summary><b>Status</b></summary>
 
 <br>
 
-This is one home's dashboard. The READMEs describe every part as generally as possible, but it all grew out of that one setup and a lot of fussing over details. Quite a few things work the way that home needs and look the way one person likes. Most dashboards that people share are probably like that, but here at least every part can be changed to fit another home.
+Origami is built like Lego, from small pieces that are already there: Bubble Card, a few modules, and Home Assistant's own helpers and scripts. Putting it together takes longer than a ready-made dashboard, but almost everything can be changed to fit another home or another taste.
 
-- **Changes.** The dashboard grows with the home it comes from, for a fix, for something that makes daily use nicer, or just for fun. After an update, a part can look or work differently, and the [changelog](https://github.com/hazymorning/origami/blob/main/CHANGELOG.md) says what's new and what to update.
-- **Roadmap.** There's none. New things come from daily use and from what others share, and ideas and questions are welcome in the [Discussions](https://github.com/hazymorning/origami/discussions).
+With 3.1, it's more or less finished. Everything needed to shape it is there, so there probably won't be big changes anymore. But who knows 🙂
 
-> ⚠️ **Watch only the releases.** On the [repository's page](https://github.com/hazymorning/origami), select **Watch**, then **Custom**, check **Releases** and select **Apply**. Each release then comes by email, with its new modules, fixes and improvements. **All Activity** also sends one for every issue and comment, which gets a lot very quickly.
+The [changelog](https://github.com/hazymorning/origami/blob/main/CHANGELOG.md) lists every change.
 
 </details>
