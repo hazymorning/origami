@@ -1,7 +1,7 @@
 # ◪ Origami
 
 <div>
-<a href="https://github.com/hazymorning/origami/releases/latest"><img alt="Latest release" src="https://img.shields.io/badge/Release-V3.0-F6F4F1?labelColor=181715"></a>
+<a href="https://github.com/hazymorning/origami/releases/latest"><img alt="Latest release" src="https://img.shields.io/badge/Release-V3.1-F6F4F1?labelColor=181715"></a>
 <a href="https://github.com/hazymorning?tab=repositories&q=origami"><img alt="Origami suite" src="https://img.shields.io/badge/Origami-Suite-F6F4F1?labelColor=181715&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHJlY3QgeD0iMyIgeT0iMyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiBmaWxsPSJub25lIiBzdHJva2U9IiNGNkY0RjEiIHN0cm9rZS13aWR0aD0iMiIvPjxwb2x5Z29uIHBvaW50cz0iMjEsMyAyMSwyMSAzLDIxIiBmaWxsPSIjRjZGNEYxIi8%2BPC9zdmc%2B"></a>
 </div>
 
@@ -10,8 +10,8 @@
 This is the documentation of a personal Home Assistant dashboard and its parts, built around [Bubble Card](https://github.com/Clooos/Bubble-Card). After many years of fussing over small details, it suddenly just felt right.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/hero-dark.webp">
-  <img alt="Origami on three phones, with the home view, the music pop-up and the TV remote" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/hero-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/hero-dark.webp">
+  <img alt="Origami on three phones, with the home view, the music pop-up and the TV remote" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/hero-light.webp">
 </picture>
 
 > [!NOTE]
@@ -117,7 +117,7 @@ On a tablet or computer, a **Sections** view puts its sections side by side, as 
 
 ## Home view
 
-<img width="800" alt="The home view with the greeting, the weather, favorites, rooms and the navigation bar, and at night with the next days on the weather card, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/home-view.webp">
+<img width="800" alt="The home view with the greeting, the weather, favorites, rooms and the navigation bar, and at night with the next days on the weather card, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/home-view.webp">
 
 From top to bottom:
 
@@ -130,7 +130,7 @@ From top to bottom:
 
 ### Menu
 
-<img width="800" alt="The menu sliding in from the top, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/menu.webp">
+<img width="800" alt="The menu sliding in from the top, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/menu.webp">
 
 Hides Home Assistant's header for good, with a menu in its place if wanted. Home Assistant has no proper way to do this yet, so it takes the Origami Header card. [More](https://github.com/hazymorning/origami/tree/main/dashboard/menu)
 
@@ -138,19 +138,19 @@ Hides Home Assistant's header for good, with a menu in its place if wanted. Home
 
 ### Room
 
-<img width="800" alt="The living room pop-up at midday, and the bathroom pop-up late in the evening with its temperature over the last day and the heating, each with its media, lights and climate, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/room-pop-up.webp">
+<img width="800" alt="The living room pop-up at midday, and the bathroom pop-up late in the evening with its temperature over the last day and the heating, each with its media, lights and climate, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/room-pop-up.webp">
 
 A pop-up for each room, with its media, lights and climate. [More](https://github.com/hazymorning/origami/tree/main/dashboard/room)
 
 ### Climate
 
-<img width="800" alt="The climate pop-up with the home's climate in a word, the windows and the heating, the last day inside and outside and a table of every room, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/climate-pop-up.webp">
+<img width="800" alt="The climate pop-up with the home's climate in a word, the windows and the heating, the last day inside and outside and a table of every room, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/climate-pop-up.webp">
 
 Every room's climate in one place, with the windows, the heating and the last day. [More](https://github.com/hazymorning/origami/tree/main/dashboard/climate)
 
 ### Lights
 
-<img width="800" alt="The lights pop-up with the slider for all lamps and the scenes, at midday and late in the evening, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/lights-pop-up.webp">
+<img width="800" alt="The lights pop-up with the slider for all lamps and the scenes, at midday and late in the evening, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/lights-pop-up.webp">
 
 Every lamp and scene in the home, and one key that turns on the scene for the time of day or turns everything off. [More](https://github.com/hazymorning/origami/tree/main/dashboard/lights)
 
@@ -162,13 +162,13 @@ One music card for all speakers, playing alone or as a group. [More](https://git
 
 ### TV
 
-<img width="800" alt="The TV pop-up, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/tv-pop-up.webp">
+<img width="800" alt="The TV pop-up, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/tv-pop-up.webp">
 
 The TV's remote on the phone. [More](https://github.com/hazymorning/origami/tree/main/dashboard/tv)
 
 ### Fan
 
-<img width="800" alt="The fan pop-up at medium speed, and at low speed with the Nature preset, oscillation and its timer running, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/fan-pop-up.webp">
+<img width="800" alt="The fan pop-up at medium speed, and at low speed with the Nature preset, oscillation and its timer running, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/fan-pop-up.webp">
 
 A fan's controls, with a timer that turns it off later. [More](https://github.com/hazymorning/origami/tree/main/dashboard/fan)
 
@@ -180,13 +180,13 @@ Quick access to favorites: other pop-ups, devices, anything really. [More](https
 
 ### Server
 
-<img width="800" alt="The server pop-up with its status, the load and the updates, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/server-pop-up.webp">
+<img width="800" alt="The server pop-up with its status, the load and the updates, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/server-pop-up.webp">
 
 A look at the server's health, backups and updates. [More](https://github.com/hazymorning/origami/tree/main/dashboard/server)
 
 ### Vacuum
 
-<img width="800" alt="The vacuum pop-up while it cleans, and docked with a full bin, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/vacuum-pop-up.webp">
+<img width="800" alt="The vacuum pop-up while it cleans, and docked with a full bin, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/vacuum-pop-up.webp">
 
 Cleaning for the whole home or just one room. [More](https://github.com/hazymorning/origami/tree/main/dashboard/vacuum)
 

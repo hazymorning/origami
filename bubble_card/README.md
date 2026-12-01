@@ -5,7 +5,7 @@ This folder holds twelve modules for [Bubble Card](https://github.com/Clooos/Bub
 > [!NOTE]
 > Long-time Bubble Card users may wonder why many cards don't use the card types made for them, such as the media player card. Everything here is built around usability. People at home who aren't very technical didn't get ideas like a card that doubles as a slider when it's held. They're nice ideas, but they didn't work out in daily use for the people this was made for, so a card that explains itself is almost always the choice here.
 
-<img width="800" alt="A pop-up built from the modules, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/module-popup.webp">
+<img width="800" alt="A pop-up built from the modules, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/module-popup.webp">
 
 ## Installation
 
@@ -262,7 +262,7 @@ On a key with an icon and a name, such as Pause, the icon is 20 px and stands 8 
 
 With `vertical: true`, the icon is at the top left with the name below it, and the main sub-buttons are at the top right, at the icon's size. A single one stands in a square as large as the icon's tile, so the two mirror each other. The bottom sub-buttons form a line of small icons and values under the name. The state line is hidden, only sub-buttons with `css_class: accent` are filled, and `toggle` and `group` are off. The room cards use this layout with `tile: true`.
 
-<img width="800" alt="The rooms header and four room cards, and with all rooms shown, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/rooms.webp">
+<img width="800" alt="The rooms header and four room cards, and with all rooms shown, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/rooms.webp">
 
 A tap anywhere on the card runs the button action, and a hold runs the hold action. With `button_type: name` and no `tap_action`, this includes the icon. A sub-button without its own tap, hold or double tap action passes the tap to the card. Dropdowns and sliders keep working.
 
@@ -1440,7 +1440,7 @@ The office has no thermostat, so its temperature cell names its column. The [cli
 
 The Graph module draws the history of one or more entities on a button card: numbers as a line or as bars, and states, such as a heating that's on, as soft blocks. It sits in a strip below the card's content, which the card grows by, or behind the content as a soft area. Without settings it stays calm and gray like the rest of Origami, and a color, colors by value or state, a fixed scale or guide lines each take one option. The history comes from Home Assistant and follows each new value. The line goes through every value and never past it, so a peak keeps its height. A graph shows once its data and its place stay the same for a moment and then fades in, so it doesn't move while the page builds. While the history takes longer, a small ring turns in its place.
 
-<img width="800" alt="A living room's last day in the temperature colors of the room cards, with the heating as soft blocks behind it and guide lines, and the energy of the last week as a bar for each day, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/module-graph.webp">
+<img width="800" alt="A living room's last day in the temperature colors of the room cards, with the heating as soft blocks behind it and guide lines, and the energy of the last week as a bar for each day, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/module-graph.webp">
 
 <details>
 <summary>Options and examples</summary>

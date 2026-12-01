@@ -1,6 +1,6 @@
 # Climate pop-up
 
-<img width="800" alt="The climate pop-up at midday with a window open for too long, and late in the evening with a humid bedroom, each with the windows, the heating, the last day inside and outside and a table of the rooms, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/climate-pop-up.webp">
+<img width="800" alt="The climate pop-up at midday with a window open for too long, and late in the evening with a humid bedroom, each with the windows, the heating, the last day inside and outside and a table of the rooms, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/climate-pop-up.webp">
 
 Every room's climate in one place. The top line names the room that stands out most, such as one that's too humid, and the line below it the windows: one that's open while its room heats, one that's open longer than the month asks for, or when the last one closed. The table has a row for each room, which scrolls sideways.
 

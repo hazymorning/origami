@@ -13,7 +13,7 @@ Besides these three, Origami Weather has a classic forecast, a detailed panel an
 
 ### Diorama
 
-<img width="800" alt="The diorama on a partly cloudy morning with birds over the lake, and at night with the next days open, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/weather.webp">
+<img width="800" alt="The diorama on a partly cloudy morning with birds over the lake, and at night with the next days open, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/weather.webp">
 
 A paper landscape that changes with the weather, and the card on the home view. It's kept calm and simple on purpose, so nothing distracts from the picture. Since it takes the best spot on the page mostly for looks, a tap shows the next days, borrowed from Origami Weather's Sky layout. [`diorama.yaml`](diorama.yaml)
 
@@ -37,13 +37,13 @@ A tap can show anything else instead of the next days. They're the container nam
 
 ### Sky
 
-<img width="800" alt="The sky card with the sun behind the clouds, and at night the forecast for the next days, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/weather-sky.webp">
+<img width="800" alt="The sky card with the sun behind the clouds, and at night the forecast for the next days, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/weather-sky.webp">
 
 The sky as it looks outside, with the next days a tap away. [`sky.yaml`](sky.yaml)
 
 ### House
 
-<img width="800" alt="The house in the afternoon sun, and on a snowy night with lit windows, both with the wind and the temperature of three rooms, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/weather-house.webp">
+<img width="800" alt="The house in the afternoon sun, and on a snowy night with lit windows, both with the wind and the temperature of three rooms, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/weather-house.webp">
 
 A small house in the current weather, with the wind, the next sunset or sunrise and how warm each room is. [`house.yaml`](house.yaml)
 

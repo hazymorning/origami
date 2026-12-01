@@ -1,6 +1,8 @@
 # Changelog
 
-## Next release
+## 3.1 · Tuck & Lock
+
+Origami 3.1 adds graphs, a climate pop-up and more room pop-ups. It's still made for phones, but tablets and computers now work too.
 
 - The navigation bar no longer sits under the phone's navigation buttons, such as Android's three buttons.
 - On a wider screen, the navigation bar stands at the bottom under the column of cards, with the now playing card above it, as on a phone.

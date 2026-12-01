@@ -4,25 +4,25 @@ A room's media, lights and climate in one pop-up, made of blocks for the room's 
 
 ### Living room
 
-<img width="400" alt="The living room pop-up at midday with music on the speaker, the console, the lamps, the fan and the heating, in light mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/room-pop-up-living-room.webp">
+<img width="400" alt="The living room pop-up at midday with music on the speaker, the console, the lamps, the fan and the heating, in light mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/room-pop-up-living-room.webp">
 
 A TV that plays through the speaker, a fan and lamps with scenes. [`living-room.yaml`](living-room.yaml)
 
 ### Bathroom
 
-<img width="400" alt="The bathroom pop-up late in the evening with music over Bluetooth, the announcements, the lamps, the temperature over the last day and the heating, in dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/room-pop-up-bathroom.webp">
+<img width="400" alt="The bathroom pop-up late in the evening with music over Bluetooth, the announcements, the lamps, the temperature over the last day and the heating, in dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/room-pop-up-bathroom.webp">
 
 Announcements on the speaker, such as that dinner's ready, and the temperature over the last day. [`bathroom.yaml`](bathroom.yaml)
 
 ### Kitchen
 
-<img width="400" alt="The kitchen pop-up at midday with tonight's dinner, music, the counter light and its motion switch, the heating and the air purifier, in light mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/room-pop-up-kitchen.webp">
+<img width="400" alt="The kitchen pop-up at midday with tonight's dinner, music, the counter light and its motion switch, the heating and the air purifier, in light mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/room-pop-up-kitchen.webp">
 
 Tonight's dinner on top, and a light that turns on with motion. [`kitchen.yaml`](kitchen.yaml)
 
 ### Office
 
-<img width="400" alt="The office pop-up late in the evening with music, the desk's three plugs and their energy of the last week, the desk lamp and Done for the day, in dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/room-pop-up-office.webp">
+<img width="400" alt="The office pop-up late in the evening with music, the desk's three plugs and their energy of the last week, the desk lamp and Done for the day, in dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/room-pop-up-office.webp">
 
 A desk with three devices on plugs and their energy, which **Done for the day** turns off with the lamp. [`office.yaml`](office.yaml)
 
