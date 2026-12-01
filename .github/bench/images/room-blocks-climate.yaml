@@ -1,0 +1,8 @@
+# The climate block of the room pop-up: the living room's temperature and humidity, its last day with the heating behind
+# it, the fan and the thermostat. Light at midday, and dark late in the evening.
+kind: panel
+home: false
+open: ''
+from: room-pop-up-living-room
+cards:
+- {file: room/living-room.yaml, pick: Climate}

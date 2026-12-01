@@ -106,6 +106,7 @@ A pop-up stays hidden until a button opens it with **Navigate** to its hash, lik
 
 </details>
 
+<a name="arrange-the-view"></a>
 <details>
 <summary><b>Arrange the view</b></summary>
 
@@ -138,9 +139,9 @@ Hides Home Assistant's header for good, with a menu in its place if wanted. Home
 
 ### Room
 
-<img width="800" alt="The living room pop-up at midday, and the bathroom pop-up late in the evening with its temperature over the last day and the heating, each with its media, lights and climate, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/room-pop-up.webp">
+<img width="800" alt="The living room pop-up at midday and the bathroom pop-up late in the evening, each with its media, lights, the last day's temperature and the heating, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/room-pop-up.webp">
 
-A pop-up for each room, with its media, lights and climate. [More](https://github.com/hazymorning/origami/tree/main/dashboard/room)
+A pop-up for each room, built from blocks for its media, lights, climate and plugs. [More](https://github.com/hazymorning/origami/tree/main/dashboard/room)
 
 ### Climate
 

@@ -1,3 +1,66 @@
-# The bathroom alone, with the states of the room pop-up's image in the main README
+# The bathroom at midday with a podcast on the speaker, and late in the evening with a bath, music
+# over Bluetooth and the heating, as in the main README, scrolled to the end. The graph shows the last day before each time.
 from: room-pop-up
-mode: dark
+messages:
+  history/stream:
+    states:
+      sensor.bathroom_temperature:
+      - {s: '20.9', lu: 1793707200}
+      - {s: '20.7', lu: 1793718000}
+      - {s: '20.4', lu: 1793728800}
+      - {s: '20.2', lu: 1793737800}
+      - {s: '20.9', lu: 1793739600}
+      - {s: '22.1', lu: 1793741400}
+      - {s: '21.8', lu: 1793743200}
+      - {s: '21.2', lu: 1793746800}
+      - {s: '20.7', lu: 1793750400}
+      - {s: '20.4', lu: 1793754000}
+      - {s: '20.2', lu: 1793757600}
+      - {s: '20.0', lu: 1793761200}
+      - {s: '19.8', lu: 1793764800}
+      - {s: '19.7', lu: 1793768400}
+      - {s: '19.6', lu: 1793771100}
+      - {s: '20.3', lu: 1793772900}
+      - {s: '21.4', lu: 1793774700}
+      - {s: '22.3', lu: 1793776500}
+      - {s: '22.5', lu: 1793778300}
+      - {s: '22.0', lu: 1793780100}
+      - {s: '21.6', lu: 1793782800}
+      - {s: '21.4', lu: 1793786400}
+      - {s: '21.3', lu: 1793793600}
+      - {s: '21.1', lu: 1793800800}
+      - {s: '20.8', lu: 1793808000}
+      - {s: '20.4', lu: 1793815200}
+      - {s: '20.1', lu: 1793822400}
+      - {s: '19.9', lu: 1793825100}
+      - {s: '20.6', lu: 1793826900}
+      - {s: '21.7', lu: 1793828700}
+      - {s: '22.7', lu: 1793830500}
+      - {s: '23.4', lu: 1793831700}
+      climate.bathroom:
+      - {s: heat, lu: 1793707200, a: {hvac_action: idle}}
+      - {s: heat, lu: 1793738700, a: {hvac_action: heating}}
+      - {s: heat, lu: 1793744100, a: {hvac_action: idle}}
+      - {s: heat, lu: 1793771100, a: {hvac_action: heating}}
+      - {s: heat, lu: 1793776500, a: {hvac_action: idle}}
+      - {s: heat, lu: 1793825100, a: {hvac_action: heating}}
+light:
+  open: '#popup_bathroom'
+  cards:
+  - file: room/bathroom.yaml
+  states:
+    media_player.bathroom:
+      state: playing
+      attributes: {friendly_name: Bathroom, volume_level: 0.18, media_title: Field Notes, media_artist: Quiet Hour, media_content_type: podcast, entity_picture: /local/cover-1.jpg, source: WiFi, source_list: [WiFi, Bluetooth], group_members: [media_player.bathroom]}
+    light.bathroom:
+      state: 'off'
+      attributes: {friendly_name: Bathroom, supported_color_modes: [brightness], entity_id: [light.bathroom_mirror, light.bathroom_night_light]}
+    light.bathroom_mirror: {state: 'off', attributes: {friendly_name: Mirror, supported_color_modes: [brightness]}}
+    light.bathroom_night_light: {state: 'off', attributes: {friendly_name: Night light, supported_color_modes: [brightness]}}
+    sensor.bathroom_temperature: {state: '21.3', attributes: {unit_of_measurement: °C, device_class: temperature, friendly_name: Bathroom temperature}}
+    sensor.bathroom_humidity: {state: '58', attributes: {unit_of_measurement: '%', device_class: humidity, friendly_name: Bathroom humidity}}
+    climate.bathroom:
+      state: heat
+      attributes: {friendly_name: Bathroom, hvac_action: idle, hvac_modes: ['off', heat], temperature: 21, current_temperature: 21.3, min_temp: 7, max_temp: 30, target_temp_step: 0.5}
+dark:
+  scroll: end

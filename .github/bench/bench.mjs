@@ -12,7 +12,8 @@
 //     shot, such as birds that cross the weather card's sky. moon sets the weather card's moon, from 0 for a new moon to 0.5
 //     for a full one. A tap with fire-dom-event reaches the page as ll-custom, as in Home Assistant after a confirmation.
 //     tools stands in for Bubble Card Tools with every module, and gives some of them another version, such as an older one.
-//     A scenario that opens a pop-up with open, or sets viewport, also gets a shot of the whole page.
+//     A scenario that opens a pop-up with open, or sets viewport, also gets a shot of the whole page. scroll moves the open
+//     pop-up's content down by that many px, or to its end with end, before the shots.
 //     Files of this repository that a card loads from jsDelivr come from the working tree.
 //
 // It needs Node, then `npm ci` and `npx playwright install chromium` in this folder.
@@ -354,6 +355,15 @@ try {
       }, Number(scenario.advance) || 0);
       // Taps that a scenario makes before the shots, such as on a key that opens a mini pop-up
       for (const sel of scenario.click || []) { await p.click(sel); await p.waitForTimeout(900); }
+      // scroll moves the open pop-up's content down by that many px, or to its end with end, so a shot shows its lower part
+      if (scenario.scroll) {
+        await p.evaluate((y) => document.querySelectorAll('bubble-card').forEach((bc) => {
+          const pop = bc.shadowRoot?.querySelector('.bubble-pop-up') || bc.querySelector?.('.bubble-pop-up');
+          const box = pop?.classList.contains('is-popup-opened') && pop.querySelector('.bubble-pop-up-container');
+          if (box) box.scrollTop = y === 'end' ? box.scrollHeight : Number(y);
+        }), scenario.scroll);
+        await p.waitForTimeout(600);
+      }
       fs.mkdirSync(outDir, { recursive: true });
       for (const [i, s] of (await p.$$('.shot')).entries()) await s.screenshot({ path: path.join(outDir, `${(await s.getAttribute('data-id')) || i}-${mode}.png`) });
       if (scenario.open || scenario.viewport) await p.screenshot({ path: path.join(outDir, `page-${mode}.png`) });

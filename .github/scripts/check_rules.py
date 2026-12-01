@@ -198,6 +198,16 @@ for name in READMES:
             fail(name, f"links to {target}, which doesn't exist")
         elif anchor and path.is_file() and path.suffix == ".md" and anchor not in anchors(path):
             fail(name, f"links to {target}, but that heading doesn't exist")
+        # A link to lines of a card's file, such as a block of the room pop-up, starts at the block's comment and ends with the
+        # block, so it still fits after the file changes
+        elif anchor and path.is_file() and path.suffix == ".yaml" and (span := re.fullmatch(r"L(\d+)-L(\d+)", anchor)):
+            lines = path.read_text(encoding="utf-8").splitlines()
+            a, b = int(span.group(1)), int(span.group(2))
+            indent = lambda line: len(line) - len(line.lstrip())
+            if not (1 <= a < b <= len(lines)) or not lines[a - 1].lstrip().startswith("#"):
+                fail(name, f"links to {target}, which doesn't start at a block's comment")
+            elif b < len(lines) and lines[b].strip() and indent(lines[b]) > indent(lines[a - 1]):
+                fail(name, f"links to {target}, which ends inside the block")
 
 
 # Parts: each part's README has its sections in order, keeps everything optional out of Requirements and Setup,

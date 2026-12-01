@@ -18,6 +18,8 @@ side by side, and has:
     where replace changes the file's text, such as a room's name, and with sets or deletes top-level keys.
   drop: the files of cards to leave out, such as the climate table that another file's cards have
     only: [names] keeps only the bottom sub-buttons with these names, such as two of the favorites
+    pick: a name takes only one block of the file: the first stack whose first card has this name, such as a heading,
+    or else the first card with this name, such as Speaker, or with this entity, such as sensor.dinner_tonight
     copy: {entity: [entities]} repeats every list entry whose entity is the entity once for each of the others, right after it,
     as a part's README says to add more of something, such as the rows of a speaker for more speakers
   home: true puts the home view behind the cards
@@ -26,14 +28,15 @@ side by side, and has:
   time: the clock, and clock: the time in the status bar. Each image's status bar moves home.yaml's clock by a few minutes and
     has its own battery, Wi-Fi and signal, so no two look the same. An image's own clock, battery, wifi (1 to 3) or cell (1 to 4)
     sets one exactly.
-  click, preview, admin, scale, seed, advance, moon, tools: passed to the bench, as bench.mjs describes
+  click, scroll, preview, admin, scale, seed, advance, moon, tools: passed to the bench, as bench.mjs describes
   width: the width of a panel. trim: space in px to cut from a panel's top, such as above a heading
   bottom: a panel shows only this many px from the bottom of a phone-sized page, for a bar at its edge
   cut: a phone shows only this many px from its top, and bottom only this many px from its bottom, flush with the image's edge
   light and dark: any of these keys for one mode only, so the dark image can show another moment than the light one.
     home.yaml has them too, for the whole home.
   mode: light or dark makes an image of that mode alone, such as one room in the room pop-up's README
-  from: another image's file, whose keys come first, such as the room pop-up's for one of its rooms
+  from: another image's file, whose keys come first, such as the room pop-up's for one of its rooms. That file can take
+    another one with from too. The last file that sets home decides, and open: '' opens no pop-up, such as for one block.
 
 hero.yaml makes images/v3/hero-light.webp and hero-dark.webp, the README's first image. Each of its phones takes another
 image's file with from and changes its keys in the same way, and hero.mjs puts the screens on phones in 3D beside the
@@ -99,6 +102,8 @@ def card(c):
         for a, b in (c.get('replace') or {}).items():
             text = text.replace(a, b)
         out = yaml.safe_load(text)
+        if 'pick' in c:
+            out = pick(out, c['pick'])
         if 'copy' in c:
             out = copies(out, c['copy'])
         if 'only' in c:
@@ -114,6 +119,26 @@ def card(c):
         # Cards inside a stack, a grid or a conditional card can come from files too
         return {k: ([card(x) for x in v] if k == 'cards' and isinstance(v, list) else card(v) if k == 'card' else v) for k, v in c.items()}
     return c
+
+
+def pick(node, name):
+    """The first stack whose first card has this name, such as a block under its heading, or else the first card with this name or entity"""
+    def walk(n, test):
+        if isinstance(n, dict):
+            if test(n):
+                return n
+            n = list(n.values())
+        if isinstance(n, list):
+            for x in n:
+                found = walk(x, test)
+                if found is not None:
+                    return found
+        return None
+    stack = lambda n: n.get('type') == 'vertical-stack' and isinstance(n.get('cards'), list) and n['cards'] and isinstance(n['cards'][0], dict) and n['cards'][0].get('name') == name
+    found = walk(node, stack) or walk(node, lambda n: 'type' in n and (n.get('entity') if '.' in name else n.get('name')) == name)
+    if found is None:
+        sys.exit(f'pick: no block named {name}')
+    return found
 
 
 def copies(node, copy):
@@ -211,7 +236,7 @@ def shoot(mode, home, files, work, phone_page):
     keys = layer(mode, home, *files)
     drop = keys.get('drop') or []
     cards = [card(c) for c in keys.get('cards', []) if not (isinstance(c, dict) and c.get('file') in drop)]
-    if any(f.get('home') for f in files):
+    if next((f['home'] for f in reversed(files) if 'home' in f), False):
         cards = [card(c) for c in home['home']] + cards
     scenario = {
         'time': keys['time'],
@@ -222,7 +247,7 @@ def shoot(mode, home, files, work, phone_page):
         # A phone page is a sections view on a phone, which pads its sides as Home Assistant does
         'sections': [{'id': 'shot', 'width': PHONE['width'] if phone_page else keys.get('width', 396), 'cards': cards, **({'phone': True} if phone_page else {})}],
     }
-    for k in ('open', 'click', 'preview', 'admin', 'scale', 'seed', 'advance', 'moon', 'tools'):
+    for k in ('open', 'click', 'scroll', 'preview', 'admin', 'scale', 'seed', 'advance', 'moon', 'tools'):
         if k in keys:
             scenario[k] = keys[k]
     path = os.path.join(work, f'scenario-{mode}.yaml')
@@ -265,11 +290,17 @@ def hero(name, spec):
         save(Image.open(job['out']), os.path.join(OUT, f'{name}-{mode}.webp'), False)
 
 
+def chain(name):
+    """The image's file after the file it takes with from, and that file's own from before it"""
+    spec = load(os.path.join(HERE, name + '.yaml'))
+    return (chain(spec['from']) if 'from' in spec else []) + [spec]
+
+
 def make(name):
     spec = load(os.path.join(HERE, name + '.yaml'))
     if spec.get('kind') == 'hero':
         return hero(name, spec)
-    files = [load(os.path.join(HERE, spec['from'] + '.yaml')), spec] if 'from' in spec else [spec]
+    files = chain(name)
     spec = {k: v for f in files for k, v in f.items()}
     home = load(os.path.join(HERE, 'home.yaml'))
     work = os.path.join(CACHE, 'images', name)

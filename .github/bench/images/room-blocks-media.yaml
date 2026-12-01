@@ -1,0 +1,14 @@
+# The media blocks of the room pop-up. Light: the living room's speaker at midday and the console's plug. Dark: the TV
+# late in the evening, which takes the speaker's place while the speaker plays its sound, with what's cast to it.
+kind: panel
+home: false
+open: ''
+from: room-pop-up-living-room
+light:
+  cards:
+  - {file: room/living-room.yaml, pick: Speaker}
+  - {file: room/living-room.yaml, pick: Console}
+dark:
+  cards:
+  - {file: room/living-room.yaml, pick: TV}
+  - {file: room/living-room.yaml, pick: Console}

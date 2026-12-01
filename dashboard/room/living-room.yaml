@@ -358,6 +358,30 @@ cards:
                       [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
                       .find(([top]) => t <= top)?.[1] ?? 'transparent')
                       (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+          # The last day's temperature in the colors of the dot, with the heating behind it. A tap opens the temperature's history.
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            entity: sensor.living_room_temperature
+            show_icon: false
+            show_name: false
+            modules:
+              - origami_base
+              - origami_graph
+            origami_base:
+              frameless: true
+            origami_graph:
+              entities:
+                - sensor.living_room_temperature
+                - climate.living_room
+              color: temperature
+              grid: true
+              points: last
+            tap_action:
+              action: more-info
+            button_action:
+              tap_action:
+                action: more-info
           # The fan card hides while the fan is unavailable, such as when it is unplugged
           - type: conditional
             conditions:
@@ -489,6 +513,11 @@ cards:
             - name: Everything off
               icon: mdi:power
               show_name: true
+              # Rests while everything in the list is off already
+              origami_button:
+                disabled: >-
+                  ${['light.living_room', 'media_player.living_room_tv', 'switch.living_room_console', 'fan.living_room']
+                  .every((id) => ['off', 'standby', 'unavailable', 'unknown'].includes(states(id)))}
               tap_action:
                 action: perform-action
                 perform_action: homeassistant.turn_off

@@ -1,3 +1,71 @@
-# The living room alone, with the states of the room pop-up's image in the main README
+# The living room at midday with music from the speaker, as in the main README, and late in the evening with the TV on,
+# the console and the Evening scene, scrolled to the end, with the last day's temperature and the heating behind it.
 from: room-pop-up
-mode: light
+messages:
+  history/stream:
+    states:
+      sensor.living_room_temperature:
+      - {s: '21.3', lu: 1793707200}
+      - {s: '21.5', lu: 1793714400}
+      - {s: '21.2', lu: 1793721600}
+      - {s: '21.0', lu: 1793725200}
+      - {s: '21.6', lu: 1793727900}
+      - {s: '21.9', lu: 1793730600}
+      - {s: '21.6', lu: 1793736000}
+      - {s: '21.1', lu: 1793743200}
+      - {s: '20.5', lu: 1793750400}
+      - {s: '20.1', lu: 1793757600}
+      - {s: '19.8', lu: 1793764800}
+      - {s: '19.7', lu: 1793772000}
+      - {s: '20.4', lu: 1793774700}
+      - {s: '21.1', lu: 1793777400}
+      - {s: '21.0', lu: 1793782800}
+      - {s: '21.2', lu: 1793790000}
+      - {s: '21.4', lu: 1793795400}
+      - {s: '21.5', lu: 1793800800}
+      - {s: '21.1', lu: 1793808000}
+      - {s: '20.8', lu: 1793815200}
+      - {s: '21.3', lu: 1793817900}
+      - {s: '21.5', lu: 1793820600}
+      - {s: '21.1', lu: 1793826000}
+      - {s: '20.6', lu: 1793831400}
+      climate.living_room:
+      - {s: heat, lu: 1793707200, a: {hvac_action: idle}}
+      - {s: heat, lu: 1793725200, a: {hvac_action: heating}}
+      - {s: heat, lu: 1793731500, a: {hvac_action: idle}}
+      - {s: heat, lu: 1793772000, a: {hvac_action: heating}}
+      - {s: heat, lu: 1793777400, a: {hvac_action: idle}}
+      - {s: heat, lu: 1793815200, a: {hvac_action: heating}}
+      - {s: heat, lu: 1793820600, a: {hvac_action: idle}}
+dark:
+  open: '#popup_living_room'
+  cards:
+  - file: room/living-room.yaml
+  scroll: end
+  states:
+    media_player.living_room_tv: {state: 'on', attributes: {friendly_name: Living room TV}}
+    media_player.living_room_tv_cast: {state: playing, attributes: {friendly_name: Living room TV, app_name: Netflix, media_title: Before the Storm, media_content_type: video, entity_picture: /local/tv-2.jpg}}
+    media_player.living_room:
+      state: playing
+      attributes: {friendly_name: Living room, volume_level: 0.3, source: Optical In, source_list: [WiFi, Bluetooth, Optical In], group_members: [media_player.living_room]}
+    switch.living_room_console: {state: 'on', attributes: {friendly_name: Console}}
+    light.living_room:
+      state: 'on'
+      attributes: {friendly_name: Living room, brightness: 120, supported_color_modes: [brightness], color_mode: brightness, entity_id: [light.living_room_floor_lamp, light.living_room_string_lights, light.living_room_tv, light.living_room_table_lamp, light.living_room_ceiling]}
+    light.living_room_floor_lamp: {state: 'on', attributes: {friendly_name: Floor lamp, brightness: 110, supported_color_modes: [brightness], color_mode: brightness}}
+    light.living_room_string_lights: {state: 'on', attributes: {friendly_name: String lights, brightness: 140, supported_color_modes: [brightness], color_mode: brightness}}
+    light.living_room_tv: {state: 'on', attributes: {friendly_name: TV light, brightness: 60, supported_color_modes: [brightness], color_mode: brightness}}
+    light.living_room_table_lamp: {state: 'on', attributes: {friendly_name: Table lamp, brightness: 120, supported_color_modes: [brightness], color_mode: brightness}}
+    light.living_room_ceiling: {state: 'off', attributes: {friendly_name: Ceiling, supported_color_modes: [brightness]}}
+    scene.living_room_evening: {state: '2026-11-04T18:02:00+00:00', attributes: {friendly_name: Evening}}
+    scene.living_room_late: {state: '2026-11-03T21:40:00+00:00', attributes: {friendly_name: Late}}
+    scene.living_room_night: {state: '2026-11-03T23:10:00+00:00', attributes: {friendly_name: Night}}
+    scene.living_room_dinner: {state: '2026-11-02T19:00:00+00:00', attributes: {friendly_name: Dinner}}
+    scene.living_room_movie: {state: '2026-11-01T20:30:00+00:00', attributes: {friendly_name: Movie}}
+    scene.living_room_morning: {state: '2026-11-04T07:05:00+00:00', attributes: {friendly_name: Morning}}
+    fan.living_room: {state: 'off', attributes: {friendly_name: Living room fan, percentage: 0, percentage_step: 33.33}}
+    sensor.living_room_temperature: {state: '20.6', attributes: {unit_of_measurement: °C, device_class: temperature, friendly_name: Living room temperature}}
+    sensor.living_room_humidity: {state: '55', attributes: {unit_of_measurement: '%', device_class: humidity, friendly_name: Living room humidity}}
+    climate.living_room:
+      state: heat
+      attributes: {friendly_name: Living room, hvac_action: idle, hvac_modes: ['off', heat], temperature: 20, current_temperature: 20.6, min_temp: 7, max_temp: 30, target_temp_step: 0.5}

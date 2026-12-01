@@ -9,7 +9,9 @@ Origami 3.1 adds graphs, a climate pop-up and more room pop-ups. It's still made
 - The navigation bar's filled buttons are keys of card background, its badges and the group link on the cover are a little smaller and filled, and with music and the TV the cards keep their whole shadows.
 - A new Graph module draws the history of entities as quiet lines, bars or states, below a card's content or softly behind it. A color, colors by value or state, a fixed scale, guide lines, a good range, the newest values and the energy of each day take one option each, tabs switch between graphs, and the card's values can become its legend.
 - A new climate pop-up shows every room's climate in one place: how the home feels, the windows, the heating, the last day inside and outside, and a table of the rooms.
-- The bathroom pop-up shows its temperature over the last day with the heating behind it, and the office pop-up its desk's energy as a bar for each day of the last week.
+- The living room and bathroom pop-ups show their temperature over the last day with the heating behind it, and the office pop-up its desk's energy as a bar for each day of the last week.
+- **Everything off**, and **Done for the day** in the office, rest while everything in their list is off already.
+- The room pop-up's README shows each room at two moments and every block in a picture, with a table of what each block needs and a link to its lines in the file, ready to copy.
 - Graph's guide values stand in a column at the end of the graph, so they never cover a line or a bar, and bars without a line are as strong as a line.
 - While music plays in a room, its card shows a note in place of the arrow, and a TV while the TV is on.
 - The arrow at the top of a room card is as large as the room's icon and stands in the same square on the other side.
