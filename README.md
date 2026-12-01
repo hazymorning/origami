@@ -17,7 +17,7 @@ This is the documentation of a personal Home Assistant dashboard and its parts, 
 > [!NOTE]
 > **Setting this up takes a while.** It tries to work with Home Assistant, not around it or on top of it. This means most parts need a module, a helper or a script next to the card, and each part's README lists them. [How Origami is built](#how-origami-is-built) explains this further.
 
-[Get started](#get-started) · [Home view](#home-view) · [Pop-ups](#pop-ups) · [More](#more)
+[Get started](#get-started) · [Home view](#home-view) · [Pop-ups](#pop-ups) · [Graphs](#graphs) · [More](#more)
 
 ## Get started
 
@@ -183,6 +183,20 @@ A look at the server's health, backups and updates. [More](https://github.com/ha
 <img width="800" alt="The vacuum pop-up while it cleans, and docked with a full bin, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/vacuum-pop-up.webp">
 
 Cleaning for the whole home or just one room. [More](https://github.com/hazymorning/origami/tree/main/dashboard/vacuum)
+
+## Graphs
+
+### Energy
+
+<img width="800" alt="The energy of the last week as a bar for each day, green up to 10 kWh, then amber and red, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/energy.webp">
+
+How much energy the home used today and on each day of the last week. [More](https://github.com/hazymorning/origami/tree/main/dashboard/energy)
+
+### Room climate
+
+<img width="800" alt="The living room's temperature over the last day in the colors of the room cards, with the heating as soft blocks behind it, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/room-climate.webp">
+
+A room's temperature over the last day, with the heating behind it. [More](https://github.com/hazymorning/origami/tree/main/dashboard/room-climate)
 
 ## More
 

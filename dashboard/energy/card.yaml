@@ -1,0 +1,24 @@
+# Today's energy so far, and the last week as a bar for each day, from midnight to midnight.
+# A day turns amber from 10 kWh and red from 14 kWh.
+type: custom:bubble-card
+card_type: button
+button_type: state
+entity: sensor.energy_today
+name: Energy
+icon: mdi:lightning-bolt
+modules:
+  - origami_base
+  - origami_graph
+origami_graph:
+  entities:
+    - entity: sensor.energy_today
+      type: bars
+  hours_to_show: 168
+  grid: true
+  colors:
+    - from: 0
+      color: green
+    - from: 10
+      color: amber
+    - from: 14
+      color: red

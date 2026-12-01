@@ -1,0 +1,96 @@
+# The energy card with the example home's last week, as in the Graph module's image: today at 10.3 kWh, and a bar for each day
+kind: panel
+states:
+  sensor.energy_today:
+    state: '10.3'
+    attributes:
+      friendly_name: Energy today
+      unit_of_measurement: kWh
+      device_class: energy
+      state_class: total_increasing
+messages:
+  history/stream:
+    states:
+      sensor.energy_today:
+      - s: '0.00'
+        lu: 1793145600
+      - s: '1.72'
+        lu: 1793174400
+      - s: '3.87'
+        lu: 1793192400
+      - s: '6.02'
+        lu: 1793214000
+      - s: '8.60'
+        lu: 1793226600
+      - s: '0.00'
+        lu: 1793232000
+      - s: '1.88'
+        lu: 1793260800
+      - s: '4.23'
+        lu: 1793278800
+      - s: '6.58'
+        lu: 1793300400
+      - s: '9.40'
+        lu: 1793313000
+      - s: '0.00'
+        lu: 1793318400
+      - s: '1.56'
+        lu: 1793347200
+      - s: '3.51'
+        lu: 1793365200
+      - s: '5.46'
+        lu: 1793386800
+      - s: '7.80'
+        lu: 1793399400
+      - s: '0.00'
+        lu: 1793404800
+      - s: '2.24'
+        lu: 1793433600
+      - s: '5.04'
+        lu: 1793451600
+      - s: '7.84'
+        lu: 1793473200
+      - s: '11.20'
+        lu: 1793485800
+      - s: '0.00'
+        lu: 1793491200
+      - s: '2.92'
+        lu: 1793520000
+      - s: '6.57'
+        lu: 1793538000
+      - s: '10.22'
+        lu: 1793559600
+      - s: '14.60'
+        lu: 1793572200
+      - s: '0.00'
+        lu: 1793577600
+      - s: '1.78'
+        lu: 1793606400
+      - s: '4.00'
+        lu: 1793624400
+      - s: '6.23'
+        lu: 1793646000
+      - s: '8.90'
+        lu: 1793658600
+      - s: '0.00'
+        lu: 1793664000
+      - s: '2.48'
+        lu: 1793692800
+      - s: '5.58'
+        lu: 1793710800
+      - s: '8.68'
+        lu: 1793732400
+      - s: '12.40'
+        lu: 1793745000
+      - s: '0.00'
+        lu: 1793750400
+      - s: '2.06'
+        lu: 1793779200
+      - s: '4.64'
+        lu: 1793797200
+      - s: '7.21'
+        lu: 1793818800
+      - s: '10.30'
+        lu: 1793831400
+cards:
+- file: energy/card.yaml
