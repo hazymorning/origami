@@ -3,7 +3,7 @@ card_type: pop-up
 hash: '#popup_fan'
 name: Fan
 show_header: false
-popup_mode: fit-content
+popup_mode: adaptive-dialog
 margin: 7px
 with_bottom_offset: true
 modules:

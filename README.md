@@ -17,7 +17,7 @@ This is the documentation of a personal Home Assistant dashboard and its parts, 
 > [!NOTE]
 > **Setting this up takes a while.** It tries to work with Home Assistant, not around it or on top of it. This means most parts need a module, a helper or a script next to the card, and each part's README lists them. [How Origami is built](#how-origami-is-built) explains this further.
 
-[Get started](#get-started) · [Home view](#home-view) · [Pop-ups](#pop-ups) · [Updates](#updates) · [More](#more)
+[Get started](#get-started) · [Home view](#home-view) · [Pop-ups](#pop-ups) · [More](#more)
 
 ## Get started
 
@@ -174,12 +174,6 @@ A look at the server's health, backups and updates. [More](https://github.com/ha
 <img width="800" alt="The vacuum pop-up while it cleans, and docked with a full bin, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/vacuum-pop-up.webp">
 
 Cleaning for the whole home or just one room. [More](https://github.com/hazymorning/origami/tree/main/dashboard/vacuum)
-
-## Updates
-
-<img width="800" alt="The update card with two newer modules, and after it replaced them, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/update-card.webp">
-
-The modules of each new release in one tap, from a card of its own or from a row in the server pop-up. [More](https://github.com/hazymorning/origami/tree/main/dashboard/update)
 
 ## More
 

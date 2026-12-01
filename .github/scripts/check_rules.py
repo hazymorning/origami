@@ -2,10 +2,11 @@
 
 The checks look for AI attribution in the files and commit messages, check
 each module's basics, keep entity IDs out of the modules, keep card-mod out of
-the dashboard and margin_top_desktop out of its pop-ups, and check the writing
-rules in the docs that follow them. They also check that the README's release
-badge names the newest release and list the screenshots that are still
-placeholders. They run in about a second.
+the dashboard and margin_top_desktop out of its pop-ups, check that each pop-up
+is an adaptive dialog, and check the writing rules in the docs that follow
+them. They also check that the README's release badge names the newest release
+and list the screenshots that are still placeholders. They run in about a
+second.
 
     python3 .github/scripts/check_rules.py [--release] [git range]
 
@@ -99,10 +100,16 @@ for path in [ROOT / "README.md", *sorted((ROOT / "dashboard").glob("**/*.yaml"))
 
 # Pop-ups leave margin_top_desktop empty. Bubble Card uses it on every screen from 768 px wide, tablets and phones on
 # their side too, and takes it twice from a pop-up in the middle of the screen, so a percentage left little more than its title.
+# Every pop-up is an adaptive dialog with the bottom offset: a sheet on a phone, and in the middle of a wider screen.
 for path in sorted((ROOT / "dashboard").glob("**/*.yaml")):
-    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+    text = path.read_text(encoding="utf-8")
+    for n, line in enumerate(text.splitlines(), 1):
         if re.match(r"\s*margin_top_desktop:", line):
             fail(f"{path.relative_to(ROOT)}:{n}", "sets margin_top_desktop, which shrinks the pop-up on tablets and computers")
+    card = yaml.safe_load(text)
+    if isinstance(card, dict) and card.get("card_type") == "pop-up":
+        if card.get("popup_mode") != "adaptive-dialog" or card.get("with_bottom_offset") is not True:
+            fail(str(path.relative_to(ROOT)), "needs popup_mode: adaptive-dialog and with_bottom_offset: true, like every pop-up")
 
 
 # Writing rules, in the docs that follow them

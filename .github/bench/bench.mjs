@@ -13,7 +13,7 @@
 //     for a full one. A tap with fire-dom-event reaches the page as ll-custom, as in Home Assistant after a confirmation.
 //     tools stands in for Bubble Card Tools with every module, and gives some of them another version, such as an older one.
 //     A scenario that opens a pop-up with open, or sets viewport, also gets a shot of the whole page.
-//     Files of this repository that a card loads from jsDelivr or GitHub come from the working tree.
+//     Files of this repository that a card loads from jsDelivr come from the working tree.
 //
 // It needs Node, then `npm ci` and `npx playwright install chromium` in this folder.
 // Bubble Card's version below is downloaded once into .cache. Raise it when the dashboard moves to a newer Bubble Card.
@@ -321,13 +321,6 @@ try {
       const file = path.join(repo, decodeURIComponent(route.request().url().match(/@[^/]+\/([^?#]+)/)[1]));
       if (!file.startsWith(repo + path.sep) || !fs.existsSync(file)) return route.fulfill({ status: 404 });
       return route.fulfill({ body: fs.readFileSync(file), contentType: types[path.extname(file)] || 'application/octet-stream' });
-    });
-    // So do its files on GitHub at any branch or release, such as the modules that the update card compares
-    await context.route(/^https:\/\/raw\.githubusercontent\.com\/hazymorning\/origami\/[^/]+\/([^?#]+)/, (route) => {
-      const cors = { 'access-control-allow-origin': '*' };
-      const file = path.join(repo, decodeURIComponent(route.request().url().match(/origami\/[^/]+\/([^?#]+)/)[1]));
-      if (!file.startsWith(repo + path.sep) || !fs.existsSync(file)) return route.fulfill({ status: 404, headers: cors });
-      return route.fulfill({ body: fs.readFileSync(file), contentType: 'text/plain', headers: cors });
     });
     const p = await context.newPage();
     if (shot && scenario.time) await p.clock.setFixedTime(new Date(scenario.time));

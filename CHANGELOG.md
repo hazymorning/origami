@@ -11,7 +11,7 @@
 - Base's new `art` puts a picture in a card's icon and softly behind the card, such as tonight's dinner.
 - The room pop-up has two more examples, an office with its desk and a kitchen with tonight's dinner, and the bathroom's speaker makes announcements.
 - A percent sign has a space before it in every language, as on Bubble Card's sliders, such as 52 %.
-- The server pop-up draws its load with the Graph module instead of Plotly Graph Card, with processor and memory as its legend, and its list can update the Origami modules.
+- The server pop-up draws its load with the Graph module instead of Plotly Graph Card, with processor and memory as its legend.
 - Rows of tiles and buttons that scroll sideways should now swipe on iPhones and iPads too.
 - The music, TV and fan cards have the same space above their slider as the light cards, with `rows: auto` and `bottom_layout: rows` instead of `rows: '2.2'`.
 - Chips in a row of buttons are as tall as the chips in a header and have the same room around their icon, so a row with larger icons no longer looks squeezed.
@@ -22,23 +22,22 @@
 - Several entities in one Graph entry add up, such as how many thermostats heated, and `state` says which states count. A thermostat that reports no action shows its mode, as in Home Assistant's history.
 - An entry's `name` puts it in a legend below the graph, and keys anywhere on the page can show a graph's tabs, such as in a header with Header's new `value_style: tabs`.
 - While a graph's history loads, a small ring turns in its place, and the graph fades in once it has values to draw.
-- A new Update module replaces the Origami modules with the ones of the installed release in one tap, from its own card or from a row in a list.
 - The pop-ups' hidden backdrop no longer keeps its blur until the first pop-up closes, which should give phones a little less to do.
 - The weather part now uses Origami Weather 1.7's own layouts: the diorama, the sky instead of the comparison, and a new house. The pictures are built in, and the 3.0 versions keep working.
 - A tap on the diorama shows the next days, borrowed from Origami Weather's Sky layout, and a tap on its temperature opens the weather's dialog.
 - On tablets and computers, the pop-ups use the screen's whole height. They no longer set `margin_top_desktop`, which Bubble Card takes from every screen at least 768 px wide, and twice from a pop-up in the middle, so the favorites and TV pop-ups shrank to little more than their title.
-- The music, vacuum and server pop-ups open in the middle of a wider screen, like the favorites, lights and TV pop-ups, and the lights and server pop-ups are as wide as the others.
+- Every pop-up opens in the middle of a wider screen, as the favorites, lights and TV pop-ups did, and all of them are as wide. The rooms end with the same space below their content as the other pop-ups.
 - With `popup_mode: adaptive-dialog`, a pop-up in the middle of a wider screen casts the shadow of what lies above, as a centered one does.
 - Media's group badge stands in a small gap cut into the cover, so the card shows around it, instead of a ring in the card's color.
 
 ### Updating
 
 1. Update Origami under [Updates](https://my.home-assistant.io/redirect/updates/).
-2. Only the first time: add the Update module, as under [Get started](https://github.com/hazymorning/origami#get-started), and then the [update card](https://github.com/hazymorning/origami/tree/main/dashboard/update).
-3. Select **Update** on the card, then **Reload**.
-4. Only the first time: delete `margin_top_desktop` from the YAML of every pop-up, so the pop-ups use the whole height on tablets and computers.
+2. In the editor of any Bubble card, open **Modules**, then **My Modules**, and paste each module's new version from [`bubble_card/modules`](https://github.com/hazymorning/origami/tree/main/bubble_card/modules) over its old one.
+3. Only the first time: delete `margin_top_desktop` from the YAML of every pop-up, so the pop-ups use the whole height on tablets and computers.
+4. Only the first time, and only for tablets and computers: add `popup_mode: adaptive-dialog` and `with_bottom_offset: true` to every pop-up, so it opens in the middle of a wider screen. In a room pop-up, also change the last card's `padding` from `var(--ha-space-6) 0 100px 0` to `var(--ha-space-6) 0 0 0`.
 
-From then on, an update takes only steps 1 and 3.
+From then on, an update takes only steps 1 and 2.
 
 ## 3.0 · The Final Fold
 
