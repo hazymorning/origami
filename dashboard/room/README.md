@@ -6,25 +6,25 @@ One pop-up for each room, built from blocks for the room's devices: media, light
 
 ### Living room
 
-<img width="800" alt="The living room pop-up at midday with music on the speaker, the console, one lamp, the last day's temperature and the fan, and late in the evening at its end with four lamps on, the heating and Everything off, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/room-pop-up-living-room.webp">
+<img width="800" alt="The living room pop-up at midday with music on the speaker, the console, one lamp, the last day's temperature and the fan, and late in the evening at its end with four lamps on, the heating and Everything off, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/room-pop-up-living-room.webp">
 
 A TV that plays through the speaker, a console, lamps with scenes, the last day's temperature, a fan and the heating. [`living-room.yaml`](living-room.yaml)
 
 ### Bathroom
 
-<img width="800" alt="The bathroom pop-up at midday with a podcast on the speaker and the announcements, and late in the evening at its end with a bath, the last day's temperature and the heating on, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/room-pop-up-bathroom.webp">
+<img width="800" alt="The bathroom pop-up at midday with a podcast on the speaker and the announcements, and late in the evening at its end with a bath, the last day's temperature and the heating on, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/room-pop-up-bathroom.webp">
 
 Announcements on the speaker, such as that dinner's ready, and the heating for a bath. [`bathroom.yaml`](bathroom.yaml)
 
 ### Kitchen
 
-<img width="800" alt="The kitchen pop-up at midday with tonight's dinner, music and the counter light, and late in the evening at its end with the light on by motion, the heating and the air purifier, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/room-pop-up-kitchen.webp">
+<img width="800" alt="The kitchen pop-up at midday with tonight's dinner, music and the counter light, and late in the evening at its end with the light on by motion, the heating and the air purifier, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/room-pop-up-kitchen.webp">
 
 Tonight's dinner on top, a light that turns on with motion, and an air purifier. [`kitchen.yaml`](kitchen.yaml)
 
 ### Office
 
-<img width="800" alt="The office pop-up at midday with music, the computer and the monitor on and the desk's energy, and late in the evening at its end with everything off, so Done for the day rests, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/room-pop-up-office.webp">
+<img width="800" alt="The office pop-up at midday with music, the computer and the monitor on and the desk's energy, and late in the evening at its end with everything off, so Done for the day rests, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/room-pop-up-office.webp">
 
 A desk with three plugs and their energy, which **Done for the day** turns off with the lamp. [`office.yaml`](office.yaml)
 
@@ -64,7 +64,7 @@ Each block is a card or a stack of cards in the examples, and its link opens it 
 
 ### Media
 
-<img width="800" alt="The living room's speaker playing at midday and its console off, and late in the evening the TV with what's cast to it and the console on, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/room-blocks-media.webp">
+<img width="800" alt="The living room's speaker playing at midday and its console off, and late in the evening the TV with what's cast to it and the console on, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/room-blocks-media.webp">
 
 #### Speaker
 
@@ -84,7 +84,7 @@ Something the room looks forward to, like tonight's dinner from a meal planner o
 
 ### Lights
 
-<img width="800" alt="The living room's lamps at midday with one of five on, and late in the evening with four on after the Evening scene, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/room-blocks-lights.webp">
+<img width="800" alt="The living room's lamps at midday with one of five on, and late in the evening with four on after the Evening scene, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/room-blocks-lights.webp">
 
 #### Lamps
 
@@ -103,7 +103,7 @@ A switch for the automation that turns the light on with motion, to turn it off 
 
 ### Climate
 
-<img width="800" alt="The living room's climate at midday and late in the evening: the temperature and the humidity, the last day with the heating behind it, the fan and the thermostat, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/room-blocks-climate.webp">
+<img width="800" alt="The living room's climate at midday and late in the evening: the temperature and the humidity, the last day with the heating behind it, the fan and the thermostat, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/room-blocks-climate.webp">
 
 #### Temperature
 
@@ -123,7 +123,7 @@ Minus and plus move the target by half a degree through a script, since Home Ass
 
 ### Devices
 
-<img width="800" alt="The office desk's three plugs at midday with two on, and late in the evening with all off, each with the desk's energy as a bar for each day of the last week, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/room-blocks-devices.webp">
+<img width="800" alt="The office desk's three plugs at midday with two on, and late in the evening with all off, each with the desk's energy as a bar for each day of the last week, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/room-blocks-devices.webp">
 
 #### Plug
 
