@@ -112,7 +112,7 @@ A pop-up stays hidden until a button opens it with **Navigate** to its hash, lik
 
 <br>
 
-On a tablet or computer, a **Sections** view puts its sections side by side, as many as fit, and a phone stacks them one under the other. So keep the cards of the phone's page together in the first section, and put cards meant for a wider screen in the sections after it. **Max sections side by side**, in the view's settings, sets how many can stand next to each other. Pop-ups open in the middle of a wider screen.
+On a tablet or computer, a **Sections** view puts its sections side by side, as many as fit, and a phone stacks them one under the other. One way to create a dashboard for larger screens is to keep the mobile page's cards together in the first section and place cards meant for wider screens in the following sections. **Max sections side by side**, in the view's settings, sets how many can stand next to each other. Pop-ups open in the middle of a wider screen.
 
 </details>
 
