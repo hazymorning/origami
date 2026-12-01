@@ -42,7 +42,7 @@
 
 1. Update Origami under [Updates](https://my.home-assistant.io/redirect/updates/).
 2. In the editor of any Bubble card, open **Modules**, then **My Modules**, and paste each module's new version from [`bubble_card/modules`](https://github.com/hazymorning/origami/tree/main/bubble_card/modules) over its old one.
-3. Only the first time: delete `margin_top_desktop` from the YAML of every pop-up, so the pop-ups use the whole height on tablets and computers.
+3. Only the first time, and only for tablets and computers: delete `margin_top_desktop` from the YAML of every pop-up, so the pop-ups use the whole height.
 4. Only the first time, and only for tablets and computers: add `popup_mode: adaptive-dialog` and `with_bottom_offset: true` to every pop-up, so it opens in the middle of a wider screen. In a room pop-up, also change the last card's `padding` from `var(--ha-space-6) 0 100px 0` to `var(--ha-space-6) 0 0 0`.
 
 From then on, an update takes only steps 1 and 2.
