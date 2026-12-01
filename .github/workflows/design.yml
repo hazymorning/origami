@@ -1,5 +1,6 @@
 name: Design
 
+# Once for each pull request, such as the release's from next, and once on main after a merge
 on:
   pull_request:
     paths:
@@ -10,12 +11,16 @@ on:
   push:
     branches:
       - main
-      - next
     paths:
       - bubble_card/modules/**
       - themes/**
       - .github/bench/**
       - .github/workflows/design.yml
+
+# A newer push replaces a run that is still going
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -30,5 +35,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      # Chromium's system packages come from Ubuntu's mirrors, which fail for a moment now and then, so the install tries three times
+      - run: |
+          for i in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            sleep 20
+          done
+          exit 1
       - run: node bench.mjs

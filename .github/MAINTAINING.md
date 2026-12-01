@@ -72,7 +72,7 @@ A new custom card is often the easiest path for an agent, but it is rarely the r
 
 ## Checks
 
-Two checks keep the rules that a script can measure. Run them before each commit. CI runs them too and fails when a rule breaks.
+Two checks keep the rules that a script can measure. Run them before each commit, and push only once both pass. CI runs them once for each pull request and on `main`, and fails when a rule breaks.
 
 - `python3 .github/scripts/check_rules.py` checks for attribution, each module's basics, entity IDs in modules, card-mod, the pop-ups' mode and `margin_top_desktop`, the writing rules, the links in the READMEs and the release badge against the changelog, and lists the placeholder images. It takes a second.
 - `node .github/bench/bench.mjs` renders example cards with the modules and the theme in Chromium and measures the design rules, such as corners, row ends, the end column and line widths. It takes a few seconds. Run `npm ci` and `npx playwright install chromium` in `.github/bench` once before.
