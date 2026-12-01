@@ -411,6 +411,9 @@ cards:
             - name: Everything off
               icon: mdi:power
               show_name: true
+              # Rests while everything in the list is off already
+              origami_button:
+                disabled: ${['light.bathroom'].every((id) => ['off', 'standby', 'unavailable', 'unknown'].includes(states(id)))}
               tap_action:
                 action: perform-action
                 perform_action: homeassistant.turn_off

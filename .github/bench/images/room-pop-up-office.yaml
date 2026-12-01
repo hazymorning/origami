@@ -1,8 +1,7 @@
-# The office late in the evening with the computer and the monitor on, the desk lamp dimmed and music from its speaker.
-# The desk's plugs used more on workdays than at the weekend.
+# The office at midday with music, the computer and the monitor on, and late in the evening at the end of the pop-up with
+# everything off, so Done for the day rests. The desk's plugs used more on workdays than at the weekend.
 kind: phone
 home: true
-mode: dark
 open: '#popup_office'
 cards:
 - file: room/office.yaml
@@ -112,3 +111,11 @@ messages:
       - {s: '8.40', lu: 1793797200}
       - {s: '8.41', lu: 1793815200}
       - {s: '8.41', lu: 1793829600}
+dark:
+  scroll: end
+  states:
+    media_player.office: {state: 'off', attributes: {friendly_name: Office}}
+    switch.office_computer: {state: 'off', attributes: {friendly_name: Computer}}
+    switch.office_monitor: {state: 'off', attributes: {friendly_name: Monitor}}
+    switch.office_printer: {state: 'off', attributes: {friendly_name: Printer}}
+    light.office_desk_lamp: {state: 'off', attributes: {friendly_name: Desk lamp, supported_color_modes: [brightness]}}

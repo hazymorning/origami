@@ -1,0 +1,9 @@
+# The office's desk in the room pop-up: three plugs that share one background, with the count of the ones that are on, and
+# their energy as a bar for each day of the last week. Light at midday with the computer and the monitor on, and dark late
+# in the evening with everything off.
+kind: panel
+home: false
+open: ''
+from: room-pop-up-office
+cards:
+- {file: room/office.yaml, pick: Desk}

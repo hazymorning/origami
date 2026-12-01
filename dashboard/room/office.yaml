@@ -279,6 +279,11 @@ cards:
             - name: Done for the day
               icon: mdi:power
               show_name: true
+              # Rests while everything in the list is off already
+              origami_button:
+                disabled: >-
+                  ${['switch.office_computer', 'switch.office_monitor', 'switch.office_printer', 'light.office_desk_lamp']
+                  .every((id) => ['off', 'standby', 'unavailable', 'unknown'].includes(states(id)))}
               tap_action:
                 action: perform-action
                 perform_action: homeassistant.turn_off

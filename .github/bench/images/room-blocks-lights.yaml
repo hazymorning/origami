@@ -1,0 +1,8 @@
+# The lights block of the room pop-up. Light: the living room at midday with one lamp on. Dark: late in the evening with
+# the Evening scene and four lamps on.
+kind: panel
+home: false
+open: ''
+from: room-pop-up-living-room
+cards:
+- {file: room/living-room.yaml, pick: Lights}
