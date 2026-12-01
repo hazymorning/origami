@@ -26,7 +26,7 @@ Starts the vacuum for the whole home or single rooms, sets its suction and, with
 
   Without the counter, Stop shows instead.
 - **Map.** For a vacuum with a map, such as Roborock's, which Home Assistant shows as an image entity. The map above the rooms opens it, with how long ago it changed. Change `image.robot_map` under `mini_popups` and in the map key's `hidden` to the vacuum's own. Without a map, the key stays hidden.
-- **Maintenance.** For a vacuum with sensors for the hours its parts have left, such as Roborock's. The wrench above the rooms lists them, and a part says **Due** in red once its time is up. Change the sensors under `maintenance` in `mini_popups` and in the wrench's color to the vacuum's own, or delete `maintenance` and the wrench.
+- **Maintenance.** For a vacuum with sensors for the hours its parts have left, such as Roborock's. The wrench above the rooms lists them, and a part says **Due** in red once its time is up. A tap shows a part's history, and holding it resets the part with the vacuum's own reset button. Change the sensors and the buttons under `maintenance` in `mini_popups`, and the sensors in the wrench's color, to the vacuum's own, or delete `maintenance` and the wrench.
 - **Passes and no-go zones.** For a vacuum that can clean a room more than once or leave out its no-go zones, such as Roborock through its own commands. The two rows only keep the choice, so they need two helpers and a way to use them. Create a **Dropdown** helper named **Vacuum passes** with the options 1, 2 and 3, and a **Toggle** helper named **Vacuum no-go zones** under [Helpers](https://my.home-assistant.io/redirect/helpers/), so their entity IDs are `input_select.vacuum_passes` and `input_boolean.vacuum_no_go_zones`. Then let the room buttons pass them on, such as with a script that sends the vacuum's own command for a room. How that works depends on the vacuum's integration. Without the helpers, the two rows stay hidden.
 
 > [!TIP]
@@ -44,4 +44,5 @@ The sensors are examples from Roborock. A vacuum's device page lists its own sen
 | `counter.vacuum_bin` | The bin, which fills with each run and turns red when full |
 | `image.robot_map` | The map |
 | `sensor.robot_main_brush_time_left`, `sensor.robot_side_brush_time_left`, `sensor.robot_filter_time_left`, `sensor.robot_sensor_time_left` | Maintenance: the hours left for each part |
+| `button.robot_reset_main_brush_consumable`, `button.robot_reset_side_brush_consumable`, `button.robot_reset_air_filter_consumable`, `button.robot_reset_sensor_consumable` | Maintenance: the buttons that reset each part |
 | `input_select.vacuum_passes`, `input_boolean.vacuum_no_go_zones` | Optional: the passes and the no-go zones |

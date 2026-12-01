@@ -11,8 +11,11 @@
 - Base's new `art` puts a picture in a card's icon and softly behind the card, such as tonight's dinner.
 - The room pop-up has two more examples, an office with its desk and a kitchen with tonight's dinner, and the bathroom's speaker makes announcements.
 - In every room pop-up, the speaker's cover is blurred behind the card, and its dots open a short list with Bluetooth.
+- The music pop-up says Radio while radio plays and rests its previous key then, and the group leader's row no longer waits after a tap.
+- In the vacuum pop-up, a tap on a part shows its history and holding it resets it, the headings have the room pop-ups' weight, and new rows fade in.
+- On the diorama, the weather's condition stands above the temperature, and the card stands a little closer to the greeting.
 - A percent sign has a space before it in every language, as on Bubble Card's sliders, such as 52 %.
-- The server pop-up draws its load with the Graph module instead of Plotly Graph Card, with processor and memory as its legend.
+- The server pop-up draws its load with the Graph module instead of Plotly Graph Card, as a strip with each line's newest value, orange from 80 % and red from 95 %.
 - Rows of tiles and buttons that scroll sideways should now swipe on iPhones and iPads too.
 - The music, TV and fan cards have the same space above their slider as the light cards, with `rows: auto` and `bottom_layout: rows` instead of `rows: '2.2'`.
 - Chips in a row of buttons are as tall as the chips in a header and have the same room around their icon, so a row with larger icons no longer looks squeezed.

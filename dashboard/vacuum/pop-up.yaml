@@ -12,6 +12,9 @@ with_bottom_offset: true
 modules:
   - origami_base
   - origami_popup
+# Rows fade in and the pop-up glides to its new height, such as when the vacuum starts
+origami_base:
+  animate: true
 origami_popup:
   gap: var(--ha-space-4)
   mini_popups:
@@ -22,6 +25,9 @@ origami_popup:
         name: Maintenance
         modules:
           - origami_header
+        origami_header:
+          weight: medium
+          icon_size: var(--icon-size-s)
       - type: custom:bubble-card
         card_type: sub-buttons
         modules:
@@ -37,31 +43,67 @@ origami_popup:
         sub_button:
           main: []
           bottom:
-            # A part turns red and says Due once its time is up
+            # A part turns red and says Due once its time is up. A tap shows its history, and holding it resets it once the part is new or clean.
             - entity: sensor.robot_main_brush_time_left
               name: Main brush
               icon: mdi:brush
               origami_tiles:
                 state: "${Number(state) <= 0 ? 'Due' : num(state, 0, attr.unit_of_measurement)}"
                 state_color: "${Number(state) <= 0 ? 'var(--error-color)' : ''}"
+              tap_action:
+                action: more-info
+              hold_action:
+                action: perform-action
+                perform_action: button.press
+                target:
+                  entity_id: button.robot_reset_main_brush_consumable
+                confirmation:
+                  text: Reset the main brush?
             - entity: sensor.robot_side_brush_time_left
               name: Side brush
               icon: mdi:rotate-right
               origami_tiles:
                 state: "${Number(state) <= 0 ? 'Due' : num(state, 0, attr.unit_of_measurement)}"
                 state_color: "${Number(state) <= 0 ? 'var(--error-color)' : ''}"
+              tap_action:
+                action: more-info
+              hold_action:
+                action: perform-action
+                perform_action: button.press
+                target:
+                  entity_id: button.robot_reset_side_brush_consumable
+                confirmation:
+                  text: Reset the side brush?
             - entity: sensor.robot_filter_time_left
               name: Filter
               icon: mdi:air-filter
               origami_tiles:
                 state: "${Number(state) <= 0 ? 'Due' : num(state, 0, attr.unit_of_measurement)}"
                 state_color: "${Number(state) <= 0 ? 'var(--error-color)' : ''}"
+              tap_action:
+                action: more-info
+              hold_action:
+                action: perform-action
+                perform_action: button.press
+                target:
+                  entity_id: button.robot_reset_air_filter_consumable
+                confirmation:
+                  text: Reset the filter?
             - entity: sensor.robot_sensor_time_left
               name: Sensors
               icon: mdi:leak
               origami_tiles:
                 state: "${Number(state) <= 0 ? 'Due' : num(state, 0, attr.unit_of_measurement)}"
                 state_color: "${Number(state) <= 0 ? 'var(--error-color)' : ''}"
+              tap_action:
+                action: more-info
+              hold_action:
+                action: perform-action
+                perform_action: button.press
+                target:
+                  entity_id: button.robot_reset_sensor_consumable
+                confirmation:
+                  text: Reset the sensors?
     # The map key above the rooms opens the vacuum's map, with how long ago it changed
     map:
       - type: custom:bubble-card
@@ -69,6 +111,9 @@ origami_popup:
         name: Map
         modules:
           - origami_header
+        origami_header:
+          weight: medium
+          icon_size: var(--icon-size-s)
         sub_button:
           main:
             - entity: image.robot_map
@@ -209,6 +254,7 @@ cards:
           - origami_base
           - origami_header
         origami_header:
+          weight: medium
           icon_size: var(--icon-size-s)
         sub_button:
           main:

@@ -7,7 +7,7 @@ color_mode: theme
 card_height: 160px
 card_padding: '0'
 # On a phone, the card keeps a little more space from the greeting above it
-card_offset: 20px 0px 0px 0px
+card_offset: 16px 0px 0px 0px
 sun_size: 30
 moon_size: 30
 sun_moon_x: dynamic
@@ -88,15 +88,15 @@ button_containers:
         inner_gap: 6px
         elements:
           - type: text
+            size: 12px
+            weight: '500'
+            overflow: wrap
+          - type: text
             attribute: temperature
             size: 40px
             weight: '700'
             precision: 0
             format: °
-          - type: text
-            size: 12px
-            weight: '500'
-            overflow: wrap
   # The next days, as on the Sky layout. A tap on a day hides them again.
   - name: Days
     position: custom

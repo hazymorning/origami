@@ -174,7 +174,7 @@ cards:
                 action: navigate
                 navigation_path: /config/repairs
 
-      # The load of the last 24 hours behind the card, with processor and memory as the legend
+      # The load of the last 24 hours as a strip with each line's newest value, orange from 80 % and red from 95 %. CPU and RAM name the lines and open their history.
       - type: custom:bubble-card
         card_type: button
         button_type: name
@@ -186,29 +186,38 @@ cards:
           - origami_graph
         origami_base:
           frameless: true
-          padding: var(--ha-space-6)
-          sub_button_height: var(--control-height-mini)
-          sub_button_text_size: var(--ha-font-size-s)
+          sub_button_text_size: var(--ha-font-size-xs)
         origami_graph:
           entities:
             - sensor.system_monitor_processor_use
             - sensor.system_monitor_memory_usage
-          position: background
-          height: 100%
+          height: 72px
           min: 0
-          legend: true
+          max: 100
+          colors:
+            - from: 80
+              color: orange
+            - from: 95
+              color: red
+          values: true
         button_action:
           tap_action:
             action: more-info
         sub_button:
           main:
-            - entity: sensor.system_monitor_processor_use
-              name: CPU
+            - name: CPU
+              icon: mdi:minus
+              show_icon: true
               show_name: true
-              show_icon: false
-              show_background: true
-            - entity: sensor.system_monitor_memory_usage
-              name: RAM
+              show_background: false
+              tap_action:
+                action: more-info
+                entity: sensor.system_monitor_processor_use
+            - name: RAM
+              icon: mdi:dots-horizontal
+              show_icon: true
               show_name: true
-              show_icon: false
-              show_background: true
+              show_background: false
+              tap_action:
+                action: more-info
+                entity: sensor.system_monitor_memory_usage

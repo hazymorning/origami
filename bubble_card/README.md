@@ -1593,7 +1593,7 @@ cards:
               name: Outside
 ```
 
-The load of the server's last day behind a card, with processor and memory as its legend:
+The load of a server's last day behind a card, with processor and memory as its legend:
 
 ```yaml
 type: custom:bubble-card
