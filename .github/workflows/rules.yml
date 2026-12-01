@@ -1,11 +1,16 @@
 name: Rules
 
+# Once for each pull request, such as the release's from next, and once on main after a merge
 on:
   pull_request:
   push:
     branches:
       - main
-      - next
+
+# A newer push replaces a run that is still going
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -22,7 +27,7 @@ jobs:
         with:
           python-version: '3.x'
       - run: pip install pyyaml
-      # A push also checks the messages of its commits
+      # The commit messages are checked too: a pull request's commits, or a push's
       - run: python .github/scripts/check_rules.py $RANGE
         env:
-          RANGE: ${{ github.event_name == 'push' && format('{0}..{1}', github.event.before, github.sha) || '' }}
+          RANGE: ${{ github.event_name == 'pull_request' && format('{0}..{1}', github.event.pull_request.base.sha, github.event.pull_request.head.sha) || format('{0}..{1}', github.event.before, github.sha) }}

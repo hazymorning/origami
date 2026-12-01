@@ -1,0 +1,114 @@
+# The office late in the evening with the computer and the monitor on, the desk lamp dimmed and music from its speaker.
+# The desk's plugs used more on workdays than at the weekend.
+kind: phone
+home: true
+mode: dark
+open: '#popup_office'
+cards:
+- file: room/office.yaml
+states:
+  media_player.office:
+    state: playing
+    attributes: {friendly_name: Office, volume_level: 0.16, media_title: Low Tide, media_artist: Quiet Harbour, media_content_type: music, entity_picture: /local/cover-2.jpg, source: WiFi, group_members: [media_player.office]}
+  switch.office_computer: {state: 'on', attributes: {friendly_name: Computer}}
+  switch.office_monitor: {state: 'on', attributes: {friendly_name: Monitor}}
+  switch.office_printer: {state: 'off', attributes: {friendly_name: Printer}}
+  light.office_desk_lamp:
+    state: 'on'
+    attributes: {friendly_name: Desk lamp, brightness: 115, supported_color_modes: [brightness], color_mode: brightness}
+  sensor.office_computer_energy: {state: '418.30', attributes: {friendly_name: Computer energy, unit_of_measurement: kWh, device_class: energy, state_class: total_increasing}}
+  sensor.office_monitor_energy: {state: '97.58', attributes: {friendly_name: Monitor energy, unit_of_measurement: kWh, device_class: energy, state_class: total_increasing}}
+  sensor.office_printer_energy: {state: '8.41', attributes: {friendly_name: Printer energy, unit_of_measurement: kWh, device_class: energy, state_class: total_increasing}}
+messages:
+  history/stream:
+    states:
+      sensor.office_computer_energy:
+      - {s: '412.40', lu: 1793228400}
+      - {s: '412.52', lu: 1793264400}
+      - {s: '412.88', lu: 1793278800}
+      - {s: '413.36', lu: 1793296800}
+      - {s: '413.60', lu: 1793311200}
+      - {s: '413.70', lu: 1793350800}
+      - {s: '414.00', lu: 1793365200}
+      - {s: '414.40', lu: 1793383200}
+      - {s: '414.60', lu: 1793397600}
+      - {s: '414.62', lu: 1793437200}
+      - {s: '414.68', lu: 1793451600}
+      - {s: '414.76', lu: 1793469600}
+      - {s: '414.80', lu: 1793484000}
+      - {s: '414.81', lu: 1793523600}
+      - {s: '414.84', lu: 1793538000}
+      - {s: '414.88', lu: 1793556000}
+      - {s: '414.90', lu: 1793570400}
+      - {s: '415.03', lu: 1793610000}
+      - {s: '415.42', lu: 1793624400}
+      - {s: '415.94', lu: 1793642400}
+      - {s: '416.20', lu: 1793656800}
+      - {s: '416.31', lu: 1793696400}
+      - {s: '416.64', lu: 1793710800}
+      - {s: '417.08', lu: 1793728800}
+      - {s: '417.30', lu: 1793743200}
+      - {s: '417.40', lu: 1793782800}
+      - {s: '417.70', lu: 1793797200}
+      - {s: '418.10', lu: 1793815200}
+      - {s: '418.30', lu: 1793829600}
+      sensor.office_monitor_energy:
+      - {s: '96.10', lu: 1793228400}
+      - {s: '96.13', lu: 1793264400}
+      - {s: '96.22', lu: 1793278800}
+      - {s: '96.34', lu: 1793296800}
+      - {s: '96.40', lu: 1793311200}
+      - {s: '96.43', lu: 1793350800}
+      - {s: '96.50', lu: 1793365200}
+      - {s: '96.60', lu: 1793383200}
+      - {s: '96.65', lu: 1793397600}
+      - {s: '96.66', lu: 1793437200}
+      - {s: '96.67', lu: 1793451600}
+      - {s: '96.69', lu: 1793469600}
+      - {s: '96.70', lu: 1793484000}
+      - {s: '96.70', lu: 1793523600}
+      - {s: '96.71', lu: 1793538000}
+      - {s: '96.72', lu: 1793556000}
+      - {s: '96.72', lu: 1793570400}
+      - {s: '96.75', lu: 1793610000}
+      - {s: '96.85', lu: 1793624400}
+      - {s: '96.98', lu: 1793642400}
+      - {s: '97.04', lu: 1793656800}
+      - {s: '97.07', lu: 1793696400}
+      - {s: '97.15', lu: 1793710800}
+      - {s: '97.26', lu: 1793728800}
+      - {s: '97.32', lu: 1793743200}
+      - {s: '97.35', lu: 1793782800}
+      - {s: '97.42', lu: 1793797200}
+      - {s: '97.53', lu: 1793815200}
+      - {s: '97.58', lu: 1793829600}
+      sensor.office_printer_energy:
+      - {s: '8.30', lu: 1793228400}
+      - {s: '8.30', lu: 1793264400}
+      - {s: '8.31', lu: 1793278800}
+      - {s: '8.32', lu: 1793296800}
+      - {s: '8.33', lu: 1793311200}
+      - {s: '8.33', lu: 1793350800}
+      - {s: '8.33', lu: 1793365200}
+      - {s: '8.34', lu: 1793383200}
+      - {s: '8.34', lu: 1793397600}
+      - {s: '8.34', lu: 1793437200}
+      - {s: '8.34', lu: 1793451600}
+      - {s: '8.34', lu: 1793469600}
+      - {s: '8.34', lu: 1793484000}
+      - {s: '8.34', lu: 1793523600}
+      - {s: '8.34', lu: 1793538000}
+      - {s: '8.34', lu: 1793556000}
+      - {s: '8.34', lu: 1793570400}
+      - {s: '8.34', lu: 1793610000}
+      - {s: '8.36', lu: 1793624400}
+      - {s: '8.37', lu: 1793642400}
+      - {s: '8.38', lu: 1793656800}
+      - {s: '8.38', lu: 1793696400}
+      - {s: '8.39', lu: 1793710800}
+      - {s: '8.40', lu: 1793728800}
+      - {s: '8.40', lu: 1793743200}
+      - {s: '8.40', lu: 1793782800}
+      - {s: '8.40', lu: 1793797200}
+      - {s: '8.41', lu: 1793815200}
+      - {s: '8.41', lu: 1793829600}

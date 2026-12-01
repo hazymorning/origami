@@ -11,8 +11,6 @@ scrolling_effect: false
 with_bottom_offset: true
 margin: 7px
 margin_top_mobile: 22px
-margin_top_desktop: 30%
-width_desktop: ''
 modules:
   - origami_base
   - origami_popup

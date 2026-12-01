@@ -18,6 +18,9 @@ Every room's temperature, humidity, windows and heating in one table. Arrows mar
 
 - **Open and close it from the [rooms header](../rooms/README.md).** Create a **Toggle** helper named **Climate table** under [Helpers](https://my.home-assistant.io/redirect/helpers/), so its entity ID is `input_boolean.climate_table`. In the table's editor, open **Visibility**, select **Add condition**, then **Entity state**, and choose **Climate table** and the state **On**.
 
+> [!TIP]
+> The [climate pop-up](../climate/README.md) has this table with more columns, such as the dew point and the batteries, and the last day inside and outside above it. A single room's last day fits in its [room pop-up](../room/README.md#climate), as in the bathroom.
+
 ## Entities
 
 | Entity | Used for |

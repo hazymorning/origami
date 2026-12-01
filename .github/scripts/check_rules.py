@@ -2,9 +2,11 @@
 
 The checks look for AI attribution in the files and commit messages, check
 each module's basics, keep entity IDs out of the modules, keep card-mod out of
-the dashboard and check the writing rules in the docs that follow them. They
-also check that the README's release badge names the newest release and list
-the screenshots that are still placeholders. They run in about a second.
+the dashboard and margin_top_desktop out of its pop-ups, check that each pop-up
+is an adaptive dialog, and check the writing rules in the docs that follow
+them. They also check that the README's release badge names the newest release
+and list the screenshots that are still placeholders. They run in about a
+second.
 
     python3 .github/scripts/check_rules.py [--release] [git range]
 
@@ -94,6 +96,20 @@ for path in [ROOT / "README.md", *sorted((ROOT / "dashboard").glob("**/*.yaml"))
     for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if re.match(r"\s*card_mod:", line) or "custom:card-mod" in line:
             fail(f"{path.relative_to(ROOT)}:{n}", "uses card-mod")
+
+
+# Pop-ups leave margin_top_desktop empty. Bubble Card uses it on every screen from 768 px wide, tablets and phones on
+# their side too, and takes it twice from a pop-up in the middle of the screen, so a percentage left little more than its title.
+# Every pop-up is an adaptive dialog with the bottom offset: a sheet on a phone, and in the middle of a wider screen.
+for path in sorted((ROOT / "dashboard").glob("**/*.yaml")):
+    text = path.read_text(encoding="utf-8")
+    for n, line in enumerate(text.splitlines(), 1):
+        if re.match(r"\s*margin_top_desktop:", line):
+            fail(f"{path.relative_to(ROOT)}:{n}", "sets margin_top_desktop, which shrinks the pop-up on tablets and computers")
+    card = yaml.safe_load(text)
+    if isinstance(card, dict) and card.get("card_type") == "pop-up":
+        if card.get("popup_mode") != "adaptive-dialog" or card.get("with_bottom_offset") is not True:
+            fail(str(path.relative_to(ROOT)), "needs popup_mode: adaptive-dialog and with_bottom_offset: true, like every pop-up")
 
 
 # Writing rules, in the docs that follow them
@@ -187,7 +203,7 @@ for name in READMES:
 # Parts: each part's README has its sections in order, keeps everything optional out of Requirements and Setup,
 # and lists exactly the modules that its files use, with Base whenever there is one
 SECTIONS = ["Requirements", "Setup", "Optional", "Entities"]
-MODULE_NAMES = r"\b(Base|Fan|Climate|Media|Slider|Button|Header|Tiles|Table|Popup)\b"
+MODULE_NAMES = r"\b(Base|Fan|Climate|Media|Slider|Button|Header|Tiles|Table|Graph|Popup|Update)\b"
 for readme in sorted((ROOT / "dashboard").glob("*/README.md")):
     where = str(readme.relative_to(ROOT))
     parts = re.split(r"^## (.+)$", re.sub(r"^[ \t]*```.*?^[ \t]*```", "", readme.read_text(encoding="utf-8"), flags=re.M | re.S), flags=re.M)
@@ -219,7 +235,7 @@ for name in READMES:
         if src and not (ROOT / src.group(2)).exists():
             alt = re.search(r'alt="([^"]*)"', tag)
             shots.setdefault(src.group(2), alt.group(1) if alt else "")
-# A card's own images, such as the weather card's house, load from the repository through jsDelivr. Each one exists,
+# A card's own images load from the repository through jsDelivr. Each one exists,
 # or each folder of them, which ends with a slash, such as the weather pictures. Like the README images, they point to next
 # while a release is built. With --release, such an image fails.
 for path in sorted((ROOT / "dashboard").glob("**/*.yaml")):

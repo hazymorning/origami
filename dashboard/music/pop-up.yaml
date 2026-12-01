@@ -9,8 +9,7 @@ show_icon: false
 scrolling_effect: false
 margin: 7px
 margin_top_mobile: 0px
-margin_top_desktop: 20%
-popup_mode: fit-content
+popup_mode: adaptive-dialog
 with_bottom_offset: true
 modules:
   - origami_base
@@ -95,6 +94,7 @@ origami_popup:
             dividers: true
             sign: add
             background: false
+            # Rows wait after a tap, except the group leader's, whose look stays the same
             pending: true
           sub_button:
             main: []
@@ -103,6 +103,7 @@ origami_popup:
                 show_icon: false
                 origami_tiles:
                   'on': ${(hass.states[states('input_select.selected_speaker')]?.attributes?.group_members ?? []).includes(entity)}
+                  pending: ${(hass.states[states('input_select.selected_speaker')]?.attributes?.group_members ?? [])[0] !== entity}
                 visibility:
                   - condition: state
                     entity: input_select.selected_speaker
@@ -117,6 +118,7 @@ origami_popup:
                 show_icon: false
                 origami_tiles:
                   'on': ${(hass.states[states('input_select.selected_speaker')]?.attributes?.group_members ?? []).includes(entity)}
+                  pending: ${(hass.states[states('input_select.selected_speaker')]?.attributes?.group_members ?? [])[0] !== entity}
                 visibility:
                   - condition: state
                     entity: input_select.selected_speaker
@@ -131,6 +133,7 @@ origami_popup:
                 show_icon: false
                 origami_tiles:
                   'on': ${(hass.states[states('input_select.selected_speaker')]?.attributes?.group_members ?? []).includes(entity)}
+                  pending: ${(hass.states[states('input_select.selected_speaker')]?.attributes?.group_members ?? [])[0] !== entity}
                 visibility:
                   - condition: state
                     entity: input_select.selected_speaker
@@ -374,11 +377,12 @@ cards:
           cover: above
           # The leader of the selected speaker's group, whose music the card shows
           leader: ${(s => hass.states[s]?.attributes?.group_members?.[0] ?? s)(states('input_select.selected_speaker'))}
-          # Bluetooth gets a hint, and an input such as the TV shows only its name
+          # Bluetooth gets a hint, an input such as the TV shows only its name, and radio says so
           state: >-
             ${(p => (src => !p || ['unavailable', 'unknown'].includes(p.state) ? 'Unavailable'
             : /bluetooth/i.test(src) ? 'Played from a phone'
             : /optical|coax|hdmi|line|aux|\btv\b/i.test(src) ? format(p.entity_id, 'source')
+            : ['playing', 'paused'].includes(p.state) && /radio/i.test(p.attributes.media_content_id ?? '') ? 'Radio'
             : '')(String(p?.attributes?.source ?? '')))(hass.states[(s =>
             hass.states[s]?.attributes?.group_members?.[0] ?? s)(states('input_select.selected_speaker'))])}
           icons:
@@ -418,7 +422,7 @@ cards:
                 action: fire-dom-event
                 mini_popup: more
           bottom:
-            # The keys rest while nothing plays or is paused, and shuffle also while the speaker has no shuffle
+            # The keys rest while nothing plays or is paused, shuffle also while the speaker has no shuffle, and previous during radio
             - name: Playback
               group:
                 - icon: mdi:shuffle-variant
@@ -439,7 +443,9 @@ cards:
                 - icon: mdi:skip-previous
                   sub_button_type: default
                   origami_base:
-                    disabled: ${!['playing', 'paused'].includes(states(states('input_select.selected_speaker')))}
+                    disabled: >-
+                      ${(p => /radio/i.test(p?.attributes?.media_content_id ?? '') || !['playing', 'paused'].includes(p?.state))(
+                      hass.states[states('input_select.selected_speaker')])}
                   tap_action:
                     action: perform-action
                     perform_action: script.playback

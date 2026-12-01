@@ -1,5 +1,5 @@
 # The room pop-up in the main README: the living room at midday with music from the speaker, and the bathroom late in the
-# evening with a bath and music over Bluetooth. Each room has its own image in the part's README.
+# evening with a bath, music over Bluetooth and the heating since a quarter to nine. The part's README shows each room alone, and these two take their states from here.
 kind: phone
 home: true
 light:
@@ -210,3 +210,39 @@ dark:
         min_temp: 7
         max_temp: 30
         target_temp_step: 0.5
+  messages:
+    history/stream:
+      states:
+        sensor.bathroom_temperature:
+        - {s: '21.8', lu: 1793743200}
+        - {s: '21.2', lu: 1793746800}
+        - {s: '20.7', lu: 1793750400}
+        - {s: '20.4', lu: 1793754000}
+        - {s: '20.2', lu: 1793757600}
+        - {s: '20.0', lu: 1793761200}
+        - {s: '19.8', lu: 1793764800}
+        - {s: '19.7', lu: 1793768400}
+        - {s: '19.6', lu: 1793771100}
+        - {s: '20.3', lu: 1793772900}
+        - {s: '21.4', lu: 1793774700}
+        - {s: '22.3', lu: 1793776500}
+        - {s: '22.5', lu: 1793778300}
+        - {s: '22.0', lu: 1793780100}
+        - {s: '21.4', lu: 1793782800}
+        - {s: '21.0', lu: 1793786400}
+        - {s: '20.7', lu: 1793793600}
+        - {s: '20.6', lu: 1793800800}
+        - {s: '20.4', lu: 1793808000}
+        - {s: '20.2', lu: 1793815200}
+        - {s: '20.0', lu: 1793822400}
+        - {s: '19.9', lu: 1793825100}
+        - {s: '20.6', lu: 1793826900}
+        - {s: '21.7', lu: 1793828700}
+        - {s: '22.7', lu: 1793830500}
+        - {s: '23.4', lu: 1793831700}
+        climate.bathroom:
+        - {s: heat, lu: 1793739600, a: {hvac_action: heating}}
+        - {s: heat, lu: 1793744100, a: {hvac_action: idle}}
+        - {s: heat, lu: 1793771100, a: {hvac_action: heating}}
+        - {s: heat, lu: 1793776500, a: {hvac_action: idle}}
+        - {s: heat, lu: 1793825100, a: {hvac_action: heating}}

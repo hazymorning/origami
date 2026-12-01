@@ -34,8 +34,17 @@ window.__check = async () => {
       return visible(el) && b.top + b.height / 2 > band.top && b.top + b.height / 2 < band.bottom;
     });
   };
-  // A pop-up has no card of its own to measure while it is closed, and the mini pop-up check below opens and measures it
+  // A pop-up has no card of its own to measure while it is closed, and the pop-up checks below open and measure it
   const origami = cards.filter((c) => c.origami && c.root && c.cfg.card_type !== 'pop-up');
+  // until() waits for a condition, and go() opens the pop-up with a hash, or closes it with an empty one
+  const until = async (f, ms = 5000) => {
+    for (const t = performance.now(); !f(); await new Promise((r) => setTimeout(r, 50))) if (performance.now() - t > ms) return false;
+    return true;
+  };
+  const go = (hash) => {
+    history.pushState(null, '', location.pathname + location.search + hash);
+    window.dispatchEvent(new Event('location-changed'));
+  };
 
   // Neutral sliders: no slider is ever colored, also not for a light, because the state color belongs to the icon. Every fill has the theme's fill-loud and every mark the text color.
   {
@@ -112,7 +121,7 @@ window.__check = async () => {
         if (shadow !== chip) fails.push(`${name} lies on a gray fill, so it needs the chip shadow, and it has ${shadow || 'none'}`);
       } else {
         flat++;
-        if (shadow) fails.push(`${name} lies on ${where === 'page' ? 'the page' : 'the card background'}, so it is a flat fill, and it casts ${shadow}`);
+        if (shadow) fails.push(`${name} lies on ${where === 'page' ? 'the page' : where === 'row' ? 'a row of a table' : 'the card background'}, so it is a flat fill, and it casts ${shadow}`);
       }
     };
     for (const el of document.querySelectorAll('.shot bubble-card')) {
@@ -120,9 +129,12 @@ window.__check = async () => {
       const haCard = el.shadowRoot?.querySelector('ha-card');
       if (!haCard) continue;
       const card = el.config.entity ?? el.config.name ?? el.config.card_type;
-      for (const c of haCard.querySelectorAll('.bubble-icon-container, .bubble-sub-button-container, .bubble-sub-button-group, .bubble-sub-button, .bubble-sub-button-icon, [class*="bubble-sub-button-slider-"]')) {
+      // A table's stripes only lead the eye along a row, so its cells are flat on every row
+      const table = (el.config?.modules || []).includes('origami_table');
+      // The Graph module's tabs are a segmented bar of their own
+      for (const c of haCard.querySelectorAll('.bubble-icon-container, .bubble-sub-button-container, .bubble-sub-button-group, .bubble-sub-button, .bubble-sub-button-icon, [class*="bubble-sub-button-slider-"], .org-graph-tabs, .org-graph-tab')) {
         if (!visible(c)) continue;
-        judge(c, getComputedStyle(c), place(c, haCard), `${card} ${label(c)}`);
+        judge(c, getComputedStyle(c), table && c.matches('.bubble-sub-button-group .bubble-sub-button') ? 'row' : place(c, haCard), `${card} ${label(c)}`);
         // A segmented bar draws its active part on the segment's ::before, which lies on the segment's own fill. A line drawn there, such as a list's divider, is no control.
         const before = getComputedStyle(c, '::before');
         if (c.matches('.bubble-sub-button') && before.content !== 'none' && Math.min(parseFloat(before.width), parseFloat(before.height)) >= 8) {
@@ -189,6 +201,27 @@ window.__check = async () => {
       if (!near(right - end, pad)) fails.push(`card ${card.i}: its row ends ${r1(right - end)} px from the edge, expected ${pad}`);
     }
     report('row ends', fails, `${count} rows end at the card's padding`);
+  }
+
+  // Mirror: on a card with the name under the icon, a single sign at the top right, such as a room card's arrow, is as large as the card's icon and stands in the same square as the icon's tile on the other side
+  {
+    const fails = [];
+    let count = 0;
+    for (const card of origami.filter((c) => c.cfg.origami_base?.vertical === true)) {
+      const main = Array.isArray(card.cfg.sub_button) ? card.cfg.sub_button : card.cfg.sub_button?.main ?? [];
+      const sign = card.root.querySelector('.bubble-sub-button-container .bubble-sub-button-icon:not(.hidden)');
+      const tile = card.root.querySelector('.bubble-main-icon-container');
+      const icon = tile?.querySelector('.bubble-main-icon');
+      if (main.length !== 1 || !sign || !visible(sign) || !icon) continue;
+      count++;
+      const box = card.haCard.getBoundingClientRect(), t = tile.getBoundingClientRect(), s = sign.getBoundingClientRect(), i = icon.getBoundingClientRect();
+      if (!near(s.width, i.width)) fails.push(`card ${card.i}: the sign is ${r1(s.width)} px, expected the icon's ${r1(i.width)} px`);
+      const want = { top: t.top + t.height / 2 - box.top, side: t.left + t.width / 2 - box.left };
+      const got = { top: s.top + s.height / 2 - box.top, side: box.right - (s.left + s.width / 2) };
+      if (!near(got.top, want.top) || !near(got.side, want.side)) fails.push(`card ${card.i}: the sign's middle is ${r1(got.top)} px from the top and ${r1(got.side)} px from the end, expected ${r1(want.top)} and ${r1(want.side)} as the icon's tile from the top and the start`);
+    }
+    if (!count) fails.push('no card with the name under the icon and a single sign found on the sheet');
+    report('mirror', fails, `${count} signs stand mirrored to the icon, at its size`);
   }
 
   // End column: a tray with three keys and a compact card's side slider are as wide as --org-end-col
@@ -368,7 +401,7 @@ window.__check = async () => {
     report('slider keys', fails, `${sliders.length} standalone slider has its keys after the track, as tall as it and with its background`);
   }
 
-  // Scroll taps: a scrolling row reaches past its card, and only its buttons take taps there, so the card above keeps the taps on its own edge
+  // Scroll taps: a scrolling row reaches past its card only at its sides, so the card above keeps the taps on its own edge
   {
     const fails = [];
     const rows = origami.filter((c) => c.cfg.card_type === 'sub-buttons' && c.cfg.origami_button?.scroll === true);
@@ -389,7 +422,7 @@ window.__check = async () => {
       if (cardAt(x, t.top + t.height / 2) !== card.el) fails.push(`card ${card.i}: a tap on a button does not reach the card`);
     }
     if (!rows.length) fails.push('the sheet has no scrolling row');
-    report('scroll taps', fails, `${rows.length} scrolling row takes taps only on its buttons`);
+    report('scroll taps', fails, `${rows.length} scrolling row leaves the taps just above its buttons to the card above`);
   }
 
   // Players: a player in players gives the music before the speaker, also when a template in its list names it. On the sheet, such a speaker's player is its entity ID with _ma.
@@ -435,6 +468,38 @@ window.__check = async () => {
     }
     if (!only.length) fails.push('the sheet has no card that shows only its cover');
     report('cover only', fails, `${only.length} card shows only its cover, with the card's padding around it`);
+  }
+
+  // Badge gap: Media's group badge has no ring of its own. It stands in a gap that it cuts into the icon's tint and into the cover on the icon's ::before, around the badge's middle and 2 px wider than the badge, so the card shows around it.
+  {
+    const fails = [];
+    const badges = origami.map((card) => ({ card, badge: card.root.querySelector('.org-group-badge') })).filter((b) => b.badge && visible(b.badge));
+    for (const { card, badge } of badges) {
+      const host = badge.parentElement;
+      const bs = getComputedStyle(badge);
+      if (bs.boxShadow !== 'none' || parseFloat(bs.borderTopWidth) > 0 || bs.outlineStyle !== 'none') fails.push(`card ${card.i}: the badge draws a ring of its own`);
+      const b = badge.getBoundingClientRect(), h = host.getBoundingClientRect();
+      const want = { x: b.left + b.width / 2 - h.left, y: b.top + b.height / 2 - h.top, r: b.width / 2 + 2 };
+      if (getComputedStyle(host).backgroundColor !== 'rgba(0, 0, 0, 0)') fails.push(`card ${card.i}: the icon keeps a background color under the gap`);
+      for (const [layer, value] of [['tint', getComputedStyle(host).backgroundImage], ['cover', getComputedStyle(host, '::before').maskImage]]) {
+        // The gap is the clear middle of a radial gradient, such as radial-gradient(circle at calc(100% - 5px) 5px, rgba(0, 0, 0, 0) 10px, ...)
+        const m = value.match(/^radial-gradient\(circle at (.+?), rgba\(0, 0, 0, 0\) ([\d.]+)px/);
+        if (!m) {
+          fails.push(`card ${card.i}: the icon's ${layer} has no gap`);
+          continue;
+        }
+        const [x, y] = m[1].match(/calc\([^)]*\)|\S+/g);
+        const probe = document.createElement('div');
+        probe.style.cssText = `position:absolute;width:0;height:0;left:${x};top:${y}`;
+        host.appendChild(probe);
+        const p = probe.getBoundingClientRect();
+        probe.remove();
+        const at = { x: p.left - h.left, y: p.top - h.top, r: parseFloat(m[2]) };
+        if (!near(at.x, want.x) || !near(at.y, want.y) || !near(at.r, want.r, 0.3)) fails.push(`card ${card.i}: the gap in the icon's ${layer} is ${r1(at.r)} px around ${r1(at.x)}, ${r1(at.y)}, expected ${r1(want.r)} px around the badge's middle at ${r1(want.x)}, ${r1(want.y)}`);
+      }
+    }
+    if (!badges.length) fails.push('the sheet has no speaker with a group badge');
+    report('badge gap', fails, `${badges.length} group badge stands in a gap 2 px wide that it cuts into the icon's tint and cover, without a ring of its own`);
   }
 
   // Dropdown ring: an open dropdown shows its menu without Bubble Card's ring in the accent color, also a key with an icon and no name. Bubble Card shows the ring through the element's own style while the menu is open, so the check does the same.
@@ -516,13 +581,41 @@ window.__check = async () => {
     report('hidden cards', fails, 'a hidden card takes no space and no gap in its stack, and stays on the page');
   }
 
+  // Pop-up shadows: a pop-up casts the shadow of what lies above, shadow-sheet while it stands at the bottom of the screen and shadow-elevated in its middle, where adaptive-dialog stands on a page as wide as the sheet's. This check opens each pop-up and closes it again.
+  {
+    const fails = [];
+    const shadow = (value) => {
+      const probe = document.createElement('div');
+      probe.style.boxShadow = value;
+      document.body.appendChild(probe);
+      const s = getComputedStyle(probe).boxShadow;
+      probe.remove();
+      return s;
+    };
+    for (const [hash, place, token] of [['#sheet', 'bottom', '--shadow-sheet'], ['#dialog', 'middle', '--shadow-elevated']]) {
+      const host = cards.find((c) => c.cfg.card_type === 'pop-up' && c.cfg.hash === hash);
+      if (!host) {
+        fails.push(`the sheet has no pop-up ${hash}`);
+        continue;
+      }
+      go(hash);
+      const shell = () => host.el.shadowRoot?.querySelector('.bubble-pop-up.is-popup-opened:not(.is-opening)');
+      if (!(await until(shell))) fails.push(`${hash} did not open`);
+      else {
+        const box = shell().getBoundingClientRect();
+        const there = place === 'middle' ? near(box.top + box.height / 2, innerHeight / 2, 2) : near(box.bottom, innerHeight, 2);
+        if (!there) fails.push(`${hash} stands from ${r1(box.top)} to ${r1(box.bottom)} px, expected the ${place} of the screen`);
+        if (getComputedStyle(shell()).boxShadow !== shadow(`var(${token})`)) fails.push(`${hash} stands at the ${place} without ${token}`);
+      }
+      go('');
+      await until(() => !host.el.shadowRoot?.querySelector('.bubble-pop-up.is-popup-opened'), 2000);
+    }
+    report('pop-up shadows', fails, 'a pop-up at the bottom of the screen casts shadow-sheet, and adaptive-dialog in the middle of a wider screen shadow-elevated');
+  }
+
   // Mini pop-ups: a key in a pop-up opens one above the key where it fits, or else below it, as wide as the pop-up's cards, with a card's corners, 16 px of padding and a Header at its top without space above its title. A tap beside it closes only the mini pop-up. This check runs last, because it opens the sheet's pop-up and closes it again.
   {
     const fails = [];
-    const until = async (f, ms = 5000) => {
-      for (const t = performance.now(); !f(); await new Promise((r) => setTimeout(r, 50))) if (performance.now() - t > ms) return false;
-      return true;
-    };
     const deep = (root, sel) => {
       const hit = root.querySelector(sel);
       if (hit) return hit;
@@ -533,10 +626,6 @@ window.__check = async () => {
       return null;
     };
     const host = cards.find((c) => c.cfg.card_type === 'pop-up' && c.cfg.origami_popup?.mini_popups);
-    const go = (hash) => {
-      history.pushState(null, '', location.pathname + location.search + hash);
-      window.dispatchEvent(new Event('location-changed'));
-    };
     if (!host) fails.push('the sheet has no pop-up with a mini pop-up');
     else {
       go(host.cfg.hash);

@@ -7,12 +7,43 @@ show_icon: false
 scrolling_effect: false
 margin: 7px
 margin_top_mobile: 22px
-margin_top_desktop: 30%
+popup_mode: adaptive-dialog
+with_bottom_offset: true
 modules:
   - origami_base
   - origami_popup
 origami_popup:
   mini_popups:
+    # The dots on the speaker open its sources. Bluetooth turns filled while the speaker uses it.
+    speaker:
+      width: fit-content
+      frameless: true
+      cards:
+        - type: custom:bubble-card
+          card_type: sub-buttons
+          modules:
+            - origami_base
+            - origami_button
+          origami_button:
+            columns: 1
+            icon_size: var(--icon-size-xs)
+          sub_button:
+            main: []
+            bottom:
+              - name: Bluetooth
+                icon: mdi:bluetooth
+                show_name: true
+                origami_button:
+                  icon: >-
+                    ${hass.states['media_player.bathroom']?.attributes?.source === 'Bluetooth'
+                    ? 'mdi:bluetooth-connect' : ''}
+                tap_action:
+                  action: perform-action
+                  perform_action: media_player.select_source
+                  target:
+                    entity_id: media_player.bathroom
+                  data:
+                    source: Bluetooth
     # The arrow beside All's slider opens a row for each lamp. Moving a slider to the start turns the lamp off.
     lamps:
       - type: custom:bubble-card
@@ -95,12 +126,13 @@ cards:
           - origami_media
         origami_base:
           group: true
-        # The cover shows in the icon and tints the card
+        # The cover shows in the icon and blurred behind the card
         origami_media:
           cover:
             - background
             - icon
           cover_mix: 10
+          cover_blur: true
         hide:
           power_button: true
           previous_button: true
@@ -115,6 +147,7 @@ cards:
             action: navigate
             navigation_path: '#popup_music'
         sub_button:
+          bottom_layout: rows
           main:
             - icon: mdi:play
               show_background: true
@@ -132,24 +165,76 @@ cards:
                 perform_action: media_player.media_next_track
                 target:
                   entity_id: media_player.bathroom
-            # Filled while the speaker uses Bluetooth, because the tap selects it. It shows only on a speaker with a Bluetooth source.
-            - icon: mdi:bluetooth
+            # The dots open the speaker's sources. They show only on a speaker with a Bluetooth source.
+            - icon: mdi:dots-horizontal
               show_background: false
               origami_base:
-                icon: "${attr.source === 'Bluetooth' ? 'mdi:bluetooth-connect' : ''}"
                 hidden: ${!(attr.source_list ?? []).includes('Bluetooth')}
               tap_action:
-                action: perform-action
-                perform_action: media_player.select_source
-                target:
-                  entity_id: media_player.bathroom
-                data:
-                  source: Bluetooth
+                action: fire-dom-event
+                mini_popup: speaker
           bottom:
             - entity: media_player.bathroom
               sub_button_type: slider
               always_visible: true
-        rows: '2.2'
+        rows: auto
+      # Announcements: each chip says its message on the room's speaker
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_button
+        origami_button:
+          scroll: true
+          chips: true
+          icon_size: var(--icon-size-xs)
+        sub_button:
+          main: []
+          bottom:
+            - name: Dinner's ready
+              icon: mdi:silverware-fork-knife
+              show_name: true
+              tap_action:
+                action: perform-action
+                perform_action: tts.speak
+                target:
+                  entity_id: tts.google_translate_en_com
+                data:
+                  media_player_entity_id: media_player.bathroom
+                  message: Dinner's ready.
+            - name: Leaving soon
+              icon: mdi:door-open
+              show_name: true
+              tap_action:
+                action: perform-action
+                perform_action: tts.speak
+                target:
+                  entity_id: tts.google_translate_en_com
+                data:
+                  media_player_entity_id: media_player.bathroom
+                  message: We're leaving in five minutes.
+            - name: Parcel
+              icon: mdi:package-variant-closed
+              show_name: true
+              tap_action:
+                action: perform-action
+                perform_action: tts.speak
+                target:
+                  entity_id: tts.google_translate_en_com
+                data:
+                  media_player_entity_id: media_player.bathroom
+                  message: A parcel just arrived.
+            - name: Bedtime
+              icon: mdi:bed-outline
+              show_name: true
+              tap_action:
+                action: perform-action
+                perform_action: tts.speak
+                target:
+                  entity_id: tts.google_translate_en_com
+                data:
+                  media_player_entity_id: media_player.bathroom
+                  message: It's time for bed.
 
       # Lights: the header counts the lamps of the group that are on, and a tap opens the group's dialog with each lamp.
       # All switches them together
@@ -242,6 +327,30 @@ cards:
                       [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
                       .find(([top]) => t <= top)?.[1] ?? 'transparent')
                       (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+          # The last day's temperature in the colors of the dot, with the heating behind it. A tap opens the temperature's history.
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            entity: sensor.bathroom_temperature
+            show_icon: false
+            show_name: false
+            modules:
+              - origami_base
+              - origami_graph
+            origami_base:
+              frameless: true
+            origami_graph:
+              entities:
+                - sensor.bathroom_temperature
+                - climate.bathroom
+              color: temperature
+              grid: true
+              points: last
+            tap_action:
+              action: more-info
+            button_action:
+              tap_action:
+                action: more-info
           # Minus and plus move the target by half a degree, and a tap on the card opens the thermostat
           - type: custom:bubble-card
             card_type: button
@@ -295,7 +404,7 @@ cards:
           align: center
           muted: true
           icon_size: var(--icon-size-xs)
-          padding: var(--ha-space-6) 0 100px 0
+          padding: var(--ha-space-6) 0 0 0
         sub_button:
           main: []
           bottom:

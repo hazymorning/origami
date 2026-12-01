@@ -1,15 +1,13 @@
 # ◪ Origami
 
 <div>
-<a href="https://github.com/hazymorning/origami/releases/latest"><img alt="Latest release" src="https://img.shields.io/badge/Release-V3.0-F6F4F1?labelColor=181715"></a>
+<a href="https://github.com/hazymorning/origami/releases/latest"><img alt="Latest release" src="https://img.shields.io/badge/Release-V3.1-F6F4F1?labelColor=181715"></a>
 <a href="https://github.com/hazymorning?tab=repositories&q=origami"><img alt="Origami suite" src="https://img.shields.io/badge/Origami-Suite-F6F4F1?labelColor=181715&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHJlY3QgeD0iMyIgeT0iMyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiBmaWxsPSJub25lIiBzdHJva2U9IiNGNkY0RjEiIHN0cm9rZS13aWR0aD0iMiIvPjxwb2x5Z29uIHBvaW50cz0iMjEsMyAyMSwyMSAzLDIxIiBmaWxsPSIjRjZGNEYxIi8%2BPC9zdmc%2B"></a>
 </div>
 
 <br>
 
-This is the documentation of a personal Home Assistant dashboard and its parts, built around [Bubble Card](https://github.com/Clooos/Bubble-Card). After many years of fussing over small details, it suddenly just felt right. Most of it was made by hand on a phone, so it's mainly meant for phones.
-
-If just one person used it, it would probably look and work differently. But others in the house use it too, and they shouldn't have to ask how anything works, so the whole thing is shaped around being easy to use. At the same time, a small digital version of a home should feel as welcoming and pleasant as the home itself, which is why design and UI/UX play such a big part too.
+This is the documentation of a personal Home Assistant dashboard and its parts, built around [Bubble Card](https://github.com/Clooos/Bubble-Card). After many years of fussing over small details, it suddenly just felt right.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/hero-dark.webp">
@@ -39,11 +37,8 @@ Colors, sizes and shadows for light and dark mode.
      themes: !include_dir_merge_named themes
    ```
 
-2. Open Origami in HACS. If HACS asks to add the repository, select **Add**. Then select **Download**.
-
-   [![Open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=hazymorning&repository=origami&category=theme)
-
-3. Run [`frontend.reload_themes`](https://my.home-assistant.io/redirect/developer_call_service/?service=frontend.reload_themes) and pick **Origami** under **Theme** in the [user profile](https://my.home-assistant.io/redirect/profile/).
+2. Open the [Marketplace](https://my.home-assistant.io/redirect/marketplace_browse/), select **Add from link**, enter `hazymorning/origami` and select **Add**. The first time, the Marketplace asks to connect GitHub. Then open Origami and select **Install**.
+3. Pick **Origami** under **Theme** in the [user profile](https://my.home-assistant.io/redirect/profile/).
 
 > **Light and dark.** The theme and the weather card follow the phone's light or dark mode, which most phones change at sunrise and sunset. Staying light or dark all day works too: choose **Light** or **Dark** next to the theme in the user profile.
 
@@ -76,11 +71,11 @@ To load the font from Home Assistant instead of Google, copy [`www/fonts`](https
 
 Most of Origami is made with the wonderful [Bubble Card](https://github.com/Clooos/Bubble-Card) by Clooos. It needs version 3.4 or later, and [Bubble Card Tools](https://github.com/Clooos/Bubble-Card-Tools) to add the modules.
 
-1. Download Bubble Card and Bubble Card Tools in HACS, or update them if they're already there.
+1. Install Bubble Card and Bubble Card Tools in the Marketplace, or update them if they're already there.
 
-   [Open Bubble Card in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=Clooos&repository=Bubble-Card&category=plugin) · [Open Bubble Card Tools in HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=Clooos&repository=Bubble-Card-Tools&category=integration)
+   [Open Bubble Card in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Clooos&repository=Bubble-Card&category=plugin) · [Open Bubble Card Tools in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Clooos&repository=Bubble-Card-Tools&category=integration)
 
-2. Restart Home Assistant. If Bubble Card Tools isn't set up yet, [add it](https://my.home-assistant.io/redirect/config_flow_start/?domain=bubble_card_tools) as an integration.
+2. If Bubble Card Tools isn't set up yet, [add it](https://my.home-assistant.io/redirect/config_flow_start/?domain=bubble_card_tools) as an integration. Then reload the page.
 
 </details>
 
@@ -111,14 +106,23 @@ A pop-up stays hidden until a button opens it with **Navigate** to its hash, lik
 
 </details>
 
+<details>
+<summary><b>Arrange the view</b></summary>
+
+<br>
+
+On a tablet or computer, a **Sections** view puts its sections side by side, as many as fit, and a phone stacks them one under the other. So keep the cards of the phone's page together in the first section, and put cards meant for a wider screen in the sections after it. **Max sections side by side**, in the view's settings, sets how many can stand next to each other. Pop-ups open in the middle of a wider screen.
+
+</details>
+
 ## Home view
 
-<img width="800" alt="The home view with the greeting, the weather, favorites, rooms and the navigation bar, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/home-view.webp">
+<img width="800" alt="The home view with the greeting, the weather, favorites, rooms and the navigation bar, and at night with the next days on the weather card, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/home-view.webp">
 
 From top to bottom:
 
 - **[Greeting and notifications](https://github.com/hazymorning/origami/tree/main/dashboard/greeting).** A hello for the time of day, the next event, and whatever needs attention right now.
-- **[Weather](https://github.com/hazymorning/origami/tree/main/dashboard/weather).** A cute little paper landscape, or nearly any other weather card.
+- **[Weather](https://github.com/hazymorning/origami/tree/main/dashboard/weather).** A cute little paper landscape that shows the next days on a tap, or nearly any other weather card.
 - **[Favorites](https://github.com/hazymorning/origami/tree/main/dashboard/favorites).** Everyday shortcuts, and timers or devices while they run.
 - **[Rooms](https://github.com/hazymorning/origami/tree/main/dashboard/rooms).** How each room is doing, and the way into its pop-up.
 - **[Climate table](https://github.com/hazymorning/origami/tree/main/dashboard/climate-table).** All rooms side by side, to see at once where it's too warm, too cold or a window is open.
@@ -134,9 +138,15 @@ Hides Home Assistant's header for good, with a menu in its place if wanted. Home
 
 ### Room
 
-<img width="800" alt="The living room pop-up at midday and the bathroom pop-up late in the evening, each with its media, lights and climate, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/room-pop-up.webp">
+<img width="800" alt="The living room pop-up at midday, and the bathroom pop-up late in the evening with its temperature over the last day and the heating, each with its media, lights and climate, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/room-pop-up.webp">
 
 A pop-up for each room, with its media, lights and climate. [More](https://github.com/hazymorning/origami/tree/main/dashboard/room)
+
+### Climate
+
+<img width="800" alt="The climate pop-up with the home's climate in a word, the windows and the heating, the last day inside and outside and a table of every room, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/climate-pop-up.webp">
+
+Every room's climate in one place, with the windows, the heating and the last day. [More](https://github.com/hazymorning/origami/tree/main/dashboard/climate)
 
 ### Lights
 
@@ -199,21 +209,6 @@ Bubble Card does the layout, the actions, the pop-ups and the editor. Each part 
 </details>
 
 <details>
-<summary><b>Coming from 2.0</b></summary>
-
-<br>
-
-HACS only updates the theme. The modules were copied in by hand, so the new ones are pasted the same way.
-
-1. Update Origami and Bubble Card in HACS.
-2. Paste all the new modules over the old ones.
-3. Make the small change that the [upgrade steps](https://github.com/hazymorning/origami/blob/main/CHANGELOG.md#upgrading) list for a few cards.
-
-After that, the 2.0 dashboard keeps working, and its cards can be replaced with the new parts one at a time. The [changelog](https://github.com/hazymorning/origami/blob/main/CHANGELOG.md) lists which part replaces which card, and what looks different on the old ones.
-
-</details>
-
-<details>
 <summary><b>Change the colors</b></summary>
 
 <br>
@@ -232,8 +227,8 @@ A few lines are usually enough: `primary-color` and `accent-color` in each mode 
 <br>
 
 - **Origami isn't in the theme list.** Add the `themes` line from [Get started](#get-started) to `configuration.yaml` and restart Home Assistant.
-- **HACS can't find Origami.** The **Open in HACS** button under [Get started](#get-started) adds the repository to HACS.
-- **A card says "Custom element doesn't exist".** Download the card in HACS and reload the page. In the Companion app, select **Reset frontend cache** in the app settings.
+- **The Marketplace can't find Origami.** Origami isn't in its catalog, so it comes in with **Add from link**, as under [Get started](#get-started).
+- **A card says "Custom element doesn't exist".** Install the card in the Marketplace and reload the page. In the Companion app, select **Reset frontend cache** in the app settings.
 - **The font doesn't change.** Check that the stylesheet is under [Resources](https://my.home-assistant.io/redirect/lovelace_resources/), then reload the page.
 - **A Bubble card looks plain.** Check that Bubble Card Tools is added as an integration and that the card's modules are under **Modules**, then **My Modules**. Then reload the page.
 - **A tap doesn't open a pop-up.** The pop-up has to be in the same view as the button, with a `hash` that matches the button's navigation path, like `#popup_tv`.

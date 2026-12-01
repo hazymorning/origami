@@ -1,0 +1,413 @@
+type: custom:bubble-card
+card_type: pop-up
+hash: '#popup_climate'
+name: Climate
+button_type: name
+show_header: true
+show_icon: false
+scrolling_effect: false
+margin: 7px
+margin_top_mobile: 22px
+popup_mode: adaptive-dialog
+with_bottom_offset: true
+modules:
+  - origami_base
+  - origami_popup
+origami_popup:
+  gap: var(--ha-space-4)
+cards:
+  - type: vertical-stack
+    cards:
+      # The home's climate in a word, with the room that stands out most by its short name from the table, and the windows below
+      # it. The limits are the good ranges of the graph below, in Celsius, and a value counts as it shows, rounded. At the end,
+      # the range of the rooms' temperatures and humidity.
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        entity: sensor.average_temperature
+        icon: mdi:home-thermometer-outline
+        name: >-
+          {%- set rooms = [['Living', 'sensor.living_room_temperature', 'sensor.living_room_humidity'],
+          ['Bed', 'sensor.bedroom_temperature', 'sensor.bedroom_humidity'],
+          ['Office', 'sensor.office_temperature', 'sensor.office_humidity']] -%}
+          {%- set ns = namespace(wet='', h=-1, dry='', d=101, cool='', c=999, warm='', w=-999) -%}
+          {%- for name, t, h in rooms -%}
+            {%- set hv = states(h) | float(-1) | round(0) -%}
+            {%- set tv = states(t) | float(-999) | round(0) -%}
+            {%- if hv > ns.h -%}{%- set ns.h = hv -%}{%- set ns.wet = name -%}{%- endif -%}
+            {%- if hv >= 0 and hv < ns.d -%}{%- set ns.d = hv -%}{%- set ns.dry = name -%}{%- endif -%}
+            {%- if tv > -999 and tv < ns.c -%}{%- set ns.c = tv -%}{%- set ns.cool = name -%}{%- endif -%}
+            {%- if tv > ns.w -%}{%- set ns.w = tv -%}{%- set ns.warm = name -%}{%- endif -%}
+          {%- endfor -%}
+          {%- if ns.h > 60 -%}Too humid · {{ ns.wet }}
+          {%- elif ns.d >= 0 and ns.d < 35 -%}Too dry · {{ ns.dry }}
+          {%- elif ns.c > -999 and ns.c < 19 -%}Too cool · {{ ns.cool }}
+          {%- elif ns.w > 25 -%}Too warm · {{ ns.warm }}
+          {%- else -%}All good
+          {%- endif -%}
+        # An open window while its room heats comes first. A window stays open as long as the month asks for, short in winter,
+        # and after that the line asks to close it. With all windows closed, it tells when the last one closed.
+        state_content: >-
+          {%- set windows = [['Living room', 'binary_sensor.living_room_window', 'climate.living_room'],
+          ['Bedroom', 'binary_sensor.bedroom_window', 'climate.bedroom'],
+          ['Office', 'binary_sensor.office_window', 'climate.office']] -%}
+          {%- set minutes = {12: 5, 1: 5, 2: 5, 3: 10, 11: 10, 4: 15, 9: 15, 5: 20, 10: 20}.get(now().month, 30) -%}
+          {%- set ns = namespace(heat=[], open=[], long=[], since=0, last=0) -%}
+          {%- for name, window, thermostat in windows -%}
+            {%- set changed = as_timestamp(states[window].last_changed, 0) if states[window] is defined else 0 -%}
+            {%- if is_state(window, 'on') -%}
+              {%- set ns.open = ns.open + [name] -%}
+              {%- set ns.since = [ns.since, changed] | max -%}
+              {%- if state_attr(thermostat, 'hvac_action') == 'heating' -%}{%- set ns.heat = ns.heat + [name] -%}{%- endif -%}
+              {%- if now().timestamp() - changed > minutes * 60 -%}{%- set ns.long = ns.long + [name] -%}{%- endif -%}
+            {%- else -%}
+              {%- set ns.last = [ns.last, changed] | max -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- set m = ((now().timestamp() - ns.last) / 60) | round(0) | int -%}
+          {%- if ns.heat -%}{{ ns.heat | join(', ') }} open, heating on
+          {%- elif ns.long -%}Close {{ ns.long | join(', ') }}
+          {%- elif ns.open -%}{{ ns.open | join(', ') }} open · {{ [minutes - ((now().timestamp() - ns.since) / 60) | round(0) | int, 1] | max }} min left
+          {%- elif ns.last -%}Aired {{ m ~ ' min' if m < 60 else ((m / 60) | round(0) | int) ~ ' hr' if m < 1410 else ((m / 1440) | round(0) | int) ~ (' day' if m < 2160 else ' days') }} ago
+          {%- else -%}All windows closed
+          {%- endif -%}
+        scrolling_effect: false
+        modules:
+          - origami_base
+        tap_action:
+          action: more-info
+        button_action:
+          tap_action:
+            action: more-info
+        rows: auto
+        sub_button:
+          bottom_layout: rows
+          main:
+            - show_name: true
+              show_icon: false
+              show_background: false
+              origami_base:
+                name: >-
+                  ${(v => v.length ? num(Math.min(...v), 0) + '–' + num(Math.max(...v), 0) + '°' : '–')(
+                  ['sensor.living_room_temperature', 'sensor.bedroom_temperature', 'sensor.office_temperature']
+                  .map((id) => parseFloat(states(id))).filter((x) => !isNaN(x)))}
+                label: >-
+                  ${(v => v.length ? num(Math.min(...v), 0) + '–' + num(Math.max(...v), 0, '%') : '–')(
+                  ['sensor.living_room_humidity', 'sensor.bedroom_humidity', 'sensor.office_humidity']
+                  .map((id) => parseFloat(states(id))).filter((x) => !isNaN(x)))}
+              tap_action:
+                action: none
+          bottom:
+            # While a thermostat is on, the key turns them all off and counts the ones that heat. While all are off, it turns them on.
+            - name: Heating
+              group:
+                - name: Heating on
+                  show_name: true
+                  show_icon: false
+                  origami_base:
+                    hidden: ${['climate.living_room', 'climate.bedroom', 'climate.office'].every((id) => states(id) === 'off')}
+                    'on': true
+                    name: >-
+                      ${(ids => (n => 'Heating on' + (n ? ' · ' + n + ' of ' + ids.length + ' heating' : ''))(
+                      ids.filter((id) => hass.states[id]?.attributes?.hvac_action === 'heating').length))(
+                      ['climate.living_room', 'climate.bedroom', 'climate.office'])}
+                  tap_action:
+                    action: perform-action
+                    perform_action: climate.turn_off
+                    target:
+                      entity_id:
+                        - climate.living_room
+                        - climate.bedroom
+                        - climate.office
+                    confirmation:
+                      text: Turn off all thermostats?
+                - name: Heating off
+                  show_name: true
+                  show_icon: false
+                  origami_base:
+                    hidden: ${!['climate.living_room', 'climate.bedroom', 'climate.office'].every((id) => states(id) === 'off')}
+                  tap_action:
+                    action: perform-action
+                    perform_action: climate.turn_on
+                    target:
+                      entity_id:
+                        - climate.living_room
+                        - climate.bedroom
+                        - climate.office
+                # A flame while a thermostat heats, and a crossed out radiator while all are off
+                - icon: mdi:radiator
+                  fill_width: false
+                  origami_base:
+                    icon: >-
+                      ${(ids => ids.some((id) => hass.states[id]?.attributes?.hvac_action === 'heating') ? 'mdi:fire'
+                      : ids.every((id) => states(id) === 'off') ? 'mdi:radiator-off' : '')(
+                      ['climate.living_room', 'climate.bedroom', 'climate.office'])}
+                    color: >-
+                      ${['climate.living_room', 'climate.bedroom', 'climate.office'].some((id) =>
+                      hass.states[id]?.attributes?.hvac_action === 'heating') ? 'var(--heat-color)' : ''}
+                  tap_action:
+                    action: none
+      - type: custom:bubble-card
+        card_type: separator
+        name: History
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          weight: medium
+          value_style: tabs
+        sub_button:
+          main:
+            - name: Temperature
+              show_name: true
+              show_icon: false
+              tap_action:
+                action: fire-dom-event
+                graph_tab: Temperature
+            - name: Humidity
+              show_name: true
+              show_icon: false
+              tap_action:
+                action: fire-dom-event
+                graph_tab: Humidity
+      # The last day inside, from the average of the rooms, and outside, from the weather. The heating stands behind
+      # the temperature as bars of how many thermostats heated, and each tab has its good range.
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        entity: sensor.average_temperature
+        show_icon: false
+        show_name: false
+        modules:
+          - origami_base
+          - origami_graph
+        origami_base:
+          frameless: true
+        origami_graph:
+          height: 112px
+          fill: none
+          values: true
+          tab_bar: false
+          tabs:
+            - name: Temperature
+              entities:
+                - entity: sensor.average_temperature
+                  name: Inside
+                  color: temperature
+                - entity: weather.home
+                  attribute: temperature
+                  name: Outside
+                - entity:
+                    - climate.living_room
+                    - climate.bedroom
+                    - climate.office
+                  name: Heating
+                  attribute: hvac_action
+                  state: heating
+                  type: bars
+                  color: color-mix(in srgb, var(--heat-color) 30%, transparent)
+              band:
+                from: 19
+                to: 25
+                name: good
+            - name: Humidity
+              entities:
+                - entity: sensor.average_humidity
+                  name: Inside
+                - entity: weather.home
+                  attribute: humidity
+                  name: Outside
+              band:
+                from: 35
+                to: 60
+                name: good
+        tap_action:
+          action: none
+        button_action:
+          tap_action:
+            action: none
+      - type: custom:bubble-card
+        card_type: separator
+        name: Overview
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          weight: medium
+          icon_size: var(--icon-size-s)
+        sub_button:
+          main: []
+      # One row for each room, as in the climate table, with more columns. A wider table scrolls sideways.
+      # A cell joins the column that its css_class names, so a room without a device leaves that column empty.
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_table
+        origami_table:
+          columns:
+            # The dot's color goes from blue at 12° over green to red above 32°, or from 54° to 90° in Fahrenheit
+            - name: room
+              icon: mdi:circle
+              color_template: >-
+                ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'],
+                [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'],
+                [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'],
+                [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
+                .find(([top]) => t <= top)?.[1] ?? 'transparent')
+                (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+            # The warmest room gets an arrow up and stands out, and the coldest an arrow down.
+            # Each of the three templates lists the temperature sensors of all rows.
+            - name: temperature
+              align: start
+              icon: mdi:thermometer
+              text_template: ${num(state, 0)}°
+              icon_template: >-
+                ${(t => +state === Math.max(...t) && +state > Math.min(...t) ? 'mdi:arrow-up'
+                : +state === Math.min(...t) && +state < Math.max(...t) ? 'mdi:arrow-down' : '')(
+                ['sensor.living_room_temperature', 'sensor.bedroom_temperature', 'sensor.office_temperature']
+                .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
+              color_template: >-
+                ${(t => +state === Math.min(...t) && +state < Math.max(...t) ? 'var(--secondary-text-color)' : '')(
+                ['sensor.living_room_temperature', 'sensor.bedroom_temperature', 'sensor.office_temperature']
+                .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
+              'on': >-
+                ${(t => +state === Math.max(...t) && +state > Math.min(...t))(
+                ['sensor.living_room_temperature', 'sensor.bedroom_temperature', 'sensor.office_temperature']
+                .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
+            # The most humid room gets an arrow up and stands out, and the driest an arrow down.
+            # Each of the three templates lists the humidity sensors of all rows.
+            - name: humidity
+              align: start
+              icon: mdi:water-percent
+              text_template: ${num(state, 0, '%')}
+              icon_template: >-
+                ${(t => +state === Math.max(...t) && +state > Math.min(...t) ? 'mdi:arrow-up'
+                : +state === Math.min(...t) && +state < Math.max(...t) ? 'mdi:arrow-down' : '')(
+                ['sensor.living_room_humidity', 'sensor.bedroom_humidity', 'sensor.office_humidity']
+                .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
+              color_template: >-
+                ${(t => +state === Math.min(...t) && +state < Math.max(...t) ? 'var(--secondary-text-color)' : '')(
+                ['sensor.living_room_humidity', 'sensor.bedroom_humidity', 'sensor.office_humidity']
+                .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
+              'on': >-
+                ${(t => +state === Math.max(...t) && +state > Math.min(...t))(
+                ['sensor.living_room_humidity', 'sensor.bedroom_humidity', 'sensor.office_humidity']
+                .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
+            # The dew point from the room's temperature and its humidity sensor, whose ID ends in _humidity instead of _temperature
+            - name: dewpoint
+              align: start
+              icon: mdi:thermometer-water
+              text_template: >-
+                ${((f, t, h) => isFinite(t) && h > 0
+                ? (b => (d => num(f ? d * 1.8 + 32 : d, 0) + '°')(243.12 * b / (17.62 - b)))(Math.log(h / 100) + 17.62 * t / (243.12 + t))
+                : '')(hass.config.unit_system.temperature === '°F',
+                hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state),
+                parseFloat(states(entity.replace('_temperature', '_humidity'))))}
+            # The thermostat's target, which stands out while it heats
+            - name: thermostat
+              align: start
+              icon: mdi:thermostat
+              text_template: "${state === 'off' ? word('off') : num(attr.temperature) + '°'}"
+            # The window, which stands out while open, with how long ago it opened or closed
+            - name: window
+              align: start
+              icon_states:
+                'on': mdi:window-open-variant
+                'off': mdi:window-closed-variant
+              text_template: >-
+                ${(m => m < 60 ? num(m, 0, 'minute') : m < 1440 ? num(m / 60, 0, 'hour') : num(m / 1440, 0, 'day'))(
+                Math.max(1, Math.round((Date.now() - new Date(hass.states[entity]?.last_changed)) / 60000)))}
+            # An air purifier, which stands out while it runs. A tap turns it on or off.
+            - name: purifier
+              align: start
+              icon: mdi:air-filter
+            # The thermostat's battery, which stands out in red at 20 % or less
+            - name: battery
+              align: start
+              text_template: ${num(state, 0, '%')}
+              icon_template: >-
+                ${(b => !isFinite(b) ? 'mdi:battery-unknown' : b >= 95 ? 'mdi:battery' : b < 5 ? 'mdi:battery-outline'
+                : 'mdi:battery-' + Math.min(90, Math.max(10, Math.round(b / 10) * 10)))(parseFloat(state))}
+              color_template: "${parseFloat(state) <= 20 ? 'var(--error-color)' : ''}"
+              'on': ${parseFloat(state) <= 20}
+        grid_options:
+          columns: full
+          rows: auto
+        sub_button:
+          bottom_layout: rows
+          main: []
+          bottom:
+            - name: Living room
+              group:
+                - entity: sensor.living_room_temperature
+                  name: Living
+                  show_name: true
+                  css_class: room
+                  tap_action:
+                    action: navigate
+                    navigation_path: '#popup_living_room'
+                - entity: sensor.living_room_temperature
+                  css_class: temperature
+                - entity: sensor.living_room_humidity
+                  css_class: humidity
+                - entity: sensor.living_room_temperature
+                  css_class: dewpoint
+                  tap_action:
+                    action: none
+                - entity: climate.living_room
+                  css_class: thermostat
+                - entity: binary_sensor.living_room_window
+                  css_class: window
+                - entity: sensor.living_room_thermostat_battery
+                  css_class: battery
+            - name: Bedroom
+              group:
+                - entity: sensor.bedroom_temperature
+                  name: Bed
+                  show_name: true
+                  css_class: room
+                  tap_action:
+                    action: navigate
+                    navigation_path: '#popup_bedroom'
+                - entity: sensor.bedroom_temperature
+                  css_class: temperature
+                - entity: sensor.bedroom_humidity
+                  css_class: humidity
+                - entity: sensor.bedroom_temperature
+                  css_class: dewpoint
+                  tap_action:
+                    action: none
+                - entity: climate.bedroom
+                  css_class: thermostat
+                - entity: binary_sensor.bedroom_window
+                  css_class: window
+                - entity: switch.bedroom_air_purifier
+                  css_class: purifier
+                  tap_action:
+                    action: toggle
+                - entity: sensor.bedroom_thermostat_battery
+                  css_class: battery
+            - name: Office
+              group:
+                - entity: sensor.office_temperature
+                  name: Office
+                  show_name: true
+                  css_class: room
+                  tap_action:
+                    action: navigate
+                    navigation_path: '#popup_office'
+                - entity: sensor.office_temperature
+                  css_class: temperature
+                - entity: sensor.office_humidity
+                  css_class: humidity
+                - entity: sensor.office_temperature
+                  css_class: dewpoint
+                  tap_action:
+                    action: none
+                - entity: climate.office
+                  css_class: thermostat
+                - entity: binary_sensor.office_window
+                  css_class: window
+                - entity: sensor.office_thermostat_battery
+                  css_class: battery
