@@ -12,6 +12,38 @@ with_bottom_offset: true
 modules:
   - origami_base
   - origami_popup
+origami_popup:
+  mini_popups:
+    # The dots on the speaker open its sources. Bluetooth turns filled while the speaker uses it.
+    speaker:
+      width: fit-content
+      frameless: true
+      cards:
+        - type: custom:bubble-card
+          card_type: sub-buttons
+          modules:
+            - origami_base
+            - origami_button
+          origami_button:
+            columns: 1
+            icon_size: var(--icon-size-xs)
+          sub_button:
+            main: []
+            bottom:
+              - name: Bluetooth
+                icon: mdi:bluetooth
+                show_name: true
+                origami_button:
+                  icon: >-
+                    ${hass.states['media_player.office']?.attributes?.source === 'Bluetooth'
+                    ? 'mdi:bluetooth-connect' : ''}
+                tap_action:
+                  action: perform-action
+                  perform_action: media_player.select_source
+                  target:
+                    entity_id: media_player.office
+                  data:
+                    source: Bluetooth
 cards:
   - type: vertical-stack
     cards:
@@ -31,7 +63,7 @@ cards:
           cover:
             - background
             - icon
-          cover_mix: 20
+          cover_mix: 10
           cover_blur: true
         hide:
           power_button: true
@@ -65,6 +97,14 @@ cards:
                 perform_action: media_player.media_next_track
                 target:
                   entity_id: media_player.office
+            # The dots open the speaker's sources. They show only on a speaker with a Bluetooth source.
+            - icon: mdi:dots-horizontal
+              show_background: false
+              origami_base:
+                hidden: ${!(attr.source_list ?? []).includes('Bluetooth')}
+              tap_action:
+                action: fire-dom-event
+                mini_popup: speaker
           bottom:
             - entity: media_player.office
               sub_button_type: slider

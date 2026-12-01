@@ -106,6 +106,15 @@ A pop-up stays hidden until a button opens it with **Navigate** to its hash, lik
 
 </details>
 
+<details>
+<summary><b>Arrange the view</b></summary>
+
+<br>
+
+On a tablet or computer, a **Sections** view puts its sections side by side, as many as fit, and a phone stacks them one under the other. So keep the cards of the phone's page together in the first section, and put cards meant for a wider screen in the sections after it. **Max sections side by side**, in the view's settings, sets how many can stand next to each other. Pop-ups open in the middle of a wider screen.
+
+</details>
+
 ## Home view
 
 <img width="800" alt="The home view with the greeting, the weather, favorites, rooms and the navigation bar, and at night with the next days on the weather card, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/home-view.webp">

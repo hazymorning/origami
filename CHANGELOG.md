@@ -10,6 +10,7 @@
 - The arrow at the top of a room card is as large as the room's icon and stands in the same square on the other side.
 - Base's new `art` puts a picture in a card's icon and softly behind the card, such as tonight's dinner.
 - The room pop-up has two more examples, an office with its desk and a kitchen with tonight's dinner, and the bathroom's speaker makes announcements.
+- In every room pop-up, the speaker's cover is blurred behind the card, and its dots open a short list with Bluetooth.
 - A percent sign has a space before it in every language, as on Bubble Card's sliders, such as 52 %.
 - The server pop-up draws its load with the Graph module instead of Plotly Graph Card, with processor and memory as its legend.
 - Rows of tiles and buttons that scroll sideways should now swipe on iPhones and iPads too.
@@ -27,6 +28,7 @@
 - A tap on the diorama shows the next days, borrowed from Origami Weather's Sky layout, and a tap on its temperature opens the weather's dialog.
 - On tablets and computers, the pop-ups use the screen's whole height. They no longer set `margin_top_desktop`, which Bubble Card takes from every screen at least 768 px wide, and twice from a pop-up in the middle, so the favorites and TV pop-ups shrank to little more than their title.
 - Every pop-up opens in the middle of a wider screen, as the favorites, lights and TV pop-ups did, and all of them are as wide. The rooms end with the same space below their content as the other pop-ups.
+- Get started says how to arrange the view for a tablet or computer: the phone's page in the first section, and more sections beside it.
 - With `popup_mode: adaptive-dialog`, a pop-up in the middle of a wider screen casts the shadow of what lies above, as a centered one does.
 - Media's group badge stands in a small gap cut into the cover, so the card shows around it, instead of a ring in the card's color.
 
