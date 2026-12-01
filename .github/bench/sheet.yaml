@@ -354,10 +354,11 @@ sections:
             - name: Humidity
               entities:
                 - {entity: sensor.living_room_humidity, name: Inside}
-      # A table wider than its card scrolls sideways, and its first column stays in place as a card
+      # A table wider than its card scrolls sideways, and with anchor its first column stays in place as a card
       - type: custom:bubble-card
         card_type: sub-buttons
         modules: [origami_base, origami_table]
+        origami_table: {anchor: true}
         sub_button:
           main: []
           bottom:
