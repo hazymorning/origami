@@ -1,6 +1,6 @@
 origami_graph:
   name: "Origami • Graph"
-  version: "1.8.1"
+  version: "1.9.0"
   supported:
     - button
   description: "Graph draws the history of entities on a button card as calm lines, bars or states, below the content or behind it. Entities can add up, such as thermostats that heat. Colors, a scale, guide lines, a good range, the newest values, a legend and tabs each take one option."
@@ -745,10 +745,12 @@ origami_graph:
         // Graphs stay neutral, as Origami's controls do, and a second and a third line are dashed and dotted. Their quiet look
         // comes from these default colors: a line a little darker than the fill under it, a stronger dot for the last value, soft
         // bars and soft blocks for states, with the heat color while heating and the cool color while cooling. A color replaces them.
+        // Bars without a line are the graph itself, so they are as strong as a line.
         const mix = (c, pct) => "color-mix(in srgb, " + c + " " + pct + "%, transparent)";
         const INK = "var(--primary-text-color)";
         const LINE = mix(INK, 24);
         const DOT = mix(INK, 45);
+        const BAR = mix(INK, bg ? 5 : lines.length ? 10 : 22);
         const TINT = { heating: "var(--heat-color)", preheating: "var(--heat-color)", defrosting: "var(--heat-color)", cooling: "var(--state-climate-cool-color)" };
 
         // The legend names each entry that has a name, after a sample of its line, its bars or its blocks, as the graph draws them
@@ -759,7 +761,7 @@ origami_graph:
             if (s.type === "line") return { name: s.name, k: Math.min(Math.max(lines.findIndex((l) => l.i === s.i), 0), 2), c: plain ?? "var(--org-graph-key)" };
             // Blocks without a color have the color of their state, such as the heat color for a thermostat that heats
             const tint = s.parts.some((p) => p.mode) || s.on !== ON ? s.on.map((x) => TINT[x]).find(Boolean) : null;
-            return { name: s.name, type: s.type, c: plain ?? (s.type === "bars" ? mix(INK, 10) : tint ?? INK) };
+            return { name: s.name, type: s.type, c: plain ?? (s.type === "bars" ? BAR : tint ?? INK) };
           });
           const sig = JSON.stringify(items);
           if (legendBox.dataset.sig !== sig) {
@@ -787,8 +789,56 @@ origami_graph:
         const digitsOf = (v, unit) => (/°|F|C/.test(unit) || (Math.abs(v) < 10 && v % 1) ? 1 : 0);
         const label = (v, unit, digits) => g.ctx.num(hass, v, digits) + (/°/.test(unit) ? "°" : unit === "%" ? " %" : unit ? " " + unit : "");
 
-        // With values, each line's newest value stands in a column at the end of the graph, in the line's color, and the drawing
-        // narrows by that column, so a value never covers a line
+        // The size of a text, once it stands in the drawing
+        const bbox = (n) => { try { return n.getBBox(); } catch (e) { return null; } };
+
+        // Bars stand behind the lines, each as tall as its value against the highest one, or against max without a line
+        const bars = series.filter((s) => s.type === "bars").map((s, j) => {
+          const st = steps(s);
+          const list = buckets(barCount, days);
+          const numeric = s.meter || (st.length && st.every((x) => x.v === null || x.v === undefined || x.v === "unavailable" || x.v === "unknown" || Number.isFinite(number(x.v))));
+          const vals = s.meter ? rise(s, list) : sweep(st, list, numeric ? "mean" : "duty", s);
+          const peak = Math.max(...vals.filter((v) => v !== null), 0) || 1;
+          const fixed = !lines.length && !j ? number(cfg.max) : NaN;
+          const hi = numeric && fixed > 0 ? fixed : peak;
+          const tall = H * (bg ? 0.5 : 0.8);
+          return { s, list, vals, numeric, y: (v) => H - Math.min(Math.max(v / hi, 0), 1) * tall, hi };
+        });
+        // Guide lines follow the scale of the first line, or of the first bars with numbers
+        const scaled = bars.find((b) => b.numeric);
+        const ruler = lines[0]?.grp ?? (scaled ? { lo: 0, hi: scaled.hi, y: scaled.y, unit: unitOf(scaled.s) } : null);
+
+        // Guide lines: with grid, at round values of that scale, each with its value, and one at each midnight. A list of values
+        // draws them at these values. A value that would touch the value before it stays out.
+        const rules = [];
+        if (ruler && (cfg.grid === true || guides.length)) {
+          let vals = guides, digits;
+          if (cfg.grid === true) {
+            const raw = (ruler.hi - ruler.lo) / 3, p = 10 ** Math.floor(Math.log10(raw || 1));
+            const step = [1, 2, 2.5, 5, 10].map((m) => m * p).find((m) => m >= raw) ?? raw;
+            digits = step < 0.1 ? 2 : step < 1 ? 1 : 0;
+            vals = [];
+            for (let v = Math.ceil(ruler.lo / step) * step; v < ruler.hi; v += step) vals.push(Number(v.toFixed(6)));
+          }
+          let last = -Infinity;
+          for (const v of vals) {
+            const at = ruler.y(v);
+            if (at < 9 || at > H - 2) continue;
+            const rule = { at, el: null, w: 0, h: 0 };
+            rules.push(rule);
+            if (Math.abs(at - last) < 12) continue;
+            last = at;
+            rule.el = make("text", { class: "org-graph-label", "data-guide": "" });
+            rule.el.textContent = label(v, ruler.unit, digits ?? digitsOf(v, ruler.unit));
+            labelsG.append(rule.el);
+            const b = bbox(rule.el);
+            Object.assign(rule, { w: b?.width || rule.el.textContent.length * 5, h: b?.height || 10 });
+          }
+        }
+
+        // With values, each line's newest value stands in a column at the end of the graph, in the line's color. Below the content,
+        // the guide values stand in it too, each beside its line. The drawing narrows by that column, so a value never covers a
+        // line or a bar, and on a card with a frame, the column keeps the card's padding at its end.
         const tags = cfg.values === true ? lines.map((l) => {
           const real = l.pts.filter(([, v]) => v !== null && Number.isFinite(v));
           if (!real.length) return null;
@@ -798,16 +848,47 @@ origami_graph:
           const text = make("text", { class: "org-graph-value", x: 0, y: 0, "dominant-baseline": "central" }, c ? { color: c } : {});
           text.textContent = label(v, l.unit, digitsOf(v, l.unit));
           labelsG.append(text);
-          let b = null;
-          try { b = text.getBBox(); } catch (e) { b = null; }
+          const b = bbox(text);
           return { el: text, y: l.grp.y(v), w: b?.width || text.textContent.length * 7, h: b?.height || 16 };
         }).filter(Boolean) : [];
+        const column = [...tags, ...(bg ? [] : rules.filter((r) => r.el))];
         const space = parseFloat(getComputedStyle(el).getPropertyValue("--ha-space-2")) || 8;
-        if (tags.length) plotW = Math.max(W - Math.ceil(Math.max(...tags.map((t) => t.w))) - space, W / 2);
+        const pad = parseFloat(getComputedStyle(el).getPropertyValue("--org-pad")) || 0;
+        if (column.length) plotW = Math.max(W - pad - Math.ceil(Math.max(...column.map((t) => t.w))) - space, W / 2);
         // The legend ends where the drawing ends, so the column of values stays free beside it
         if (legendBox) {
           const end = W - plotW > 0 ? Math.round(W - plotW) + "px" : "";
           if (legendBox.style.marginRight !== end) legendBox.style.marginRight = end;
+        }
+        // The newest values stand at the height of their lines' ends, and values that would touch move apart
+        if (tags.length) {
+          tags.sort((a, b) => a.y - b.y);
+          for (let i = 1; i < tags.length; i++) tags[i].y = Math.max(tags[i].y, tags[i - 1].y + (tags[i - 1].h + tags[i].h) / 2);
+          const over = tags[tags.length - 1].y + tags[tags.length - 1].h / 2 - H;
+          if (over > 0) tags.forEach((t) => (t.y -= over));
+          for (const t of tags) {
+            t.y = Math.max(t.y, t.h / 2);
+            t.el.setAttribute("x", f(plotW + space));
+            t.el.setAttribute("y", f(t.y));
+          }
+        }
+        // A guide value gives way to a newest value that it would touch. Behind the content, the drawing keeps its width, so a
+        // guide value stands over its line at the end, where the content leaves room, or at the start where a legend takes the end.
+        const end = bg && !g.ctx.keys.length;
+        for (const r of rules) {
+          guidesG.append(make("line", { class: "org-graph-guide", x1: 0, y1: f(r.at), x2: f(plotW), y2: f(r.at) }));
+          if (!r.el) continue;
+          if (bg) {
+            r.el.setAttribute("x", f(end ? plotW - inset : inset));
+            r.el.setAttribute("y", f(r.at - 4));
+            r.el.setAttribute("text-anchor", end ? "end" : "start");
+          } else if (tags.some((t) => Math.abs(t.y - r.at) < (t.h + r.h) / 2)) {
+            r.el.remove();
+          } else {
+            r.el.setAttribute("x", f(plotW + space));
+            r.el.setAttribute("y", f(r.at));
+            r.el.setAttribute("dominant-baseline", "central");
+          }
         }
 
         // The fill fades from the top of the drawing to the bottom edge
@@ -817,21 +898,9 @@ origami_graph:
         mask.append(make("rect", { x: 0, y: 0, width: W, height: H, fill: "url(#" + uid + "fade)" }));
         defs.append(fade, mask);
 
-        // Bars stand behind the lines, each as tall as its value against the highest one, or against max without a line
-        let ruler = lines[0]?.grp ?? null;
-        series.filter((s) => s.type === "bars").forEach((s, j) => {
-          const st = steps(s);
-          const list = buckets(barCount, days);
-          const numeric = s.meter || (st.length && st.every((x) => x.v === null || x.v === undefined || x.v === "unavailable" || x.v === "unknown" || Number.isFinite(number(x.v))));
-          const vals = s.meter ? rise(s, list) : sweep(st, list, numeric ? "mean" : "duty", s);
-          const peak = Math.max(...vals.filter((v) => v !== null), 0) || 1;
-          const fixed = !lines.length && !j ? number(cfg.max) : NaN;
-          const hi = numeric && fixed > 0 ? fixed : peak;
-          const tall = H * (bg ? 0.5 : 0.8);
-          const y = (v) => H - Math.min(Math.max(v / hi, 0), 1) * tall;
-          if (!ruler && numeric) ruler = { lo: 0, hi, y, unit: unitOf(s) };
+        bars.forEach(({ s, list, vals, numeric, y }) => {
           const sc = numeric ? stopsOf(s, unitOf(s)) : null;
-          const color = hue(s.color) ?? mix(INK, bg ? 5 : 10);
+          const color = hue(s.color) ?? BAR;
           list.forEach(([a, b], k) => {
             const v = vals[k];
             if (!v || v <= 0) return;
@@ -863,32 +932,6 @@ origami_graph:
           put();
         });
 
-        // Guide lines: with grid, at round values of the first line's scale, or of the first bars', each with its value at the
-        // start, and one at each midnight. A list of values draws them at these values.
-        if (ruler && (cfg.grid === true || guides.length)) {
-          let vals = guides, digits;
-          if (cfg.grid === true) {
-            const raw = (ruler.hi - ruler.lo) / 3, p = 10 ** Math.floor(Math.log10(raw || 1));
-            const step = [1, 2, 2.5, 5, 10].map((m) => m * p).find((m) => m >= raw) ?? raw;
-            digits = step < 0.1 ? 2 : step < 1 ? 1 : 0;
-            vals = [];
-            for (let v = Math.ceil(ruler.lo / step) * step; v < ruler.hi; v += step) vals.push(Number(v.toFixed(6)));
-          }
-          // A value stands over its line, at the start below the content and at the end behind it, where the content leaves
-          // room, or at the start where a legend takes the end. One that would touch the value before it stays out.
-          const end = bg && !g.ctx.keys.length;
-          let last = -Infinity;
-          for (const v of vals) {
-            const at = ruler.y(v);
-            if (at < 9 || at > H - 2) continue;
-            guidesG.append(make("line", { class: "org-graph-guide", x1: 0, y1: f(at), x2: f(plotW), y2: f(at) }));
-            if (Math.abs(at - last) < 12) continue;
-            last = at;
-            const text = make("text", { class: "org-graph-label", "data-guide": "", x: f(end ? plotW - inset : inset), y: f(at - 4), "text-anchor": end ? "end" : "start" });
-            text.textContent = label(v, ruler.unit, digits ?? digitsOf(v, ruler.unit));
-            labelsG.append(text);
-          }
-        }
         // The band lies behind everything as a soft area, with its name small at its start
         if (band && lines.length) {
           const by = lines[0].grp.y;
@@ -900,7 +943,8 @@ origami_graph:
             labelsG.append(text);
           }
         }
-        if (cfg.grid === true) {
+        // Where each bar is a day, the gaps between the bars mark midnight
+        if (cfg.grid === true && !days) {
           for (let t = Math.ceil((from - zone) / DAY) * DAY + zone; t < now; t += DAY) {
             if (t > from) guidesG.append(make("line", { class: "org-graph-guide", x1: f(x(t)), y1: 0, x2: f(x(t)), y2: H }));
           }
@@ -977,26 +1021,13 @@ origami_graph:
               labelsG.append(text);
             }
             // A guide value gives way to the highest or the lowest value where the two would touch
-            const box = (el) => { try { return el.getBBox(); } catch (e) { return null; } };
-            const ext = [...labelsG.children].slice(-2).map(box).filter(Boolean);
+            const ext = [...labelsG.children].slice(-2).map(bbox).filter(Boolean);
             for (const gl of [...labelsG.querySelectorAll("[data-guide]")]) {
-              const b = box(gl);
+              const b = bbox(gl);
               if (b && ext.some((e) => b.x < e.x + e.width + 2 && e.x < b.x + b.width + 2 && b.y < e.y + e.height && e.y < b.y + b.height)) gl.remove();
             }
           }
         });
-
-        // The values stand at the height of their lines' ends, and values that would touch move apart
-        if (tags.length) {
-          tags.sort((a, b) => a.y - b.y);
-          for (let i = 1; i < tags.length; i++) tags[i].y = Math.max(tags[i].y, tags[i - 1].y + (tags[i - 1].h + tags[i].h) / 2);
-          const over = tags[tags.length - 1].y + tags[tags.length - 1].h / 2 - H;
-          if (over > 0) tags.forEach((t) => (t.y -= over));
-          for (const t of tags) {
-            t.el.setAttribute("x", f(plotW + space));
-            t.el.setAttribute("y", f(Math.max(t.y, t.h / 2)));
-          }
-        }
 
         // Behind the content, the legend's values stand in the order of their lines' newest values, the highest line on top
         if (bg && g.ctx.keys.length) {

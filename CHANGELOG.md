@@ -6,8 +6,9 @@
 - On a wider screen, the navigation bar stands at the bottom under the column of cards, with the now playing card above it, as on a phone.
 - The navigation bar's filled buttons are keys of card background, its badges and the group link on the cover are a little smaller and filled, and with music and the TV the cards keep their whole shadows.
 - A new Graph module draws the history of entities as quiet lines, bars or states, below a card's content or softly behind it. A color, colors by value or state, a fixed scale, guide lines, a good range, the newest values and the energy of each day take one option each, tabs switch between graphs, and the card's values can become its legend.
-- A new energy card shows today's energy and the last week as a bar for each day, green, then amber and red by amount.
-- A new room climate card shows a room's temperature over the last day in the colors of the room cards, with the heating behind it and the humidity beside the name.
+- A new climate pop-up shows every room's climate in one place: how the home feels, the windows, the heating, the last day inside and outside, and a table of the rooms.
+- The bathroom pop-up shows its temperature over the last day with the heating behind it, and the office pop-up its desk's energy as a bar for each day of the last week.
+- Graph's guide values stand in a column at the end of the graph, so they never cover a line or a bar, and bars without a line are as strong as a line.
 - While music plays in a room, its card shows a note in place of the arrow, and a TV while the TV is on.
 - The arrow at the top of a room card is as large as the room's icon and stands in the same square on the other side.
 - Base's new `art` puts a picture in a card's icon and softly behind the card, such as tonight's dinner.

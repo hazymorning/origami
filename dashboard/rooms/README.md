@@ -22,6 +22,9 @@ A card for each room with its climate, its lights and what's playing, which open
 - **All rooms.** Some rooms stay hidden until a tap on **All rooms**, so the page stays short. Create a **Toggle** helper named **All rooms** under [Helpers](https://my.home-assistant.io/redirect/helpers/), so its entity ID is `input_boolean.all_rooms`, and add [`all-rooms.yaml`](all-rooms.yaml) below the room cards. In the editor of each room card that stays hidden, open **Visibility**, select **Add condition**, then **Entity state**, and choose **All rooms** and the state **On**.
 - **[Climate table](../climate-table/README.md).** The chevron and a tap on the temperature or the windows open and close it. Without the climate table, delete the chevron and those two tap actions in [`header.yaml`](header.yaml).
 
+> [!TIP]
+> A room's temperature over the last day, with the heating behind it, fits in its [room pop-up](../room/README.md#climate), as in the bathroom, and every room's climate in the [climate pop-up](../climate/README.md).
+
 ## Entities
 
 | Entity | Used for |

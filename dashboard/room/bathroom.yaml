@@ -327,6 +327,30 @@ cards:
                       [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']]
                       .find(([top]) => t <= top)?.[1] ?? 'transparent')
                       (hass.config.unit_system.temperature === '°F' ? (state - 32) / 1.8 : parseFloat(state))}
+          # The last day's temperature in the colors of the dot, with the heating behind it. A tap opens the temperature's history.
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            entity: sensor.bathroom_temperature
+            show_icon: false
+            show_name: false
+            modules:
+              - origami_base
+              - origami_graph
+            origami_base:
+              frameless: true
+            origami_graph:
+              entities:
+                - sensor.bathroom_temperature
+                - climate.bathroom
+              color: temperature
+              grid: true
+              points: last
+            tap_action:
+              action: more-info
+            button_action:
+              tap_action:
+                action: more-info
           # Minus and plus move the target by half a degree, and a tap on the card opens the thermostat
           - type: custom:bubble-card
             card_type: button

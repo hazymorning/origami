@@ -194,6 +194,31 @@ cards:
                   tap_action:
                     action: toggle
             rows: 1
+          # The desk's energy, a bar for each day of the last week. The plugs' energy meters add up.
+          - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            show_icon: false
+            show_name: false
+            modules:
+              - origami_base
+              - origami_graph
+            origami_base:
+              frameless: true
+            origami_graph:
+              entities:
+                - entity:
+                    - sensor.office_computer_energy
+                    - sensor.office_monitor_energy
+                    - sensor.office_printer_energy
+                  type: bars
+              hours_to_show: 168
+              grid: true
+            tap_action:
+              action: none
+            button_action:
+              tap_action:
+                action: none
 
       # Light: one lamp, so the header shows its brightness and the row has a slider in place of the switch
       - type: vertical-stack

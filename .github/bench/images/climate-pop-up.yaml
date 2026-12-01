@@ -1,0 +1,128 @@
+# The climate pop-up. Midday: the bedroom window has been open for longer than a November airing, so the bedroom is too
+# cool and the line asks to close it, while the office heats. Late evening: every window is closed, the bedroom is too humid
+# for the night and the office's thermostat is off. The graph shows the 24 hours before each time from the history below.
+kind: phone
+home: true
+open: '#popup_climate'
+cards:
+- {file: climate/pop-up.yaml}
+states:
+  sensor.living_room_thermostat_battery: {state: '80', attributes: {friendly_name: Living room thermostat battery, unit_of_measurement: '%', device_class: battery}}
+  sensor.bedroom_thermostat_battery: {state: '15', attributes: {friendly_name: Bedroom thermostat battery, unit_of_measurement: '%', device_class: battery}}
+  sensor.office_thermostat_battery: {state: '64', attributes: {friendly_name: Office thermostat battery, unit_of_measurement: '%', device_class: battery}}
+messages:
+  history/stream:
+    states:
+      sensor.average_temperature:
+      - {s: '20.8', lu: 1793707200}
+      - {s: '21.0', lu: 1793714400}
+      - {s: '21.2', lu: 1793721600}
+      - {s: '21.4', lu: 1793728800}
+      - {s: '21.5', lu: 1793736000}
+      - {s: '21.0', lu: 1793743200}
+      - {s: '20.4', lu: 1793750400}
+      - {s: '20.0', lu: 1793757600}
+      - {s: '19.7', lu: 1793764800}
+      - {s: '19.6', lu: 1793772000}
+      - {s: '20.4', lu: 1793775600}
+      - {s: '21.0', lu: 1793779200}
+      - {s: '21.1', lu: 1793786400}
+      - {s: '21.0', lu: 1793790000}
+      - {s: '20.5', lu: 1793792400}
+      - {s: '20.3', lu: 1793794800}
+      - {s: '20.4', lu: 1793799000}
+      - {s: '20.8', lu: 1793808000}
+      - {s: '21.2', lu: 1793815200}
+      - {s: '21.3', lu: 1793822400}
+      - {s: '21.1', lu: 1793827800}
+      - {s: '20.9', lu: 1793830800}
+      sensor.average_humidity:
+      - {s: '51', lu: 1793707200}
+      - {s: '52', lu: 1793721600}
+      - {s: '54', lu: 1793736000}
+      - {s: '55', lu: 1793750400}
+      - {s: '56', lu: 1793764800}
+      - {s: '58', lu: 1793775600}
+      - {s: '55', lu: 1793782800}
+      - {s: '52', lu: 1793791200}
+      - {s: '50', lu: 1793794800}
+      - {s: '52', lu: 1793804400}
+      - {s: '54', lu: 1793815200}
+      - {s: '56', lu: 1793826000}
+      weather.home:
+      - {s: cloudy, lu: 1793707200, a: {temperature: 11.8, humidity: 72}}
+      - {s: cloudy, lu: 1793718000, a: {temperature: 12.6, humidity: 70}}
+      - {s: cloudy, lu: 1793728800, a: {temperature: 10.1, humidity: 76}}
+      - {s: cloudy, lu: 1793739600, a: {temperature: 8.4, humidity: 80}}
+      - {s: cloudy, lu: 1793750400, a: {temperature: 7.0, humidity: 84}}
+      - {s: cloudy, lu: 1793761200, a: {temperature: 6.1, humidity: 87}}
+      - {s: cloudy, lu: 1793772000, a: {temperature: 5.6, humidity: 88}}
+      - {s: cloudy, lu: 1793782800, a: {temperature: 8.3, humidity: 82}}
+      - {s: cloudy, lu: 1793790000, a: {temperature: 11.0, humidity: 77}}
+      - {s: cloudy, lu: 1793795400, a: {temperature: 12.4, humidity: 74}}
+      - {s: cloudy, lu: 1793804400, a: {temperature: 13.1, humidity: 72}}
+      - {s: cloudy, lu: 1793815200, a: {temperature: 10.2, humidity: 78}}
+      - {s: cloudy, lu: 1793826000, a: {temperature: 7.6, humidity: 82}}
+      - {s: cloudy, lu: 1793830800, a: {temperature: 6.8, humidity: 84}}
+      climate.living_room:
+      - {s: heat, lu: 1793707200, a: {hvac_action: idle}}
+      - {s: heat, lu: 1793725200, a: {hvac_action: heating}}
+      - {s: heat, lu: 1793732400, a: {hvac_action: idle}}
+      - {s: heat, lu: 1793772000, a: {hvac_action: heating}}
+      - {s: heat, lu: 1793777400, a: {hvac_action: idle}}
+      - {s: heat, lu: 1793809800, a: {hvac_action: heating}}
+      - {s: heat, lu: 1793817000, a: {hvac_action: idle}}
+      climate.bedroom:
+      - {s: heat, lu: 1793707200, a: {hvac_action: idle}}
+      - {s: heat, lu: 1793739600, a: {hvac_action: heating}}
+      - {s: heat, lu: 1793745000, a: {hvac_action: idle}}
+      - {s: heat, lu: 1793770200, a: {hvac_action: heating}}
+      - {s: heat, lu: 1793775600, a: {hvac_action: idle}}
+      climate.office:
+      - {s: heat, lu: 1793707200, a: {hvac_action: heating}}
+      - {s: heat, lu: 1793710800, a: {hvac_action: idle}}
+      - {s: heat, lu: 1793779200, a: {hvac_action: heating}}
+      - {s: heat, lu: 1793788200, a: {hvac_action: idle}}
+      - {s: heat, lu: 1793793900, a: {hvac_action: heating}}
+      - {s: heat, lu: 1793799000, a: {hvac_action: idle}}
+      - {s: 'off', lu: 1793815200, a: {hvac_action: 'off'}}
+light:
+  templates:
+  - {match: All good, result: Too cool · Bed}
+  - {match: All windows closed, result: Close Bedroom}
+  states:
+    sensor.average_temperature: {state: '20.3', attributes: {friendly_name: Average temperature, unit_of_measurement: °C, device_class: temperature}}
+    sensor.average_humidity: {state: '50', attributes: {friendly_name: Average humidity, unit_of_measurement: '%', device_class: humidity}}
+    sensor.living_room_temperature: {state: '21.4', attributes: {unit_of_measurement: °C, device_class: temperature, friendly_name: Living room temperature}}
+    sensor.living_room_humidity: {state: '52', attributes: {unit_of_measurement: '%', device_class: humidity, friendly_name: Living room humidity}}
+    sensor.bedroom_temperature: {state: '18.2', attributes: {unit_of_measurement: °C, device_class: temperature, friendly_name: Bedroom temperature}}
+    sensor.bedroom_humidity: {state: '49', attributes: {unit_of_measurement: '%', device_class: humidity, friendly_name: Bedroom humidity}}
+    sensor.office_temperature: {state: '20.1', attributes: {unit_of_measurement: °C, device_class: temperature, friendly_name: Office temperature}}
+    sensor.office_humidity: {state: '47', attributes: {unit_of_measurement: '%', device_class: humidity, friendly_name: Office humidity}}
+    binary_sensor.living_room_window: {state: 'off', attributes: {friendly_name: Living room window, device_class: window}}
+    binary_sensor.bedroom_window: {state: 'on', attributes: {friendly_name: Bedroom window, device_class: window}}
+    binary_sensor.office_window: {state: 'off', attributes: {friendly_name: Office window, device_class: window}}
+    climate.living_room: {state: heat, attributes: {friendly_name: Living room, hvac_action: idle, temperature: 21, current_temperature: 21.4}}
+    climate.bedroom: {state: heat, attributes: {friendly_name: Bedroom, hvac_action: idle, temperature: 18, current_temperature: 18.2}}
+    climate.office: {state: heat, attributes: {friendly_name: Office, hvac_action: heating, temperature: 21, current_temperature: 20.1}}
+    switch.bedroom_air_purifier: {state: 'on', attributes: {friendly_name: Bedroom air purifier}}
+dark:
+  templates:
+  - {match: All good, result: Too humid · Bed}
+  - {match: All windows closed, result: Aired 2 hr ago}
+  states:
+    sensor.average_temperature: {state: '20.9', attributes: {friendly_name: Average temperature, unit_of_measurement: °C, device_class: temperature}}
+    sensor.average_humidity: {state: '56', attributes: {friendly_name: Average humidity, unit_of_measurement: '%', device_class: humidity}}
+    sensor.living_room_temperature: {state: '20.6', attributes: {unit_of_measurement: °C, device_class: temperature, friendly_name: Living room temperature}}
+    sensor.living_room_humidity: {state: '55', attributes: {unit_of_measurement: '%', device_class: humidity, friendly_name: Living room humidity}}
+    sensor.bedroom_temperature: {state: '19.2', attributes: {unit_of_measurement: °C, device_class: temperature, friendly_name: Bedroom temperature}}
+    sensor.bedroom_humidity: {state: '63', attributes: {unit_of_measurement: '%', device_class: humidity, friendly_name: Bedroom humidity}}
+    sensor.office_temperature: {state: '19.8', attributes: {unit_of_measurement: °C, device_class: temperature, friendly_name: Office temperature}}
+    sensor.office_humidity: {state: '50', attributes: {unit_of_measurement: '%', device_class: humidity, friendly_name: Office humidity}}
+    binary_sensor.living_room_window: {state: 'off', attributes: {friendly_name: Living room window, device_class: window}}
+    binary_sensor.bedroom_window: {state: 'off', attributes: {friendly_name: Bedroom window, device_class: window}}
+    binary_sensor.office_window: {state: 'off', attributes: {friendly_name: Office window, device_class: window}}
+    climate.living_room: {state: heat, attributes: {friendly_name: Living room, hvac_action: idle, temperature: 20, current_temperature: 20.6}}
+    climate.bedroom: {state: heat, attributes: {friendly_name: Bedroom, hvac_action: idle, temperature: 18, current_temperature: 19.2}}
+    climate.office: {state: 'off', attributes: {friendly_name: Office, hvac_action: 'off', temperature: 21, current_temperature: 19.8}}
+    switch.bedroom_air_purifier: {state: 'off', attributes: {friendly_name: Bedroom air purifier}}

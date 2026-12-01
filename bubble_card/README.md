@@ -1440,7 +1440,7 @@ The office has no thermostat, so its temperature cell names its column. The [cli
 
 The Graph module draws the history of one or more entities on a button card: numbers as a line or as bars, and states, such as a heating that's on, as soft blocks. It sits in a strip below the card's content, which the card grows by, or behind the content as a soft area. Without settings it stays calm and gray like the rest of Origami, and a color, colors by value or state, a fixed scale or guide lines each take one option. The history comes from Home Assistant and follows each new value. The line goes through every value and never past it, so a peak keeps its height. A graph shows once its data and its place stay the same for a moment and then fades in, so it doesn't move while the page builds. While the history takes longer, a small ring turns in its place.
 
-<img width="800" alt="A living room's last day in the temperature colors of the room cards, with the heating as soft blocks behind it and guide lines, and the energy of the last week as a bar for each day in own colors by value, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/module-graph.webp">
+<img width="800" alt="A living room's last day in the temperature colors of the room cards, with the heating as soft blocks behind it and guide lines, and the energy of the last week as a bar for each day, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/module-graph.webp">
 
 <details>
 <summary>Options and examples</summary>
@@ -1455,7 +1455,7 @@ The Graph module draws the history of one or more entities on a button card: num
 | `color` | Gray | The graph's color: a theme color by its name, such as `orange`, `blue` or `primary`, `temperature` for the temperature colors of the room cards by value, or any CSS color. The fill under the line takes it too. |
 | `colors` | | Own colors, each a `color` with `from` or `state`. `from` colors everything from that value up, such as `red` from `3000` W, and below the first one the graph keeps its own look. `state` colors the blocks of a state, such as `heating`. |
 | `min`, `max` | | Fixed ends of the scale for the first line's unit, and `max` for bars without a line. Without them, the scale fits the values. |
-| `grid` | `false` | Guide lines at round values, each with its value, and one at each midnight. A list, such as `[40, 60]`, draws them at these values. |
+| `grid` | `false` | Guide lines at round values, each with its value, and one at each midnight unless each bar is a day. Below the content, the values stand in a column at the end of the graph, so they never cover a line or a bar. A list, such as `[40, 60]`, draws them at these values. |
 | `extrema` | `false` | Marks the highest and the lowest value of the first line, with their values. |
 | `band` | | A soft area behind the lines from one value to another, such as a good range with `from: 40` and `to: 60`, and an optional `name` small at its start. The scale always shows the whole area. |
 | `values` | `false` | Each line's newest value stands in a column at the end of the graph, in the line's color, and the graph narrows by that column. Values that would touch move apart. |
@@ -1473,7 +1473,7 @@ The Graph module draws the history of one or more entities on a button card: num
 
 A key anywhere on the page with `tap_action: {action: fire-dom-event, graph_tab: <name>}` shows the tab of that name, such as a header with `value_style: tabs` over a graph with `tab_bar: false`. The tab lives in the browser, so no helper is needed, and each graph starts with its first tab.
 
-Bars show the share of each time step that the entity was on, or its mean value, each as tall as its value against the highest bar. Bars of a meter that counts up, such as energy in kWh, show how much it counted, and over three days or more each bar is a day, from midnight to midnight. Lines with the same unit share a scale, and a second and a third line are dashed and dotted. A card without an icon, a name and sub-buttons is only as tall as its graph, such as a graph under a heading.
+Bars show the share of each time step that the entity was on, or its mean value, each as tall as its value against the highest bar. Behind a line they stay soft, and without one they are as strong as a line. Bars of a meter that counts up, such as energy in kWh, show how much it counted, and over three days or more each bar is a day, from midnight to midnight. Lines with the same unit share a scale, and a second and a third line are dashed and dotted. A card without an icon, a name and sub-buttons is only as tall as its graph, such as a graph under a heading.
 
 > **Colors.** The color names are the theme's own shades, so `orange` or `blue` stays as soft as the rest of Origami. A CSS color, such as `#C0935F`, works too.
 
@@ -1498,13 +1498,6 @@ origami_graph:
       type: bars
   hours_to_show: 168
   grid: true
-  colors:
-    - from: 0
-      color: green
-    - from: 10
-      color: amber
-    - from: 14
-      color: red
 ```
 
 Inside and outside in one card, with a tab for the temperature and one for the humidity, each with its good range behind the lines:
@@ -1636,6 +1629,9 @@ sub_button:
 ```
 
 </details>
+
+> [!TIP]
+> The [room pop-up](../dashboard/room/README.md) shows the bathroom's last day under its climate and the office desk's energy of the last week, and the [climate pop-up](../dashboard/climate/README.md) the whole home's last day with tabs in its heading.
 
 ### Popup
 

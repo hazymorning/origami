@@ -10,9 +10,9 @@ A TV that plays through the speaker, a fan and lamps with scenes. [`living-room.
 
 ### Bathroom
 
-<img width="400" alt="The bathroom pop-up late in the evening with music over Bluetooth, the announcements, the lamps and the heating, in dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/room-pop-up-bathroom.webp">
+<img width="400" alt="The bathroom pop-up late in the evening with music over Bluetooth, the announcements, the lamps, the temperature over the last day and the heating, in dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/room-pop-up-bathroom.webp">
 
-Announcements on the speaker, such as that dinner's ready. [`bathroom.yaml`](bathroom.yaml)
+Announcements on the speaker, such as that dinner's ready, and the temperature over the last day. [`bathroom.yaml`](bathroom.yaml)
 
 ### Kitchen
 
@@ -22,13 +22,13 @@ Tonight's dinner on top, and a light that turns on with motion. [`kitchen.yaml`]
 
 ### Office
 
-<img width="400" alt="The office pop-up late in the evening with music, the desk's three plugs, the desk lamp and Done for the day, in dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/room-pop-up-office.webp">
+<img width="400" alt="The office pop-up late in the evening with music, the desk's three plugs and their energy of the last week, the desk lamp and Done for the day, in dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/next/images/v3/room-pop-up-office.webp">
 
-A desk with three devices on plugs, which **Done for the day** turns off with the lamp. [`office.yaml`](office.yaml)
+A desk with three devices on plugs and their energy, which **Done for the day** turns off with the lamp. [`office.yaml`](office.yaml)
 
 ## Requirements
 
-- [Get started](../../README.md#get-started), with the modules Base, Popup, Header and Button. Media, Slider, Fan and Climate are only for the blocks below that name them.
+- [Get started](../../README.md#get-started), with the modules Base, Popup, Header and Button. Media, Slider, Fan, Climate and Graph are only for the blocks below that name them.
 
 ## Setup
 
@@ -59,12 +59,14 @@ Each block is only for a room that has its device.
 ### Climate
 
 - **Climate.** For a room with a temperature sensor. The header shows the temperature and the humidity, with a dot from blue for cold to red for hot. Without a humidity sensor, delete the `name` under the temperature, and the header shows the temperature alone. Without a temperature sensor, delete the temperature under the header's `sub_button`, and the header stays for the fan and the thermostat below it.
+- **Graph.** For a room with a temperature sensor, as in the bathroom: the last day's temperature in the colors of the dot, with the thermostat's heating behind it. A tap opens the temperature's history. Without a thermostat, delete it from `entities`. It needs the Graph module.
 - **Fan.** For a room with a fan, as in the living room: its three speeds, and a tap opens the [fan pop-up](../fan/README.md), which shows one fan, so it needs the same fan. The card hides while the fan is unavailable. It needs the Fan module.
 - **Thermostat.** For a room with a thermostat. Its minus and plus move the target by half a degree through a script, since Home Assistant has no action that moves a target by a step. Open [Scripts](https://my.home-assistant.io/redirect/scripts/) and select **Create script**, then **Create new script**. In the three-dot menu, select **Edit in YAML**, paste [`thermostat-step.yaml`](thermostat-step.yaml) and save it with the name **Thermostat step**. It needs the Climate module.
 
 ### Devices
 
 - **Plug.** For a device on a smart plug, as the living room's console, the kitchen's air purifier and the office's desk. Each plug is a row with a switch. Several plugs share one background with Base's `join`, as on the office's desk, whose header counts the ones that are on.
+- **Energy.** For plugs that measure energy, as on the office's desk: a bar for each day of the last week, with the plugs' energy added up. List each plug's energy sensor in kWh under `entity`, or a single one for one plug. It needs the Graph module.
 
 > [!TIP]
 > The more-info dialog of a light group, which the bathroom's **Lights** header opens, lists each lamp with its own brightness and color. So each lamp of a room can be set on its own, such as a color for just one of them.
@@ -99,8 +101,8 @@ Each block is only for a room that has its device.
 | `light.bathroom` | The light group: **All** and the count of lamps that are on |
 | `light.bathroom_mirror`, `light.bathroom_night_light` | The lamps under the arrow beside the slider of **All** |
 | `scene.bathroom_bright`, `scene.bathroom_bath`, `scene.bathroom_night` | The scenes under the palette on **All** |
-| `sensor.bathroom_temperature`, `sensor.bathroom_humidity` | The climate header |
-| `climate.bathroom` | The thermostat |
+| `sensor.bathroom_temperature`, `sensor.bathroom_humidity` | The climate header, and the temperature's graph |
+| `climate.bathroom` | The thermostat, and the heating behind the graph |
 | `script.thermostat_step` | The thermostat's minus and plus |
 
 ### Kitchen
@@ -122,4 +124,5 @@ Each block is only for a room that has its device.
 | --- | --- |
 | `media_player.office` | The speaker |
 | `switch.office_computer`, `switch.office_monitor`, `switch.office_printer` | The desk's plugs, which its header counts |
+| `sensor.office_computer_energy`, `sensor.office_monitor_energy`, `sensor.office_printer_energy` | The plugs' energy in kWh, which add up to the desk's bars |
 | `light.office_desk_lamp` | The desk lamp |
