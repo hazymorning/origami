@@ -3,7 +3,7 @@ origami_table:
   version: "1.5.0"
   supported:
     - sub-buttons
-  description: "Table turns a sub-buttons card into a table. Each group of sub-buttons is a row, and each sub-button is a cell. The cells fill the columns in order, and each column can set its width, its alignment and what its cells show. A wide table scrolls sideways, with anchor under its first column."
+  description: "Table turns a sub-buttons card into a table. Each group of sub-buttons is a row, and each sub-button is a cell. The cells fill the columns in order, and each column can set its width, its alignment and what its cells show. A wide table scrolls sideways."
   editor:
     - name: columns
       label: "Columns"
