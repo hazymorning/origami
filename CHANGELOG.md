@@ -15,7 +15,7 @@
 - In the vacuum pop-up, a tap on a part shows its history and holding it resets it, the headings have the room pop-ups' weight, and new rows fade in.
 - On the diorama, the weather's condition stands above the temperature, and the card stands a little closer to the greeting.
 - A percent sign has a space before it in every language, as on Bubble Card's sliders, such as 52 %.
-- The server pop-up draws its load with the Graph module instead of Plotly Graph Card, as a strip with each line's newest value, orange from 80 % and red from 95 %.
+- The server pop-up draws its load with the Graph module instead of Plotly Graph Card: processor, memory and disk in one graph with their newest values and a legend, orange from 80 % and red from 95 %, and a link to their history.
 - Rows of tiles and buttons that scroll sideways should now swipe on iPhones and iPads too.
 - The music, TV and fan cards have the same space above their slider as the light cards, with `rows: auto` and `bottom_layout: rows` instead of `rows: '2.2'`.
 - Chips in a row of buttons are as tall as the chips in a header and have the same room around their icon, so a row with larger icons no longer looks squeezed.

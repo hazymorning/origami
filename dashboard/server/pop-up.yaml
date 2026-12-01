@@ -111,6 +111,59 @@ cards:
                     perform_action: homeassistant.restart
                     confirmation:
                       text: Restart Home Assistant?
+      # The load of the last 24 hours, on a scale that fits the values. A line turns orange from 80 % and red from 95 %.
+      - type: custom:bubble-card
+        card_type: separator
+        name: Load
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          weight: medium
+          icon_size: var(--icon-size-s)
+        sub_button:
+          main:
+            - name: History
+              show_name: true
+              icon: mdi:chevron-right
+              content_layout: icon-right
+              show_background: false
+              tap_action:
+                action: navigate
+                navigation_path: /history?entity_id=sensor.system_monitor_processor_use,sensor.system_monitor_memory_usage,sensor.system_monitor_disk_usage
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        entity: sensor.system_monitor_processor_use
+        show_icon: false
+        show_name: false
+        modules:
+          - origami_base
+          - origami_graph
+        origami_base:
+          frameless: true
+        origami_graph:
+          height: 88px
+          fill: none
+          min: 0
+          values: true
+          entities:
+            - entity: sensor.system_monitor_processor_use
+              name: CPU
+            - entity: sensor.system_monitor_memory_usage
+              name: RAM
+            - entity: sensor.system_monitor_disk_usage
+              name: Disk
+          colors:
+            - from: 80
+              color: orange
+            - from: 95
+              color: red
+        tap_action:
+          action: none
+        button_action:
+          tap_action:
+            action: none
       - type: custom:bubble-card
         card_type: separator
         name: Maintenance
@@ -173,51 +226,3 @@ cards:
               tap_action:
                 action: navigate
                 navigation_path: /config/repairs
-
-      # The load of the last 24 hours as a strip with each line's newest value, orange from 80 % and red from 95 %. CPU and RAM name the lines and open their history.
-      - type: custom:bubble-card
-        card_type: button
-        button_type: name
-        entity: sensor.system_monitor_processor_use
-        show_icon: false
-        show_name: false
-        modules:
-          - origami_base
-          - origami_graph
-        origami_base:
-          frameless: true
-          sub_button_text_size: var(--ha-font-size-xs)
-        origami_graph:
-          entities:
-            - sensor.system_monitor_processor_use
-            - sensor.system_monitor_memory_usage
-          height: 72px
-          min: 0
-          max: 100
-          colors:
-            - from: 80
-              color: orange
-            - from: 95
-              color: red
-          values: true
-        button_action:
-          tap_action:
-            action: more-info
-        sub_button:
-          main:
-            - name: CPU
-              icon: mdi:minus
-              show_icon: true
-              show_name: true
-              show_background: false
-              tap_action:
-                action: more-info
-                entity: sensor.system_monitor_processor_use
-            - name: RAM
-              icon: mdi:dots-horizontal
-              show_icon: true
-              show_name: true
-              show_background: false
-              tap_action:
-                action: more-info
-                entity: sensor.system_monitor_memory_usage
