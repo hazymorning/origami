@@ -123,7 +123,7 @@ On a tablet or computer, a **Sections** view puts its sections side by side, as 
 From top to bottom:
 
 - **[Greeting and notifications](https://github.com/hazymorning/origami/tree/main/dashboard/greeting).** A greeting for the time of day, the next event and anything that needs attention.
-- **[Weather](https://github.com/hazymorning/origami/tree/main/dashboard/weather).** A landscape that changes with the weather and shows the next days on a tap. Most other weather cards work here too.
+- **[Weather](https://github.com/hazymorning/origami/tree/main/dashboard/weather).** A landscape that changes with the weather and shows the next days on a tap.
 - **[Favorites](https://github.com/hazymorning/origami/tree/main/dashboard/favorites).** Everyday shortcuts, and timers or devices while they run.
 - **[Rooms](https://github.com/hazymorning/origami/tree/main/dashboard/rooms).** How each room is doing, and the way into its pop-up.
 - **[Climate table](https://github.com/hazymorning/origami/tree/main/dashboard/climate-table).** All rooms side by side, to see at once where it's too warm, too cold or a window is open.
