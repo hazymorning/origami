@@ -257,10 +257,8 @@ Many details look like they could be simpler, but most of them came from a lot o
 
 <br>
 
-Origami is built like Lego, from small pieces that are already there: Bubble Card, a few modules, and Home Assistant's own helpers and scripts. Putting it together takes longer than a ready-made dashboard, but almost everything can be changed to fit another home or another taste.
+The idea behind Origami was always to use what's already there, Bubble Card, a few modules and Home Assistant's own helpers, and put it together like Lego. That's more fiddly to set up, but in return almost anything can be changed.
 
-With 3.1, it's more or less finished. Everything needed to shape it is there, so there probably won't be big changes anymore. But who knows 🙂
-
-The [changelog](https://github.com/hazymorning/origami/blob/main/CHANGELOG.md) lists every change.
+And that's where it is now. Origami is more or less finished and has all the pieces to build whatever dashboard someone has in mind. There probably won't be any big changes anymore, but who knows 🙂
 
 </details>
