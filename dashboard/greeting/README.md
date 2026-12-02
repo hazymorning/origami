@@ -2,7 +2,7 @@
 
 <img width="800" alt="The greeting with the next event above it and the notifications beside it, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/greeting.webp">
 
-A greeting for the time of day and the next event, with notifications, repairs and updates right beside it. Everything in the notifications only shows up while it matters, like a timer while it runs.
+A greeting for the time of day and the next event, with notifications, repairs and updates beside it. Entries in the notifications only show up when they matter, like a running timer.
 
 ## Requirements
 
@@ -12,7 +12,7 @@ A greeting for the time of day and the next event, with notifications, repairs a
 ## Setup
 
 1. In the [Marketplace](https://my.home-assistant.io/redirect/marketplace_browse/), add `hazymorning/origami_notifications` with **Add from link**, as for the theme under [Get started](../../README.md#get-started). Then select **Install**.
-2. In [`card.yaml`](card.yaml), change the words of the greeting and the entities to the home's own, and delete what the home doesn't have, such as a calendar for the event above the greeting or a weather entity. The [Origami Notifications README](https://github.com/hazymorning/origami_notifications#entities) lists what each kind of entity shows.
+2. In [`card.yaml`](card.yaml), change the greeting's words and the entities. Delete what the home doesn't have, like a calendar for the event above the greeting or a weather entity. The [Origami Notifications README](https://github.com/hazymorning/origami_notifications#entities) lists what each kind of entity shows.
 3. Add [`card.yaml`](card.yaml) to the dashboard, as described under [Get started](../../README.md#get-started).
 
 ## Entities
@@ -21,4 +21,4 @@ A greeting for the time of day and the next event, with notifications, repairs a
 | --- | --- |
 | `calendar.household` | The event above the greeting. In the notifications, an event shows up one day before it starts. |
 | `weather.home` | Rain, snow and frost ahead, and the weather after the other entries |
-| `sensor.weather_warning_level`, `timer.kitchen`, `sensor.washer_finish`, `vacuum.robot`, `binary_sensor.front_door` | Examples of entities in the notifications, such as the time until the washer is done or the front door while it's open |
+| `sensor.weather_warning_level`, `timer.kitchen`, `sensor.washer_finish`, `vacuum.robot`, `binary_sensor.front_door` | Example entities for the notifications, e.g. the time until the washer is done or the front door when it's open |

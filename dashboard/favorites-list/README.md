@@ -10,14 +10,14 @@ A list of favorites, like other pop-ups, devices or anything else worth a shortc
 
 ## Setup
 
-1. In [`pop-up.yaml`](pop-up.yaml), keep the rows that fit, delete the others and change their entities. To add a row, copy one and change its entity and tap action.
+1. In [`pop-up.yaml`](pop-up.yaml), delete the rows that don't fit and change the entities of the others. To add a row, copy one and change its entity and tap action.
 2. Add [`pop-up.yaml`](pop-up.yaml) to the dashboard, as described under [Get started](../../README.md#get-started).
-3. Open the pop-up from a button whose tap action is **Navigate** to `#popup_favorites`, such as **All** in the [favorites](../favorites/README.md) header.
+3. Open the pop-up from a button whose tap action is **Navigate** to `#popup_favorites`, like **All** in the [favorites](../favorites/README.md) header.
 
 ## Optional
 
-- **Other pop-ups.** The rows for the TV, the fan, the vacuum and the server open the [TV](../tv/README.md), [fan](../fan/README.md), [vacuum](../vacuum/README.md) and [server](../server/README.md) pop-ups. Without one of them, change that row's tap action.
-- **Calendar, shopping list and map.** For a home with a [calendar](https://www.home-assistant.io/integrations/calendar/), the [shopping list](https://www.home-assistant.io/integrations/shopping_list/) or people in Home Assistant. The rows under **More** open them, with the next event, the open items and how many people are home at their end. Without one of them, delete its row.
+- **Other pop-ups.** The TV, fan, vacuum and server rows open the [TV](../tv/README.md), [fan](../fan/README.md), [vacuum](../vacuum/README.md) and [server](../server/README.md) pop-ups. Without one of them, change that row's tap action.
+- **Calendar, shopping list and map.** For a home with a [calendar](https://www.home-assistant.io/integrations/calendar/), the [shopping list](https://www.home-assistant.io/integrations/shopping_list/) or people in Home Assistant. The rows under **More** open them and show the next event, the open items and how many people are home. Without one of them, delete its row.
 
 ## Entities
 
@@ -25,8 +25,8 @@ All rows are examples from one home.
 
 | Entity | Used for |
 | --- | --- |
-| `timer.kitchen` | A timer, with the minutes left while it runs |
-| `media_player.living_room_tv` | The TV. While it's off, a tap turns it on, and then the row opens the TV pop-up. |
+| `timer.kitchen` | A timer, with the minutes left when it's running |
+| `media_player.living_room_tv` | The TV. When it's off, a tap turns it on. Once it's on, the row opens the TV pop-up. |
 | `fan.bedroom` | The fan and its speed |
 | `vacuum.robot` | The vacuum and its state |
 | `calendar.household` | The calendar and its next event |
