@@ -30,17 +30,17 @@ The theme, the font and Bubble Card come first.
 
 Colors, sizes and shadows for light and dark mode.
 
-1. If themes from the `themes` folder don't load yet, add these lines to [`configuration.yaml`](https://www.home-assistant.io/docs/configuration/#editing-configurationyaml) and restart Home Assistant. With `frontend:` already there, only the `themes` line goes under it.
+1. If themes from the `themes` folder don't load yet, add these lines to [`configuration.yaml`](https://www.home-assistant.io/docs/configuration/#editing-configurationyaml) and restart Home Assistant. If `frontend:` is already there, add only the `themes` line under it.
 
    ```yaml
    frontend:
      themes: !include_dir_merge_named themes
    ```
 
-2. Open the [Marketplace](https://my.home-assistant.io/redirect/marketplace_browse/), select **Add from link**, enter `hazymorning/origami` and select **Add**. The first time, the Marketplace asks to connect GitHub. Then open Origami and select **Install**.
+2. Open the [Marketplace](https://my.home-assistant.io/redirect/marketplace_browse/) and select **Add from link**. Enter `hazymorning/origami` and select **Add**. The first time, the Marketplace asks to connect GitHub. Then open Origami and select **Install**.
 3. Pick **Origami** under **Theme** in the [user profile](https://my.home-assistant.io/redirect/profile/).
 
-> **Light and dark.** The theme and the weather card follow the phone's light or dark mode, which most phones change at sunrise and sunset. Staying light or dark all day works too: choose **Light** or **Dark** next to the theme in the user profile.
+> **Light and dark.** The theme and the weather card match the phone's light or dark mode. Most phones change it at sunrise and sunset. For light or dark all day, choose **Light** or **Dark** next to the theme in the user profile.
 
 </details>
 
@@ -84,13 +84,13 @@ Most of Origami is made with the wonderful [Bubble Card](https://github.com/Cloo
 
 <br>
 
-Every module needs Base, so start with that one.
+Start with Base, since every module needs it.
 
 1. Open the module in [`bubble_card/modules`](https://github.com/hazymorning/origami/tree/main/bubble_card/modules) and select **Copy raw file**.
-2. In the editor of any Bubble card, or of a new one under **Add card**, open **Modules**, then **My Modules**, and select **Import from YAML**.
+2. Open the editor of any Bubble card, or of a new one under **Add card**. Go to **Modules**, then **My Modules**, and select **Import from YAML**.
 3. Paste the module and save.
 
-To add all modules at once, copy the [`bubble_card/modules`](https://github.com/hazymorning/origami/tree/main/bubble_card/modules) folder to `/config/bubble_card/modules` and reload the page. The [module reference](https://github.com/hazymorning/origami/blob/main/bubble_card/README.md) has every module's options.
+To add all modules, copy the [`bubble_card/modules`](https://github.com/hazymorning/origami/tree/main/bubble_card/modules) folder to `/config/bubble_card/modules` and reload the page. The [module reference](https://github.com/hazymorning/origami/blob/main/bubble_card/README.md) has every module's options.
 
 </details>
 
@@ -102,7 +102,7 @@ To add all modules at once, copy the [`bubble_card/modules`](https://github.com/
 1. Edit the dashboard and select **Add card**.
 2. Choose **Manual**, paste the file's contents and select **Save**.
 
-A pop-up stays hidden until a button opens it with **Navigate** to its hash, like `#popup_server`. Both need to be in the same view. The parts are made for a **Sections** view.
+A pop-up is hidden until a button opens it with **Navigate** to its hash, like `#popup_server`. Both need to be in the same view. The parts are made for a **Sections** view.
 
 </details>
 
@@ -112,7 +112,7 @@ A pop-up stays hidden until a button opens it with **Navigate** to its hash, lik
 
 <br>
 
-On a tablet or computer, a **Sections** view puts its sections side by side, as many as fit, and a phone stacks them one under the other. One way to create a dashboard for larger screens is to keep the mobile page's cards together in the first section and place cards meant for wider screens in the following sections. **Max sections side by side**, in the view's settings, sets how many can stand next to each other. Pop-ups open in the middle of a wider screen.
+On a tablet or computer, a **Sections** view puts its sections side by side, as many as fit. A phone stacks them one under the other. One way to create a dashboard for larger screens is to keep the mobile page's cards together in the first section and place cards meant for wider screens in the following sections. **Max sections side by side**, in the view's settings, sets how many can be next to each other. Pop-ups open in the middle of a wider screen.
 
 </details>
 
@@ -124,16 +124,16 @@ From top to bottom:
 
 - **[Greeting and notifications](https://github.com/hazymorning/origami/tree/main/dashboard/greeting).** A greeting for the time of day, the next event and anything that needs attention.
 - **[Weather](https://github.com/hazymorning/origami/tree/main/dashboard/weather).** A landscape that changes with the weather and shows the next days on a tap.
-- **[Favorites](https://github.com/hazymorning/origami/tree/main/dashboard/favorites).** Everyday shortcuts, and timers or devices while they run.
+- **[Favorites](https://github.com/hazymorning/origami/tree/main/dashboard/favorites).** Everyday shortcuts, and timers or devices that are running.
 - **[Rooms](https://github.com/hazymorning/origami/tree/main/dashboard/rooms).** How each room is doing, and the way into its pop-up.
-- **[Climate table](https://github.com/hazymorning/origami/tree/main/dashboard/climate-table).** All rooms side by side, to see at once where it's too warm, too cold or a window is open.
+- **[Climate table](https://github.com/hazymorning/origami/tree/main/dashboard/climate-table).** All rooms side by side, to see where it's too warm, too cold or a window is open.
 - **[Navigation bar](https://github.com/hazymorning/origami/tree/main/dashboard/navigation-bar).** The most used pop-ups at the bottom of the screen, with the music that's playing above them.
 
 ### Menu
 
 <img width="800" alt="The menu sliding in from the top, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/menu.webp">
 
-Hides Home Assistant's header for good, with a menu in its place if wanted. Home Assistant has no proper way to do this yet, so it takes the Origami Header card. [More](https://github.com/hazymorning/origami/tree/main/dashboard/menu)
+Hides Home Assistant's header, with a menu in its place if wanted. This needs the Origami Header card, since Home Assistant has no proper way to do it yet. [More](https://github.com/hazymorning/origami/tree/main/dashboard/menu)
 
 ## Pop-ups
 
@@ -189,7 +189,7 @@ A look at the server's health, backups and updates. [More](https://github.com/ha
 
 <img width="800" alt="The vacuum pop-up while it cleans, and docked with a full bin, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/vacuum-pop-up.webp">
 
-Cleaning for the whole home or just one room. [More](https://github.com/hazymorning/origami/tree/main/dashboard/vacuum)
+Cleaning for the whole home or a single room. [More](https://github.com/hazymorning/origami/tree/main/dashboard/vacuum)
 
 ## More
 
@@ -201,11 +201,11 @@ Cleaning for the whole home or just one room. [More](https://github.com/hazymorn
 
 Bubble Card does the layout, the actions, the pop-ups and the editor. Each part uses the first of these that works:
 
-1. Bubble Card's own card types and options.
+1. Bubble Card's card types and options.
 2. An Origami module, for a look or behavior that Bubble Card doesn't have.
 3. A template in the card instead of a template sensor, for a value the card can work out itself.
 4. Home Assistant's helpers and scripts, for what a card can't do alone, like the fan's timer or a thermostat's steps. Scripts get their entities from the card and work in any home without edits.
-5. A card of its own, only for a gap nothing else fills, like Origami Weather, Origami Notifications and Origami Header.
+5. A custom card, only for a gap nothing else fills, like Origami Weather, Origami Notifications and Origami Header.
 
 </details>
 
@@ -218,7 +218,7 @@ Bubble Card does the layout, the actions, the pop-ups and the editor. Each part 
 2. In the copy, rename `Origami:` at the top, then change the colors. The comments in the file say what each group of settings does.
 3. Run [`frontend.reload_themes`](https://my.home-assistant.io/redirect/developer_call_service/?service=frontend.reload_themes) and select the new theme in the [user profile](https://my.home-assistant.io/redirect/profile/).
 
-A few lines are usually enough: `primary-color` and `accent-color` in each mode for the accent, `radius-ratio` for how round the controls are, or a state color for one kind of device, like `state-light-active-color: var(--orange-color)`. Leave the original file alone, since an update replaces it.
+A few lines are usually enough. For the accent, change `primary-color` and `accent-color` in each mode. `radius-ratio` sets how round the controls are. A state color is for one kind of device, like `state-light-active-color: var(--orange-color)`. Leave the original file alone, since an update replaces it.
 
 </details>
 
@@ -228,7 +228,7 @@ A few lines are usually enough: `primary-color` and `accent-color` in each mode 
 <br>
 
 - **Origami isn't in the theme list.** Add the `themes` line from [Get started](#get-started) to `configuration.yaml` and restart Home Assistant.
-- **The Marketplace can't find Origami.** Origami isn't in its catalog, so it comes in with **Add from link**, as under [Get started](#get-started).
+- **The Marketplace can't find Origami.** Origami isn't in its catalog. Add it with **Add from link**, as under [Get started](#get-started).
 - **A card says "Custom element doesn't exist".** Install the card in the Marketplace and reload the page. In the Companion app, select **Reset frontend cache** in the app settings.
 - **The font doesn't change.** Check that the stylesheet is under [Resources](https://my.home-assistant.io/redirect/lovelace_resources/), then reload the page.
 - **A Bubble card looks plain.** Check that Bubble Card Tools is added as an integration and that the card's modules are under **Modules**, then **My Modules**. Then reload the page.
@@ -242,11 +242,11 @@ A few lines are usually enough: `primary-color` and `accent-color` in each mode 
 
 <br>
 
-Many details look like they could be simpler, but most of them came from a lot of trial and error on real phones: a value worked out in the card instead of a template sensor, a mini pop-up instead of a helper, a size from the theme instead of the card. An assistant doesn't know that history, and where it has to guess, it often undoes one of these choices without noticing.
+Many details look like they could be simpler, e.g. a value worked out in the card instead of a template sensor, a mini pop-up instead of a helper, or a size from the theme instead of the card. Most of them came from a lot of trial and error on real phones. An assistant doesn't know that history. Where it has to guess, it often undoes one of these choices without noticing.
 
-- Hand it the part's files, not a link or a screenshot. It can only follow what it reads, and a screenshot hides the options behind the look.
-- Have it read the part's README and the [module reference](https://github.com/hazymorning/origami/blob/main/bubble_card/README.md) first, so it doesn't make up options that the modules don't have.
-- Ask it to build in the order under [How Origami is built](#how-origami-is-built), so the part still fits the rest after an update. No card-mod, since it writes over the same styles as the modules and the two get in each other's way.
+- Hand it the part's files, not a link or a screenshot. It only knows what it reads, and a screenshot shows the look but not the options.
+- Have it read the part's README and the [module reference](https://github.com/hazymorning/origami/blob/main/bubble_card/README.md) first. Otherwise it makes up options that the modules don't have.
+- Ask it to build in the order under [How Origami is built](#how-origami-is-built). Then the part still fits the rest after an update. No card-mod. It writes over the same styles as the modules, and the two get in each other's way.
 - Give it the real entity IDs. It can't see Home Assistant and makes up any ID it doesn't get.
 - Keep a copy of the configuration before pasting anything.
 
