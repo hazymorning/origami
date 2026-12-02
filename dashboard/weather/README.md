@@ -1,6 +1,6 @@
 # Weather
 
-Origami Weather is a little passion project which started as "Atmospheric Weather Card" on a previous GitHub account. It grew into a small builder for weather cards, so nearly anything is possible, from a realistic sky to a classic forecast or something very creative. The three cards here are only a start and some inspiration.
+Origami Weather is a passion project that started as "Atmospheric Weather Card" on a previous GitHub account. It grew into a small builder for weather cards. Nearly anything is possible, from a realistic sky to a classic forecast or something creative. The three cards here are only a start and some inspiration.
 
 <details>
 <summary><b>More layouts</b></summary>
@@ -15,7 +15,7 @@ Besides these three, Origami Weather has a classic forecast, a detailed panel an
 
 <img width="800" alt="The diorama on a partly cloudy morning with birds over the lake, and at night with the next days open, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/weather.webp">
 
-A landscape that changes with the weather, and the card on the home view. It's kept calm and simple on purpose, so nothing distracts from the picture. Since it takes the best spot on the page mostly for looks, a tap shows the next days, borrowed from Origami Weather's Sky layout. [`diorama.yaml`](diorama.yaml)
+A landscape that changes with the weather, and the card on the home view. It has the best spot on the page but is mostly there for looks. A tap shows the next days, as on Origami Weather's Sky layout. [`diorama.yaml`](diorama.yaml)
 
 <details>
 <summary><b>Another landscape</b></summary>
@@ -31,7 +31,7 @@ A beach, a city or any other place works too, with one picture for every kind of
 
 <br>
 
-A tap can show anything else instead of the next days. They're the container named `Days`, which shows while the card's switch `origami.forecast` is on, and any other container with the same `visibility` can take its place. Origami Weather's [reference](https://github.com/hazymorning/origami_weather/blob/main/REFERENCE.md#buttons) explains the switches.
+A tap can show anything else instead of the next days. They're the container named `Days`, which shows when the card's switch `origami.forecast` is on. Any other container with the same `visibility` can replace it. Origami Weather's [reference](https://github.com/hazymorning/origami_weather/blob/main/REFERENCE.md#buttons) explains the switches.
 
 </details>
 
@@ -39,7 +39,7 @@ A tap can show anything else instead of the next days. They're the container nam
 
 <img width="800" alt="The sky card with the sun behind the clouds, and at night the forecast for the next days, in light and dark mode" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/weather-sky.webp">
 
-The sky as it looks outside, with the next days a tap away. [`sky.yaml`](sky.yaml)
+The sky as it looks outside, with the next days on a tap. [`sky.yaml`](sky.yaml)
 
 ### House
 
@@ -52,7 +52,7 @@ A small house in the current weather, with the wind, the next sunset or sunrise 
 
 <br>
 
-An AI can draw the actual home in its place, and Origami Weather has [a prompt for it](https://github.com/hazymorning/origami_weather#house).
+An AI can draw the actual home in its place. Origami Weather has [a prompt for it](https://github.com/hazymorning/origami_weather#house).
 
 </details>
 
@@ -60,7 +60,7 @@ An AI can draw the actual home in its place, and Origami Weather has [a prompt f
 
 - [Get started](../../README.md#get-started), for the theme and the font
 - [Origami Weather](https://github.com/hazymorning/origami_weather) 1.7 or later, from the Marketplace
-- A weather entity with a daily forecast, such as the one from [Met.no](https://www.home-assistant.io/integrations/met/), which comes with Home Assistant
+- A weather entity with a daily forecast, like the one from [Met.no](https://www.home-assistant.io/integrations/met/), which comes with Home Assistant
 
 ## Setup
 
@@ -70,7 +70,7 @@ An AI can draw the actual home in its place, and Origami Weather has [a prompt f
 
 ## Optional
 
-- **Room temperatures.** For the house in a home with temperature sensors. Change `sensor.living_room_temperature`, `sensor.office_temperature` and `sensor.bathroom_temperature` to the home's sensors, and each room's `text`, such as `Living`, to its name. Rooms without a sensor stay hidden.
+- **Room temperatures.** For the house in a home with temperature sensors. Change `sensor.living_room_temperature`, `sensor.office_temperature` and `sensor.bathroom_temperature` to the home's sensors. Then change each room's `text`, e.g. `Living`, to its name. Rooms without a sensor are hidden.
 
 ## Entities
 
