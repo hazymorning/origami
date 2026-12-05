@@ -242,7 +242,7 @@ A few lines are usually enough. For the accent, change `primary-color` and `acce
 
 <br>
 
-Many details look like they could be simpler, e.g. a value worked out in the card instead of a template sensor, a mini pop-up instead of a helper, or a size from the theme instead of the card. Most of them came from a lot of trial and error on real phones. An assistant doesn't know that history. Where it has to guess, it often undoes one of these choices without noticing.
+Many details look like they could be simpler, but most of them came from a lot of trial and error. An assistant doesn't know that history. Where it has to guess, it often undoes one of these choices without noticing.
 
 - Hand it the part's files, not a link or a screenshot. It only knows what it reads, and a screenshot shows the look but not the options.
 - Have it read the part's README and the [module reference](https://github.com/hazymorning/origami/blob/main/bubble_card/README.md) first. Otherwise it makes up options that the modules don't have.
@@ -257,8 +257,6 @@ Many details look like they could be simpler, e.g. a value worked out in the car
 
 <br>
 
-The idea behind Origami was always to use what's already there, Bubble Card, a few modules and Home Assistant's own helpers, and put it together like Lego. That's more fiddly to set up, but in return almost anything can be changed.
-
-And that's where it is now. Origami is more or less finished and has all the pieces to build whatever dashboard someone has in mind. There probably won't be any big changes anymore, but who knows 🙂
+Origami is more or less finished and has most of the pieces to build whatever dashboard someone has in mind. There probably won't be any (big) changes anymore, but who knows 🙂
 
 </details>
