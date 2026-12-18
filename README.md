@@ -254,12 +254,3 @@ Many details look like they could be simpler, but most of them came from a lot o
 - Keep a copy of the configuration before pasting anything.
 
 </details>
-
-<details>
-<summary><b>Status</b></summary>
-
-<br>
-
-Origami is more or less finished and has most of the pieces to build whatever dashboard someone has in mind. There probably won't be any (big) changes anymore, but who knows 🙂
-
-</details>
