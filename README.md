@@ -7,18 +7,18 @@
 
 <br>
 
-This is the documentation of a personal Home Assistant dashboard and its parts, built around the wonderful [Bubble Card](https://github.com/Clooos/Bubble-Card). After many years of fussing over small details, it suddenly just felt right.
+This is the documentation of a personal Home Assistant dashboard and its parts, built around the wonderful [Bubble Card](https://github.com/Clooos/Bubble-Card).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/hero-dark.webp">
   <img alt="Origami on three phones, with the home view, the music pop-up and the TV remote" src="https://raw.githubusercontent.com/hazymorning/origami/main/images/v3/hero-light.webp">
 </picture>
 
-> [!NOTE]
-> **Setting this up takes a while.** It tries to work with Home Assistant, not around it or on top of it. This means most parts need a module, a helper or a script next to the card, and each part's README lists them. [How Origami is built](#how-origami-is-built) explains this further.
-
 > [!IMPORTANT]
-> **With V3.1 this project is essentially complete and no further updates are planned.** All parts are in place and my personal setup has been fully generalized (as odd as that sounds), so it should work for most homes. Your home will obviously still differ in the details, so treat everything here as an example to change, extend and combine.
+> **With V3.1 this project is essentially complete and no further updates are planned.** All parts are in place and generalized, so it should work for most homes. Your home will obviously still differ in the details, so treat everything here as an example to change, extend and combine.
+
+> [!NOTE]
+> **Setting this up takes a while.** Most parts need a module, a helper or a script next to the card, and each part's README lists them. [How Origami is built](#how-origami-is-built)
 
 [Get started](#get-started) · [Home view](#home-view) · [Pop-ups](#pop-ups) · [More](#more)
 
