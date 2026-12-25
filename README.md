@@ -256,6 +256,8 @@ Many details look like they could be simpler, but most of them came from a lot o
 </details>
 
 
+<br>
+
 > [!NOTE]
 > **What happened after Origami?**
 >
