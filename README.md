@@ -263,6 +263,4 @@ Many details look like they could be simpler, but most of them came from a lot o
 >
 > The point of this project was to use what Home Assistant and its community cards offer to make a dashboard that's easy to use with a pleasant design. For my taste, that worked pretty well.
 >
-> In daily use, though, the Companion app just made it feel slow here. It loads, the blue house shows up, you wait, and sometimes it restarts because of a bug that's been around for a while on our phones. That's probably fine for most people, and having everything in one app makes sense for a lot of setups. For me it just didn't. If I put that much work into a dashboard, I want it to be fast when I open it.
->
-> So ironically, while finishing the docs, I was already trying other things. A few days later I moved my setup and the design parts I liked to another approach that works better in this home.
+> In daily use, though, the Companion app just made it feel slow here. It loads, the blue house shows up, you wait, and sometimes it restarts because of a bug that's been around for a while on our phones. That's probably fine for most people, and having everything in one app makes sense for a lot of setups. For me it just didn't. If I put that much work into a dashboard, I want it to be fast when I open it. So ironically, while finishing the docs, I was already trying alternatives.
